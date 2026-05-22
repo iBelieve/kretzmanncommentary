@@ -131,18 +131,64 @@ function cleanHeading(raw: string): string {
   return raw.replace(/\.\s*$/, "").trim();
 }
 
+type FootnoteStyle = "pandoc" | "numbered";
+
+type Footnote = {
+  /** Lookup key as it appears in references — e.g. `9` for `[^9]`, `24` for `24)`. */
+  key: string;
+  style: FootnoteStyle;
+  /** Definition body text, without the leading marker. */
+  text: string;
+};
+
 type PageFile = {
   volume: string;
   fileName: string;
   pdfPage: number | null;
   printedPage: number | null;
+  /** Page body with footnote definitions stripped out. */
   body: string;
+  /** Footnote definitions removed from the body. */
+  footnotes: Footnote[];
+  /**
+   * Manual override for the page-join heuristic.  When set, the script trusts
+   * it over every pattern check below: `true` forces a paragraph break before
+   * this page's first content, `false` forces a continuation merge.
+   */
+  startsNewParagraph?: boolean;
 };
+
+const PANDOC_FOOTNOTE_DEF = /^\[\^([^\]]+)\]:\s+(.*)$/;
+const NUMBERED_FOOTNOTE_DEF = /^(\d+)\)\s+(.*)$/;
+
+function extractFootnotes(body: string): { body: string; footnotes: Footnote[] } {
+  const lines = body.split("\n");
+  const kept: string[] = [];
+  const footnotes: Footnote[] = [];
+  for (const line of lines) {
+    const pandoc = line.match(PANDOC_FOOTNOTE_DEF);
+    if (pandoc) {
+      footnotes.push({ key: pandoc[1], style: "pandoc", text: pandoc[2].trim() });
+      continue;
+    }
+    const numbered = line.match(NUMBERED_FOOTNOTE_DEF);
+    if (numbered) {
+      footnotes.push({ key: numbered[1], style: "numbered", text: numbered[2].trim() });
+      continue;
+    }
+    kept.push(line);
+  }
+  // Collapse any blank-line runs left behind by stripped footnotes so the join
+  // step doesn't see spurious paragraph breaks at page ends.
+  const cleaned = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { body: cleaned, footnotes };
+}
 
 function parsePage(volume: string, fileName: string, raw: string): PageFile {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   let pdfPage: number | null = null;
   let printedPage: number | null = null;
+  let startsNewParagraph: boolean | undefined;
   let body = raw;
   if (m) {
     const fm = m[1];
@@ -151,59 +197,155 @@ function parsePage(volume: string, fileName: string, raw: string): PageFile {
     const printed = fm.match(/printed_page:\s*(\d+)/);
     pdfPage = pdf ? Number(pdf[1]) : null;
     printedPage = printed ? Number(printed[1]) : null;
+    const snp = fm.match(/starts_new_paragraph:\s*(true|false)/);
+    if (snp) startsNewParagraph = snp[1] === "true";
   }
+  const normalized = body.replace(/\r\n/g, "\n").trim();
+  const { body: stripped, footnotes } = extractFootnotes(normalized);
   return {
     volume,
     fileName,
     pdfPage,
     printedPage,
-    body: body.replace(/\r\n/g, "\n").trim(),
+    body: stripped,
+    footnotes,
+    startsNewParagraph,
   };
 }
 
 type Warning = { source: string; message: string };
 
-function joinPages(pages: PageFile[], warnings: Warning[]): string {
+type PageRange = { page: PageFile; start: number; end: number };
+
+type JoinResult = { corpus: string; ranges: PageRange[] };
+
+function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
   let combined = "";
+  const ranges: PageRange[] = [];
   for (const page of pages) {
     const piece = page.body;
-    if (!piece) continue;
+    if (!piece) {
+      // Even an empty page gets a range so footnote attribution still works.
+      ranges.push({ page, start: combined.length, end: combined.length });
+      continue;
+    }
     const src = `${page.volume}/${page.fileName}`;
     if (combined === "") {
       combined = piece;
+      ranges.push({ page, start: 0, end: combined.length });
       continue;
     }
-    const trailing = combined.match(/(\S)\s*$/)?.[1] ?? "";
-    const hyphenated = /\w-\s*$/.test(combined);
+
     const nextStartsHeading = /^#{1,6}\s/.test(piece);
-    if (hyphenated && !nextStartsHeading) {
-      // Mid-word break across the page boundary.  Splice the next paragraph
-      // onto the end of the current one and drop the hyphen.
-      const idx = piece.search(/\n\n/);
-      const firstParagraph = idx === -1 ? piece : piece.slice(0, idx);
-      const rest = idx === -1 ? "" : piece.slice(idx);
-      combined = combined.replace(/-\s*$/, "") + firstParagraph + rest;
+    const boldHyphen = /\w-\*\*\s*$/.test(combined) && /^\*\*\w/.test(piece);
+    const plainHyphen = !boldHyphen && /\w-\s*$/.test(combined);
+    const boldSpanContinuation =
+      !boldHyphen && /\*\*\s*$/.test(combined) && /^\*\*\w/.test(piece);
+
+    // Word-level joins fire first: hyphenation and bold-span splits across
+    // page boundaries are stylistic, not paragraph-structural, so they apply
+    // regardless of the paragraph-level signal.
+    if (boldHyphen && !nextStartsHeading) {
+      const { firstParagraph, rest } = splitFirstParagraph(piece);
+      const prefix =
+        combined.replace(/-\*\*\s*$/, "") + firstParagraph.replace(/^\*\*/, "");
+      const start = prefix.length - firstParagraph.length;
+      combined = prefix + rest;
+      ranges.push({ page, start, end: combined.length });
       warnings.push({
         source: src,
-        message: `joined hyphenated word across page boundary (likely missing text); review manually`,
+        message: `joined bold hyphenated word across page boundary; review manually`,
       });
       continue;
     }
-    const sentenceEnding = /[.!?":)\]}*_]$/.test(trailing);
-    if (!sentenceEnding && !nextStartsHeading && trailing !== "") {
-      // Paragraph wraps from one page to the next without a hyphen marker.
-      // Merge the trailing paragraph with the leading paragraph of the next
-      // page so the prose stays continuous.  This is the normal case for
-      // prose books and not noteworthy.
-      const idx = piece.search(/\n\n/);
-      const firstParagraph = idx === -1 ? piece : piece.slice(0, idx);
-      const rest = idx === -1 ? "" : piece.slice(idx);
-      combined = combined.replace(/\s+$/, "") + " " + firstParagraph + rest;
+    if (plainHyphen && !nextStartsHeading) {
+      const { firstParagraph, rest } = splitFirstParagraph(piece);
+      const prefix = combined.replace(/-\s*$/, "") + firstParagraph;
+      const start = prefix.length - firstParagraph.length;
+      combined = prefix + rest;
+      ranges.push({ page, start, end: combined.length });
+      warnings.push({
+        source: src,
+        message: `joined hyphenated word across page boundary; review manually`,
+      });
       continue;
     }
+
+    // Decide paragraph continuation.  Manual override wins outright; otherwise
+    // fall back to heuristics that pattern-match against well-known shapes in
+    // this commentary (verse number splits, section labels, Summary blocks).
+    let continuation: boolean;
+    if (page.startsNewParagraph === true) {
+      continuation = false;
+    } else if (page.startsNewParagraph === false) {
+      continuation = true;
+    } else if (nextStartsHeading) {
+      continuation = false;
+    } else if (boldSpanContinuation) {
+      continuation = true;
+    } else {
+      const trailing = combined.match(/(\S)\s*$/)?.[1] ?? "";
+      // `:` is intentionally not sentence-ending — colons usually introduce a
+      // quote or a list that continues the same paragraph onto the next page.
+      const sentenceEnding = /[.!?")\]}*_]$/.test(trailing);
+      // prev ends with a verse reference like "V. 10." → the verse text just
+      // spilled to the next page (bold) and the paragraph continues.
+      const prevEndsVerse = /[Vv]\.\s*\d+[a-z]?\.?\s*$/.test(combined);
+      const nextStartsBold = /^\*\*\w/.test(piece);
+      // Section labels that introduce a new paragraph inside chapter prose:
+      //   "Label. -- V. N. ..."   /   "Label: **V. N. ..."   /   "**Selah.** V. N. ..."
+      // And the verse-summary block at the end of NT chapters.
+      const nextIsSectionLabel =
+        /^[A-Z][^.\n]{2,80}\.\s+--\s+[Vv]\./.test(piece) ||
+        /^[A-Z][^:\n]{2,80}:\s+\*\*[Vv]\./.test(piece) ||
+        /^\*\*Selah\.\*\*\s+[Vv]\./.test(piece);
+      const nextIsSummary = /^\*?\*?\s*Summary[.:]/i.test(piece);
+
+      if (prevEndsVerse && nextStartsBold) continuation = true;
+      else if (nextIsSummary) continuation = false;
+      else if (nextIsSectionLabel) continuation = false;
+      else if (!sentenceEnding && trailing !== "") continuation = true;
+      else {
+        // Genuinely ambiguous: prev ends with a sentence terminator and none
+        // of the auto-handlers fired.  Default to a paragraph break, but flag
+        // it so a human reviewer can annotate `starts_new_paragraph` on the
+        // page.
+        continuation = false;
+        warnings.push({
+          source: src,
+          message: `paragraph boundary is ambiguous (defaulting to new paragraph); add starts_new_paragraph to ${page.fileName} after PDF review`,
+        });
+      }
+    }
+
+    if (boldSpanContinuation && continuation) {
+      const { firstParagraph, rest } = splitFirstParagraph(piece);
+      const prefix =
+        combined.replace(/\*\*\s*$/, "") + " " + firstParagraph.replace(/^\*\*/, "");
+      const start = prefix.length - firstParagraph.length;
+      combined = prefix + rest;
+      ranges.push({ page, start, end: combined.length });
+      continue;
+    }
+    if (continuation) {
+      const { firstParagraph, rest } = splitFirstParagraph(piece);
+      const prefix = combined.replace(/\s+$/, "") + " " + firstParagraph;
+      const start = prefix.length - firstParagraph.length;
+      combined = prefix + rest;
+      ranges.push({ page, start, end: combined.length });
+      continue;
+    }
+    const start = combined.length + 2;
     combined += "\n\n" + piece;
+    ranges.push({ page, start, end: combined.length });
   }
-  return combined;
+  return { corpus: combined, ranges };
+}
+
+function splitFirstParagraph(piece: string): { firstParagraph: string; rest: string } {
+  const idx = piece.search(/\n\n/);
+  if (idx === -1) return { firstParagraph: piece, rest: "" };
+  return { firstParagraph: piece.slice(0, idx), rest: piece.slice(idx) };
 }
 
 function classifyHeading(
@@ -232,6 +374,7 @@ type ChapterSegment = {
   number: number;
   heading: string;
   body: string;
+  footnotes: Footnote[];
 };
 
 type BookIntroSegment = {
@@ -239,6 +382,7 @@ type BookIntroSegment = {
   book: Book;
   heading: string;
   body: string;
+  footnotes: Footnote[];
 };
 
 type ArticleSegment = {
@@ -250,37 +394,97 @@ type ArticleSegment = {
   order: number | null;
   /** Number of the chapter this article follows (null if before any chapter). */
   afterChapter: number | null;
+  footnotes: Footnote[];
 };
 
 type Segment = ChapterSegment | BookIntroSegment | ArticleSegment;
 
-function splitH1Sections(joined: string): { heading: string; body: string }[] {
+type H1Section = { heading: string; body: string; start: number; end: number };
+
+function splitH1Sections(joined: string): H1Section[] {
+  // Walk character-by-character via line scanning while tracking byte offsets
+  // so each section knows its character range in the joined corpus.
+  const sections: H1Section[] = [];
+  let pos = 0;
+  let current: { heading: string; bodyStart: number; lines: string[] } | null = null;
   const lines = joined.split("\n");
-  const sections: { heading: string; body: string }[] = [];
-  let current: { heading: string; lines: string[] } | null = null;
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const lineStart = pos;
+    const lineLen = line.length + 1; // +1 for the newline split removed
+    pos += lineLen;
     const m = /^# (.+?)\s*$/.exec(line);
     if (m) {
       if (current) {
-        sections.push({ heading: current.heading, body: current.lines.join("\n").trim() });
+        sections.push({
+          heading: current.heading,
+          body: current.lines.join("\n").trim(),
+          start: current.bodyStart,
+          end: lineStart,
+        });
       }
-      current = { heading: m[1].trim(), lines: [] };
+      current = { heading: m[1].trim(), bodyStart: pos, lines: [] };
     } else if (current) {
       current.lines.push(line);
     }
   }
   if (current) {
-    sections.push({ heading: current.heading, body: current.lines.join("\n").trim() });
+    sections.push({
+      heading: current.heading,
+      body: current.lines.join("\n").trim(),
+      start: current.bodyStart,
+      end: pos,
+    });
   }
   return sections;
 }
 
-function buildSegments(joined: string, warnings: Warning[]): Segment[] {
-  const raw = splitH1Sections(joined);
+function pagesOverlapping(ranges: PageRange[], start: number, end: number): PageFile[] {
+  // A page contributes if any portion of its corpus range overlaps the segment.
+  const pages: PageFile[] = [];
+  for (const r of ranges) {
+    if (r.end <= start) continue;
+    if (r.start >= end) continue;
+    pages.push(r.page);
+  }
+  return pages;
+}
+
+function collectReferencedFootnotes(body: string, candidates: Footnote[]): Footnote[] {
+  const pandocRefs = new Set<string>();
+  const numberedRefs = new Set<string>();
+  for (const m of body.matchAll(/\[\^([^\]]+)\]/g)) pandocRefs.add(m[1]);
+  // Numbered references appear immediately after a word or punctuation, never
+  // preceded by whitespace.  This avoids matching `v. 1) word` style references.
+  for (const m of body.matchAll(/(?<=[^\s\d])(\d+)\)/g)) numberedRefs.add(m[1]);
+
+  // Preserve the order definitions were found on the contributing pages.
+  const used: Footnote[] = [];
+  const seen = new Set<string>();
+  for (const fn of candidates) {
+    const tag = `${fn.style}:${fn.key}`;
+    if (seen.has(tag)) continue;
+    if (fn.style === "pandoc" && !pandocRefs.has(fn.key)) continue;
+    if (fn.style === "numbered" && !numberedRefs.has(fn.key)) continue;
+    seen.add(tag);
+    used.push(fn);
+  }
+  return used;
+}
+
+function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
+  const raw = splitH1Sections(join.corpus);
   const segments: Segment[] = [];
   let currentBook: Book | null = null;
   let lastChapterByBook = new Map<number, number>();
   let articleCountByBook = new Map<number, number>();
+
+  const attachFootnotes = (section: H1Section): Footnote[] => {
+    const pages = pagesOverlapping(join.ranges, section.start, section.end);
+    const candidates: Footnote[] = [];
+    for (const page of pages) candidates.push(...page.footnotes);
+    return collectReferencedFootnotes(section.body, candidates);
+  };
 
   for (const section of raw) {
     const classification = classifyHeading(section.heading);
@@ -292,6 +496,7 @@ function buildSegments(joined: string, warnings: Warning[]): Segment[] {
           book: classification.book,
           heading: section.heading,
           body: section.body,
+          footnotes: attachFootnotes(section),
         });
         break;
       }
@@ -317,6 +522,7 @@ function buildSegments(joined: string, warnings: Warning[]): Segment[] {
           number: classification.number,
           heading: section.heading,
           body: section.body,
+          footnotes: attachFootnotes(section),
         });
         break;
       }
@@ -335,6 +541,7 @@ function buildSegments(joined: string, warnings: Warning[]): Segment[] {
           number: classification.number,
           heading: section.heading,
           body: section.body,
+          footnotes: attachFootnotes(section),
         });
         break;
       }
@@ -353,6 +560,7 @@ function buildSegments(joined: string, warnings: Warning[]): Segment[] {
           body: section.body,
           order,
           afterChapter,
+          footnotes: attachFootnotes(section),
         });
         break;
       }
@@ -360,6 +568,26 @@ function buildSegments(joined: string, warnings: Warning[]): Segment[] {
   }
 
   return segments;
+}
+
+function formatFootnotes(footnotes: Footnote[]): string {
+  if (footnotes.length === 0) return "";
+  const lines: string[] = [];
+  for (const fn of footnotes) {
+    if (fn.style === "pandoc") {
+      lines.push(`[^${fn.key}]: ${fn.text}`);
+    } else {
+      lines.push(`${fn.key}) ${fn.text}`);
+    }
+  }
+  return lines.join("\n");
+}
+
+function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
+  const trimmed = body.trim();
+  const fn = formatFootnotes(footnotes);
+  if (!fn) return trimmed + "\n";
+  return `${trimmed}\n\n${fn}\n`;
 }
 
 function extractSectionHeadings(body: string): string[] {
@@ -443,7 +671,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       bookId: seg.book.ord,
       bookCode: seg.book.code,
     });
-    await writeFile(join(folder, "intro.md"), fm + seg.body.trim() + "\n");
+    await writeFile(join(folder, "intro.md"), fm + bodyWithFootnotes(seg.body, seg.footnotes));
     return;
   }
   if (seg.kind === "chapter") {
@@ -476,7 +704,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       ...(summary ? { summary } : {}),
     });
     const fileName = `${pad3(seg.number)}.md`;
-    await writeFile(join(folder, fileName), fm + seg.body.trim() + "\n");
+    await writeFile(join(folder, fileName), fm + bodyWithFootnotes(seg.body, seg.footnotes));
     return;
   }
   // article
@@ -486,7 +714,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const folder = join(OUT_DIR, "_front");
     await mkdir(folder, { recursive: true });
     const fm = serializeFrontmatter({ type: "article", title });
-    await writeFile(join(folder, `${slug}.md`), fm + seg.body.trim() + "\n");
+    await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
     warnings.push({
       source: `article "${title}"`,
       message: `article appears before any book; placed in _front/`,
@@ -504,7 +732,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     order: seg.order,
     ...(seg.afterChapter !== null ? { afterChapter: seg.afterChapter } : {}),
   });
-  await writeFile(join(folder, `${slug}.md`), fm + seg.body.trim() + "\n");
+  await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
 }
 
 async function main(): Promise<void> {
@@ -523,8 +751,8 @@ async function main(): Promise<void> {
   const segments: Segment[] = [];
   for (const vol of volumes) {
     const pages = await loadVolumePages(vol);
-    const joined = joinPages(pages, warnings);
-    segments.push(...buildSegments(joined, warnings));
+    const join = joinPages(pages, warnings);
+    segments.push(...buildSegments(join, warnings));
   }
 
   // Detect duplicate output paths (e.g. two articles slugifying to the same
