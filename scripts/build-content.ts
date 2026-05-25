@@ -372,8 +372,10 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
 
     if (boldSpanContinuation && continuation) {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
+      const first = firstParagraph.replace(/^\*\*/, "");
+      const separator = continuedParagraphSeparator(first);
       const prefix =
-        combined.replace(/\*\*\s*$/, "") + " " + firstParagraph.replace(/^\*\*/, "");
+        combined.replace(/\*\*\s*$/, "") + separator + first;
       const start = prefix.length - firstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
@@ -382,8 +384,10 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
     }
     if (continuation) {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
-      const prefix = combined.replace(/\s+$/, "") + " " + firstParagraph;
-      const start = prefix.length - firstParagraph.length;
+      const normalizedFirstParagraph = normalizeContinuedFirstParagraph(combined, firstParagraph);
+      const separator = continuedParagraphSeparator(normalizedFirstParagraph);
+      const prefix = combined.replace(/\s+$/, "") + separator + normalizedFirstParagraph;
+      const start = prefix.length - normalizedFirstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
       previousContentPage = page;
@@ -401,6 +405,22 @@ function splitFirstParagraph(piece: string): { firstParagraph: string; rest: str
   const idx = piece.search(/\n\n/);
   if (idx === -1) return { firstParagraph: piece, rest: "" };
   return { firstParagraph: piece.slice(0, idx), rest: piece.slice(idx) };
+}
+
+function hasOpenBoldSpan(text: string): boolean {
+  const lastParagraph = text.split(/\n\n/).at(-1) ?? text;
+  return ((lastParagraph.match(/\*\*/g) ?? []).length % 2) === 1;
+}
+
+function normalizeContinuedFirstParagraph(previous: string, firstParagraph: string): string {
+  if (hasOpenBoldSpan(previous) && /^\*\*\w/.test(firstParagraph)) {
+    return firstParagraph.replace(/^\*\*/, "");
+  }
+  return firstParagraph;
+}
+
+function continuedParagraphSeparator(firstParagraph: string): string {
+  return /^[,.;:!?)]/.test(firstParagraph) ? "" : " ";
 }
 
 function formatNumberRange(start: number, end: number): string {
