@@ -17,6 +17,14 @@ Source: https://archive.org/details/popularcommentar0001paul_q6v7
 OT Vol II — Poetical and Prophetical Books (Job through Malachi). Published 1924.
 Source: https://archive.org/details/popularcommentar0000paul
 
+### `2-ot-vol2-job-malachi-1924-alt.pdf`
+
+Alternate full scan of the same 1924 Concordia edition, used to supplement
+printed pages 433 and 434 (Jeremiah 17:26b–19:3a), which are missing from
+`2-ot-vol2-job-malachi-1924.pdf`. The missing printed pages are at PDF pages
+443 and 444 in this file.
+Source: https://archive.org/details/popularcommentar0002paul_n0e5
+
 ### `3-nt-vol1-matthew-acts-1921.pdf`
 
 NT Vol I — Matthew through Acts. Published 1921.

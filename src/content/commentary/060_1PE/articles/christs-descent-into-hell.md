@@ -21,4 +21,4 @@ In our days the fact that the belief in demons, in the existence of devils, has 
 
 We accept and believe the words as they read. Christ, having returned to bodily life in His spiritual state of being, on the third day, descended, in His glorified body, to the abode of the damned, there proclaiming to these souls the result of their unbelief by demonstrating His victory before them and the devils, to their utter chagrin and discomfiture, and to the further confirmation of their damnation. Thus the words, "He descended into hell," are full of glorious comfort to all Christians that place their trust in Christ, their victorious Head.¹⁰)
 
-¹⁰) Form. Conc., *Conc. Trigl.*, 1049. 1051; Pieper, *Christliche Dogmatik*, II, 374--379; Schaller, *Christology*, 71--74.
+10) Form. Conc., *Conc. Trigl.*, 1049. 1051; Pieper, *Christliche Dogmatik*, II, 374--379; Schaller, *Christology*, 71--74.

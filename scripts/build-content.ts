@@ -159,7 +159,16 @@ type PageFile = {
 };
 
 const PANDOC_FOOTNOTE_DEF = /^\[\^([^\]]+)\]:\s+(.*)$/;
-const NUMBERED_FOOTNOTE_DEF = /^(\d+)\)\s+(.*)$/;
+const NUMBERED_FOOTNOTE_DEF = /^([\d¹²³⁴⁵⁶⁷⁸⁹⁰]+)\)\s+(.*)$/;
+
+const SUPERSCRIPT_DIGIT_MAP: Record<string, string> = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+  "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+};
+
+function normalizeSuperscriptDigits(s: string): string {
+  return s.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g, (c) => SUPERSCRIPT_DIGIT_MAP[c] ?? c);
+}
 
 function extractFootnotes(body: string): { body: string; footnotes: Footnote[] } {
   const lines = body.split("\n");
@@ -173,7 +182,11 @@ function extractFootnotes(body: string): { body: string; footnotes: Footnote[] }
     }
     const numbered = line.match(NUMBERED_FOOTNOTE_DEF);
     if (numbered) {
-      footnotes.push({ key: numbered[1], style: "numbered", text: numbered[2].trim() });
+      footnotes.push({
+        key: normalizeSuperscriptDigits(numbered[1]),
+        style: "numbered",
+        text: numbered[2].trim(),
+      });
       continue;
     }
     kept.push(line);
@@ -193,8 +206,8 @@ function parsePage(volume: string, fileName: string, raw: string): PageFile {
   if (m) {
     const fm = m[1];
     body = m[2];
-    const pdf = fm.match(/pdf_page:\s*(\d+)/);
-    const printed = fm.match(/printed_page:\s*(\d+)/);
+    const pdf = fm.match(/^pdf_page:\s*(\d+)/m);
+    const printed = fm.match(/^printed_page:\s*(\d+)/m);
     pdfPage = pdf ? Number(pdf[1]) : null;
     printedPage = printed ? Number(printed[1]) : null;
     const snp = fm.match(/starts_new_paragraph:\s*(true|false)/);
@@ -231,6 +244,7 @@ type HyphenJoinMode = "remove" | "keep";
 // real compounds or adjacent words. Keep these source-specific exceptions small
 // and PDF-checked.
 const HYPHEN_JOIN_OVERRIDES: Record<string, HyphenJoinMode> = {
+  "1-ot-vol1-genesis-esther-1923/103.md": "keep", // daughter-in-law
   "1-ot-vol1-genesis-esther-1923/421.md": "keep", // city-states
   "1-ot-vol1-genesis-esther-1923/455.md": "keep", // Bethlehem-judah
   "1-ot-vol1-genesis-esther-1923/662.md": "keep", // Beer-sheba
@@ -578,6 +592,10 @@ function collectReferencedFootnotes(body: string, candidates: Footnote[]): Footn
   // Numbered references appear immediately after a word or punctuation, never
   // preceded by whitespace.  This avoids matching `v. 1) word` style references.
   for (const m of body.matchAll(/(?<=[^\s\d])(\d+)\)/g)) numberedRefs.add(m[1]);
+  // Unicode superscript footnote markers, e.g. `text.¹)`. Normalize to digits.
+  for (const m of body.matchAll(/([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\)/g)) {
+    numberedRefs.add(normalizeSuperscriptDigits(m[1]));
+  }
 
   // Preserve the order definitions were found on the contributing pages.
   const used: Footnote[] = [];
@@ -908,7 +926,7 @@ function splitSectionHeadingReference(heading: string): SectionOutline {
 }
 
 function extractInlineHeading(line: string): string | null {
-  const dotLabel = /^([A-Z][^.\n]{2,100}\.)\s+--\s+(?:[Vv]\.\s*\d+|Chap\.\s*\d+)/.exec(line);
+  const dotLabel = /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(line);
   if (dotLabel) return cleanHeading(dotLabel[1]);
   const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
   if (colonLabel) return cleanHeading(colonLabel[1]);
@@ -1026,14 +1044,18 @@ async function listVolumes(): Promise<string[]> {
 
 async function loadVolumePages(volume: string): Promise<PageFile[]> {
   const dir = join(PAGES_DIR, volume);
-  const files = (await readdir(dir))
-    .filter((name) => name.endsWith(".md"))
-    .sort();
+  const files = (await readdir(dir)).filter((name) => name.endsWith(".md"));
   const pages: PageFile[] = [];
   for (const file of files) {
     const raw = await readFile(join(dir, file), "utf8");
     pages.push(parsePage(volume, file, raw));
   }
+  pages.sort((a, b) => {
+    if (a.printedPage != null && b.printedPage != null && a.printedPage !== b.printedPage) {
+      return a.printedPage - b.printedPage;
+    }
+    return a.fileName.localeCompare(b.fileName);
+  });
   return pages;
 }
 
