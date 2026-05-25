@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "deploy": "astro build && wrangler deploy",
-    "build:content": "node scripts/build-content.ts"
+    "build:content": "node scripts/build-content.ts",
+    "debug:headings": "node scripts/debug-headings.ts"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",

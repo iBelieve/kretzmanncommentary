@@ -39,12 +39,12 @@ const BOOKS: Book[] = [
   { ord: 16, code: "NEH", name: "Nehemiah", patterns: [/\bNEHEMIAH\b/] },
   { ord: 17, code: "EST", name: "Esther", patterns: [/\bESTHER\b/] },
   { ord: 18, code: "JOB", name: "Job", patterns: [/\bBOOK OF JOB\b/] },
-  { ord: 19, code: "PSA", name: "Psalms", patterns: [/\bPSALMS?\b/] },
+  { ord: 19, code: "PSA", name: "Psalms", patterns: [/\bBOOK OF PSALMS\b/, /\bTHE PSALMS\b/] },
   { ord: 20, code: "PRO", name: "Proverbs", patterns: [/\bPROVERBS\b/] },
   { ord: 21, code: "ECC", name: "Ecclesiastes", patterns: [/\bECCLESIASTES\b/] },
   { ord: 22, code: "SNG", name: "Song of Solomon", patterns: [/\bSONG OF (?:SOLOMON|SONGS)\b/, /\bCANTICLES\b/] },
   { ord: 23, code: "ISA", name: "Isaiah", patterns: [/\bISAIAH\b/] },
-  { ord: 24, code: "JER", name: "Jeremiah", patterns: [/\bJEREMIAH\b/] },
+  { ord: 24, code: "JER", name: "Jeremiah", patterns: [/\bBOOK\b.*?\bJEREMIAH\b/, /\bPROPHET\b.*?\bJEREMIAH\b/] },
   { ord: 25, code: "LAM", name: "Lamentations", patterns: [/\bLAMENTATIONS\b/] },
   { ord: 26, code: "EZK", name: "Ezekiel", patterns: [/\bEZEKIEL\b/] },
   { ord: 27, code: "DAN", name: "Daniel", patterns: [/\bDANIEL\b/] },
@@ -62,9 +62,9 @@ const BOOKS: Book[] = [
   { ord: 39, code: "MAL", name: "Malachi", patterns: [/\bMALACHI\b/] },
   { ord: 40, code: "MAT", name: "Matthew", patterns: [/\bMATTHEW\b/] },
   { ord: 41, code: "MRK", name: "Mark", patterns: [/\bMARK\b/] },
-  { ord: 42, code: "LUK", name: "Luke", patterns: [/\bLUKE\b/] },
+  { ord: 42, code: "LUK", name: "Luke", patterns: [/\bGOSPEL\b.*?\bLUKE\b/] },
   // Revelation must be detected before Gospel of John so "REVELATION OF SAINT JOHN" wins.
-  { ord: 66, code: "REV", name: "Revelation", patterns: [/\bREVELATION\b/, /\bAPOCALYPSE\b/] },
+  { ord: 66, code: "REV", name: "Revelation", patterns: [/\bREVELATION\b.*?\b(?:JOHN|DIVINE)\b/, /\bBOOK\b.*?\bREVELATION\b/, /\bAPOCALYPSE\b/] },
   // Numbered Johannine epistles must be detected before the unqualified Gospel.
   { ord: 62, code: "1JN", name: "1 John", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bEPISTLE\b.*?\bJOHN\b/] },
   { ord: 63, code: "2JN", name: "2 John", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bEPISTLE\b.*?\bJOHN\b/] },
@@ -348,23 +348,53 @@ function splitFirstParagraph(piece: string): { firstParagraph: string; rest: str
   return { firstParagraph: piece.slice(0, idx), rest: piece.slice(idx) };
 }
 
-function classifyHeading(
+function formatNumberRange(start: number, end: number): string {
+  return start === end ? String(start) : `${start}-${end}`;
+}
+
+function warnPrintedPageGaps(pages: PageFile[], warnings: Warning[]): void {
+  let previous: PageFile | null = null;
+  for (const page of pages) {
+    if (page.printedPage === null) continue;
+    if (
+      previous?.printedPage !== null &&
+      previous?.printedPage !== undefined &&
+      page.printedPage > previous.printedPage + 1
+    ) {
+      warnings.push({
+        source: `${page.volume}/${page.fileName}`,
+        message: `printed page number gap after ${previous.fileName}: missing printed page(s) ${
+          formatNumberRange(previous.printedPage + 1, page.printedPage - 1)
+        }`,
+      });
+    }
+    previous = page;
+  }
+}
+
+function classifyBookHeading(heading: string): Book | null {
+  const cleaned = cleanHeading(heading);
+  const upper = cleaned.toUpperCase();
+  for (const book of BOOKS) {
+    if (book.patterns.some((re) => re.test(upper))) {
+      return book;
+    }
+  }
+  return null;
+}
+
+function classifyBookChildHeading(
   heading: string,
-): { kind: "chapter"; number: number }
+): { kind: "intro" }
+  | { kind: "chapter"; number: number }
   | { kind: "psalm"; number: number }
-  | { kind: "book"; book: Book }
   | { kind: "article" } {
   const cleaned = cleanHeading(heading);
+  if (/^INTRODUCTION$/i.test(cleaned)) return { kind: "intro" };
   const chMatch = cleaned.match(/^CHAPTER\s+(\d+)\s*$/i);
   if (chMatch) return { kind: "chapter", number: Number(chMatch[1]) };
   const psMatch = cleaned.match(/^PSALM\s+(\d+)\s*$/i);
   if (psMatch) return { kind: "psalm", number: Number(psMatch[1]) };
-  const upper = cleaned.toUpperCase();
-  for (const book of BOOKS) {
-    if (book.patterns.some((re) => re.test(upper))) {
-      return { kind: "book", book };
-    }
-  }
   return { kind: "article" };
 }
 
@@ -399,44 +429,57 @@ type ArticleSegment = {
 
 type Segment = ChapterSegment | BookIntroSegment | ArticleSegment;
 
-type H1Section = { heading: string; body: string; start: number; end: number };
+type HeadingBlock = {
+  level: 1 | 2;
+  heading: string;
+  body: string;
+  start: number;
+  end: number;
+};
 
-function splitH1Sections(joined: string): H1Section[] {
+function splitHeadingBlocks(joined: string): HeadingBlock[] {
   // Walk character-by-character via line scanning while tracking byte offsets
-  // so each section knows its character range in the joined corpus.
-  const sections: H1Section[] = [];
+  // so each heading block knows its character range in the joined corpus.
+  const blocks: HeadingBlock[] = [];
   let pos = 0;
-  let current: { heading: string; bodyStart: number; lines: string[] } | null = null;
+  let current: { level: 1 | 2; heading: string; bodyStart: number; lines: string[] } | null = null;
   const lines = joined.split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const lineStart = pos;
     const lineLen = line.length + 1; // +1 for the newline split removed
     pos += lineLen;
-    const m = /^# (.+?)\s*$/.exec(line);
+    const m = /^(#{1,2}) (.+?)\s*$/.exec(line);
     if (m) {
       if (current) {
-        sections.push({
+        blocks.push({
+          level: current.level,
           heading: current.heading,
           body: current.lines.join("\n").trim(),
           start: current.bodyStart,
           end: lineStart,
         });
       }
-      current = { heading: m[1].trim(), bodyStart: pos, lines: [] };
+      current = {
+        level: m[1].length as 1 | 2,
+        heading: m[2].trim(),
+        bodyStart: pos,
+        lines: [],
+      };
     } else if (current) {
       current.lines.push(line);
     }
   }
   if (current) {
-    sections.push({
+    blocks.push({
+      level: current.level,
       heading: current.heading,
       body: current.lines.join("\n").trim(),
       start: current.bodyStart,
       end: pos,
     });
   }
-  return sections;
+  return blocks;
 }
 
 function pagesOverlapping(ranges: PageRange[], start: number, end: number): PageFile[] {
@@ -473,101 +516,240 @@ function collectReferencedFootnotes(body: string, candidates: Footnote[]): Footn
 }
 
 function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
-  const raw = splitH1Sections(join.corpus);
+  const raw = splitHeadingBlocks(join.corpus);
   const segments: Segment[] = [];
   let currentBook: Book | null = null;
   let lastChapterByBook = new Map<number, number>();
   let articleCountByBook = new Map<number, number>();
 
-  const attachFootnotes = (section: H1Section): Footnote[] => {
-    const pages = pagesOverlapping(join.ranges, section.start, section.end);
+  const attachFootnotes = (block: HeadingBlock): Footnote[] => {
+    const pages = pagesOverlapping(join.ranges, block.start, block.end);
     const candidates: Footnote[] = [];
     for (const page of pages) candidates.push(...page.footnotes);
-    return collectReferencedFootnotes(section.body, candidates);
+    return collectReferencedFootnotes(block.body, candidates);
   };
 
-  for (const section of raw) {
-    const classification = classifyHeading(section.heading);
+  const emitIntro = (book: Book, block: HeadingBlock, body = block.body): void => {
+    if (body.trim() === "") return;
+    segments.push({
+      kind: "book-intro",
+      book,
+      heading: block.heading,
+      body,
+      footnotes: attachFootnotes(block),
+    });
+  };
+
+  const emitChapter = (book: Book, number: number, block: HeadingBlock): void => {
+    const prev = lastChapterByBook.get(book.ord);
+    if (prev != null && number !== prev + 1) {
+      warnings.push({
+        source: `${book.name} chapter ${number}`,
+        message: `non-sequential chapter (previous was ${prev})`,
+      });
+    }
+    lastChapterByBook.set(book.ord, number);
+    segments.push({
+      kind: "chapter",
+      book,
+      number,
+      heading: block.heading,
+      body: block.body,
+      footnotes: attachFootnotes(block),
+    });
+  };
+
+  const emitArticle = (block: HeadingBlock): void => {
+    let order: number | null = null;
+    let afterChapter: number | null = null;
+    if (currentBook) {
+      order = (articleCountByBook.get(currentBook.ord) ?? 0) + 1;
+      articleCountByBook.set(currentBook.ord, order);
+      afterChapter = lastChapterByBook.get(currentBook.ord) ?? null;
+    }
+    segments.push({
+      kind: "article",
+      book: currentBook,
+      heading: block.heading,
+      body: block.body,
+      order,
+      afterChapter,
+      footnotes: attachFootnotes(block),
+    });
+  };
+
+  for (let i = 0; i < raw.length; i++) {
+    const block = raw[i];
+    if (block.level === 1) {
+      const book = classifyBookHeading(block.heading);
+      if (book) {
+        currentBook = book;
+        if (isSingleChapterBook(book)) {
+          const split = splitSingleChapterBookBody(block);
+          if (split) {
+            emitIntro(book, split.intro);
+            emitChapter(book, 1, split.chapter);
+            for (const article of split.trailingArticles) emitArticle(article);
+            continue;
+          }
+        }
+        emitIntro(book, block);
+        continue;
+      }
+    }
+
+    const classification = classifyBookChildHeading(block.heading);
     switch (classification.kind) {
-      case "book": {
-        currentBook = classification.book;
-        segments.push({
-          kind: "book-intro",
-          book: classification.book,
-          heading: section.heading,
-          body: section.body,
-          footnotes: attachFootnotes(section),
-        });
+      case "intro": {
+        if (currentBook) {
+          if (isSingleChapterBook(currentBook)) {
+            const split = splitSingleChapterBookBody(block);
+            if (split) {
+              emitIntro(currentBook, split.intro);
+              emitChapter(currentBook, 1, split.chapter);
+              for (const article of split.trailingArticles) emitArticle(article);
+              break;
+            }
+          }
+          emitIntro(currentBook, block);
+        } else {
+          emitArticle(block);
+        }
         break;
       }
       case "chapter": {
         if (!currentBook) {
           warnings.push({
-            source: `heading: ${section.heading}`,
+            source: `heading: ${block.heading}`,
             message: `chapter heading with no active book; skipping`,
           });
           continue;
         }
-        const prev = lastChapterByBook.get(currentBook.ord);
-        if (prev != null && classification.number !== prev + 1) {
-          warnings.push({
-            source: `${currentBook.name} chapter ${classification.number}`,
-            message: `non-sequential chapter (previous was ${prev})`,
-          });
-        }
-        lastChapterByBook.set(currentBook.ord, classification.number);
-        segments.push({
-          kind: "chapter",
-          book: currentBook,
-          number: classification.number,
-          heading: section.heading,
-          body: section.body,
-          footnotes: attachFootnotes(section),
-        });
+        emitChapter(currentBook, classification.number, block);
         break;
       }
       case "psalm": {
         if (!currentBook || currentBook.code !== "PSA") {
           warnings.push({
-            source: `heading: ${section.heading}`,
+            source: `heading: ${block.heading}`,
             message: `psalm heading outside Psalms (current book: ${currentBook?.name ?? "none"})`,
           });
           continue;
         }
-        lastChapterByBook.set(currentBook.ord, classification.number);
-        segments.push({
-          kind: "chapter",
-          book: currentBook,
-          number: classification.number,
-          heading: section.heading,
-          body: section.body,
-          footnotes: attachFootnotes(section),
-        });
+        emitChapter(currentBook, classification.number, block);
         break;
       }
       case "article": {
-        let order: number | null = null;
-        let afterChapter: number | null = null;
-        if (currentBook) {
-          order = (articleCountByBook.get(currentBook.ord) ?? 0) + 1;
-          articleCountByBook.set(currentBook.ord, order);
-          afterChapter = lastChapterByBook.get(currentBook.ord) ?? null;
-        }
-        segments.push({
-          kind: "article",
-          book: currentBook,
-          heading: section.heading,
-          body: section.body,
-          order,
-          afterChapter,
-          footnotes: attachFootnotes(section),
-        });
+        emitArticle(block);
         break;
       }
     }
   }
 
   return segments;
+}
+
+function isSingleChapterBook(book: Book): boolean {
+  return book.code === "OBA" || book.code === "PHM" || book.code === "2JN" ||
+    book.code === "3JN" || book.code === "JUD";
+}
+
+type SingleChapterSplit = {
+  intro: HeadingBlock;
+  chapter: HeadingBlock;
+  trailingArticles: HeadingBlock[];
+};
+
+function splitSingleChapterBookBody(block: HeadingBlock): SingleChapterSplit | null {
+  const marker = findSingleChapterStart(block.body);
+  if (marker === -1) return null;
+  const introBody = block.body.slice(0, marker).trim();
+  const chapterAndAfter = splitTrailingSingleChapterArticles(
+    block.body.slice(marker),
+    block.start + marker,
+    block.end,
+  );
+  const chapterBody = chapterAndAfter.chapterBody.trim();
+  if (chapterBody === "") return null;
+  return {
+    intro: {
+      level: block.level,
+      heading: block.heading,
+      body: introBody,
+      start: block.start,
+      end: block.start + marker,
+    },
+    chapter: {
+      level: block.level,
+      heading: "CHAPTER 1.",
+      body: chapterBody,
+      start: block.start + marker,
+      end: chapterAndAfter.chapterEnd,
+    },
+    trailingArticles: chapterAndAfter.articles,
+  };
+}
+
+function findSingleChapterStart(body: string): number {
+  const patterns = [
+    /^## (?!INTRODUCTION\b).+$/gim,
+    /^### .+$/gim,
+    /^[A-Z][^.\n]{2,100}\.\s+--\s+[Vv]\.\s*\d+/gm,
+    /^[A-Z][^:\n]{2,100}:\s+\*\*[Vv]\./gm,
+  ];
+  let first = -1;
+  for (const re of patterns) {
+    const m = re.exec(body);
+    if (!m) continue;
+    if (first === -1 || m.index < first) first = m.index;
+  }
+  return first;
+}
+
+function splitTrailingSingleChapterArticles(
+  body: string,
+  bodyStart: number,
+  bodyEnd: number,
+): { chapterBody: string; chapterEnd: number; articles: HeadingBlock[] } {
+  const articleStarts: { index: number; heading: string; bodyStart: number }[] = [];
+  const headingRe = /^### (.+?)\s*$/gm;
+  for (const m of body.matchAll(headingRe)) {
+    const heading = m[1].trim();
+    if (isSingleChapterSectionHeading(heading)) continue;
+    articleStarts.push({
+      index: m.index,
+      heading,
+      bodyStart: m.index + m[0].length + 1,
+    });
+  }
+  if (articleStarts.length === 0) {
+    return { chapterBody: body, chapterEnd: bodyEnd, articles: [] };
+  }
+
+  const firstArticle = articleStarts[0];
+  const articles: HeadingBlock[] = [];
+  for (let i = 0; i < articleStarts.length; i++) {
+    const current = articleStarts[i];
+    const next = articleStarts[i + 1];
+    const end = next ? bodyStart + next.index : bodyEnd;
+    articles.push({
+      level: 2,
+      heading: current.heading,
+      body: body.slice(current.bodyStart, next?.index).trim(),
+      start: bodyStart + current.bodyStart,
+      end,
+    });
+  }
+
+  return {
+    chapterBody: body.slice(0, firstArticle.index),
+    chapterEnd: bodyStart + firstArticle.index,
+    articles,
+  };
+}
+
+function isSingleChapterSectionHeading(heading: string): boolean {
+  return /\bVv?\.\s*\d/.test(heading) || isBibleReferenceHeading(cleanHeading(heading));
 }
 
 function formatFootnotes(footnotes: Footnote[]): string {
@@ -593,10 +775,27 @@ function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
 function extractSectionHeadings(body: string): string[] {
   const headings: string[] = [];
   for (const line of body.split("\n")) {
-    const m = /^## (.+?)\s*$/.exec(line);
-    if (m) headings.push(cleanHeading(m[1]));
+    const h3 = /^### (.+?)\s*$/.exec(line);
+    if (h3) {
+      const heading = cleanHeading(h3[1]);
+      if (!isBibleReferenceHeading(heading)) headings.push(heading);
+      continue;
+    }
+    const dotLabel = /^([A-Z][^.\n]{2,100}\.)\s+--\s+[Vv]\.\s*\d+/.exec(line);
+    if (dotLabel) {
+      headings.push(cleanHeading(dotLabel[1]));
+      continue;
+    }
+    const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
+    if (colonLabel) {
+      headings.push(cleanHeading(colonLabel[1]));
+    }
   }
   return headings;
+}
+
+function isBibleReferenceHeading(heading: string): boolean {
+  return /^(?:[1-3]\s*)?(?:Gen|Ex|Lev|Num|Deut|Josh|Judg|Ruth|[12]\s*Sam|[12]\s*Kings|[12]\s*Chron|Ezra|Neh|Esth|Job|Ps|Prov|Eccl|Song|Is|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Mark|Luke|John|Acts|Rom|[12]\s*Cor|Gal|Eph|Phil|Col|[12]\s*Thess|[12]\s*Tim|Titus|Philem|Heb|James|[12]\s*Pet|[123]\s*John|Jude|Rev)\.?\s+\d/.test(heading);
 }
 
 function extractSummary(body: string): string | null {
@@ -678,14 +877,15 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const folder = join(OUT_DIR, bookFolder(seg.book), "chapters");
     await mkdir(folder, { recursive: true });
     const sections = extractSectionHeadings(seg.body);
-    const summary = isNewTestament(seg.book.ord) ? extractSummary(seg.body) : null;
-    if (isNewTestament(seg.book.ord) && summary === null) {
+    const shouldExtractSummary = isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
+    const summary = shouldExtractSummary ? extractSummary(seg.body) : null;
+    if (shouldExtractSummary && summary === null) {
       warnings.push({
         source: `${seg.book.name} ${seg.number}`,
         message: `no summary found at end of New Testament chapter`,
       });
     }
-    if (sections.length === 0) {
+    if (isNewTestament(seg.book.ord) && sections.length === 0) {
       warnings.push({
         source: `${seg.book.name} ${seg.number}`,
         message: `no section headings (H2) found in chapter`,
@@ -751,6 +951,7 @@ async function main(): Promise<void> {
   const segments: Segment[] = [];
   for (const vol of volumes) {
     const pages = await loadVolumePages(vol);
+    warnPrintedPageGaps(pages, warnings);
     const join = joinPages(pages, warnings);
     segments.push(...buildSegments(join, warnings));
   }
