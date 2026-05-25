@@ -4,6 +4,11 @@ title: Introduction
 book: Genesis
 bookId: 1
 bookCode: GEN
+printed_pages:
+  - 1
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 17
 ---
 The Book of Genesis (beginning) is the first of five books known collectively as the Pentateuch, which the many Scriptural references in the later books of the Old Testament as well as those of the New Testament compel us to ascribe to the authorship of Moses. In the Book of Genesis the inspired author presents a record of the origin of the world, of the human race, of the institution of marriage, of the beginning of sin, of the first judgment of God upon a sinful world, of the first preaching of the Gospel, and of the beginning of the chosen race as the bearers of the Messianic prophecies.
 

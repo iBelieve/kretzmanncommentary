@@ -6,6 +6,11 @@ bookId: 45
 bookCode: ROM
 order: 3
 afterChapter: 14
+printed_pages:
+  - 77
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 95
 ---
 The admonition which St. Paul gave to the weak in faith in the congregation at Rome as well as to their stronger brethren is the most complete instruction which we have as to the use of things indifferent, such as are in themselves harmless, but may under circumstances become sin. For this was the point of distinction between the strong and weak in the congregation, that the former made use of their Christian liberty and believed that all the gifts of God could be enjoyed, while the latter were in doubt concerning the eating of meat and the drinking of wine, and were always battling with a bad conscience.
 

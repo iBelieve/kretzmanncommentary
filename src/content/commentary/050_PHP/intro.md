@@ -4,6 +4,11 @@ title: Introduction
 book: Philippians
 bookId: 50
 bookCode: PHP
+printed_pages:
+  - 294
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 312
 ---
 Philippi was the metropolis and most important city in the eastern part of Macedonia, near the borders of Thrace, to which it had formerly belonged, having at that time the name Crenides, or "Fountains," from the numerous springs in the vicinity. The Macedonian monarch Philip, the father of Alexander the Great, took the city from the Thracians on account of rich gold deposits in the neighborhood, renaming it in his honor and strongly fortifying it. This was in 358 B. C. Julius Caesar planted a colony of Roman citizens here. In the year 42 B. C. the famous battle between Brutus and Cassius, on the one side, and Octavius (later Caesar Augustus) and Mark Antony, on the other, was fought near Philippi, in which the former were defeated and the fate of the empire was decided. When Octavius became emperor, he confirmed the action of Julius Caesar by formally declaring Philippi to be a Roman colony and giving to its inhabitants the rights of Roman citizens, with the usual Roman officials, who, by courtesy, were called "praetors" in the colonies. Philippi was too far from the head of the Aegean Sea to become a great commercial center, and therefore only few Jews had settled there. There was no synagog, the faithful assembling on the banks of the little river Zygactes, which flowed near the city, Acts 16, 13.
 

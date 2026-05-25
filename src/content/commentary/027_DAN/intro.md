@@ -4,6 +4,11 @@ title: Introduction
 book: Daniel
 bookId: 27
 bookCode: DAN
+printed_pages:
+  - 603
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 617
 ---
 Daniel, according to the testimony of this book and of various historical references, cp. Matt. 24, 15. 21; Mark 13, 19; 1 Pet. 1, 10. 11; 2 Thess. 2, 3. 4, its author, was a member of one of the foremost Jewish families, possibly even of kingly descent. Having been led away into captivity at one of the conquests of Jerusalem, about in the year 606 B. C., he was taken to Babylon and there, under the name Belteshazzar, trained for special service at the court of Nebuchadnezzar. Although surrounded by temptations of every kind, Daniel remained true to the religion of his fathers. God endowed him with an extraordinary measure of wisdom, particularly with reference to the interpretation of dreams. Owing to the fact that he gave the correct explanation of a strange dream of the king, he was elevated to a high position in the kingdom, in which he was continued by some of Nebuchadnezzar's successors, such as Evil-merodach, Belshazzar, and later Darius. He was still living when Cyrus became the head of the empire, but did not return to Jerusalem with the other exiles. Cp. Ezra 1, 2. The fame of his wisdom and of his justice extended far beyond his immediate neighborhood and beyond the circle of his own people. Apparently Daniel reached an age of more than ninety years, but there is no authentic account of the time and manner of his death, although there is some apocryphal material concerning various incidents in his life.
 

@@ -4,6 +4,11 @@ title: Introduction
 book: 2 Samuel
 bookId: 10
 bookCode: 2SA
+printed_pages:
+  - 509
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 525
 ---
 This book is merely a continuation of the First Book of Samuel, having originally formed a single book with it. So far, then, as authorship, probable date of writing, and other questions pertaining to the general understanding of the book are concerned, the remarks in the introduction to the first book apply. The Second Book of Samuel contains the history of David's rule over Judah and Israel, seven years in Hebron over Judah only, thirty-three years in Jerusalem over the entire nation, during which time the Golden Age of the Old Testament was ushered in. There is also a full account of David's transgression and of his subsequent repentance, while the last chapters tell of the end of his reign.
 

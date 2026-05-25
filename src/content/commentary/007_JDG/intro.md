@@ -4,6 +4,11 @@ title: Introduction
 book: Judges
 bookId: 7
 bookCode: JDG
+printed_pages:
+  - 403
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 419
 ---
 The Book of Judges covers a period of some three hundred and fifty years, from approximately 1440 to 1090 B. C. It is named from the heroes who were appointed by God as leaders of Israel in the period succeeding Joshua and ending with the rise of Samuel. The exploits of these champions of Israel, whom the Lord endowed with miraculous power in conquering their heathen enemies, form the central and principal part of the book. They are called Judges because they held the highest civil authority in the nation, and they are called Saviors because they repeatedly delivered Israel from its enemies.
 

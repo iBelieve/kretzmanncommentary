@@ -4,6 +4,11 @@ title: Introduction
 book: Colossians
 bookId: 51
 bookCode: COL
+printed_pages:
+  - 317
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 335
 ---
 Colosse, or Colossae, was a city in the southwestern part of Phrygia, in Asia Minor, on the Lycus River, not far from its junction with the Meander. It was situated on an eminence about ten or fifteen miles southeast of Hierapolis and Laodicea, and about one hundred miles east of Ephesus, on the great caravan road from the Aegean to the Euphrates. At one time it was a flourishing commercial center, but it declined in importance and population as other cities gained its eastern trade. About a year after the writing of this epistle, according to the historian Eusebius, it was destroyed by an earthquake, which also laid a large part of the neighboring cities waste. At present the site of ancient Colossae is occupied by a small town called Konos, or Chonas. Ruins of the former city have been uncovered in recent years. The inhabitants of this part of Phrygia presented a mixed character, Greeks, Phrygians, and Jews. Their chief industry was the dyeing of wool for the sheep of this section of Asia Minor were noted for their fleece, which assumed a very fine gloss when treated in the proper manner.
 

@@ -6,6 +6,14 @@ bookId: 41
 bookCode: MRK
 order: 3
 afterChapter: 7
+printed_pages:
+  - 204
+  - 205
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 226
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 227
 ---
 The Lutheran Church has always held that it is a matter of indifference, so far as the command of God is concerned, and therefore a point of Christian liberty, whether Baptism is performed by immersion or dipping, by sprinkling, by pouring, or by washing, the essential thing being the application of water, not the form of this application. Other church bodies are very narrow in this respect, the Greek Catholic Church maintaining that a threefold immersion is necessary, and the Baptist and Campbellite churches insisting that immersion it must be, at all costs.
 

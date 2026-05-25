@@ -4,6 +4,17 @@ title: Introduction
 book: John
 bookId: 43
 bookCode: JHN
+printed_pages:
+  - 403
+  - 404
+  - 405
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 425
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 426
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 427
 ---
 Although the author of the last Gospel does not mention his name, he describes himself with sufficient exactness to make it clear that he was none other than John, the "beloved disciple." He was the son of a Galilean fisherman, by the name of Zebedee, and of Salome, a very faithful and devoted follower of Jesus, who did not even forsake her Master when He was hanging on the cross, Matt. 27, 56; Mark 15, 40. John, together with his older brother James, followed his father's occupation on the Sea of Galilee at the time Jesus called him to the apostleship, Matt. 4, 21. 22; Mark 1, 19. 20; Luke 5, 1--10. There are some indications that John was well acquainted in Jerusalem and in Judea, where he had become a disciple of John the Baptist, John 1, 35--40. He was known to the high priest, chap. 18, 15. He had an intimate knowledge of the Temple, the Temple equipment, and the Temple worship, as the entire Apocalypse shows, and may therefore have been of priestly descent. He seems to have owned a house in Jerusalem, chap. 19, 27. He returned with Jesus to Galilee, chap. 2, 2. 12, and therefore could hardly have been the bridegroom at the marriage of Cana, as tradition has it. When Jesus, soon after, publicly entered on His Messianic ministry in Galilee, John and James were among the first to be called by Him, Matt. 4, 21. 22. These two brothers, together with Peter, were the most confidential disciples of Christ. They alone were chosen by Him to be present at the raising of the daughter of Jairus, Luke 8, 51, at the transfiguration, Matt. 17, 2; Mark 9, 2; Luke 9, 28; during His agony in the garden, Matt. 26, 37; Mark 14, 33. And John was present also under the cross, John 19, 26. He was a witness of the Lord's death and saw the soldier pierce His side with a spear, 19, 34. 35. He was one of the first of the disciples to visit the sepulcher after the resurrection of Christ, and was present with the other disciples when Jesus showed Himself to them on the evening of the first Easter Day, and likewise eight days after, chap. 20, 19--29. Together with Peter, John cured a man who had been lame from his mother's womb, for which act he was cast into prison, Acts 3, 1--10. He was afterwards sent to Samaria, to invoke the Holy Ghost on those that had been converted by Philip the Deacon, Acts 8, 5--25. The Apostle Paul informs us, Gal. 2, that John was present at the council of Jerusalem, of which an account is given Acts 15. There can be no doubt that John was present at most of the happenings related by him in his gospel, that he was an eye- and ear-witness of the Lord's labors, journeyings, discourses, miracles, Passion, crucifixion, resurrection, and ascension.
 

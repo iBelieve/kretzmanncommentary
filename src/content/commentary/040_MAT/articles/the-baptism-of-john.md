@@ -6,6 +6,14 @@ bookId: 40
 bookCode: MAT
 order: 3
 afterChapter: 3
+printed_pages:
+  - 16
+  - 17
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 38
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 39
 ---
 When John the Baptist came into the wilderness of Judea with his message and baptism of repentance, he was not foisting upon the people a new and strange ceremony of which they had never heard. On the contrary, divers washings, many different kinds of Levitical baptisms, had been known to the Jews since the time of Moses. The rite originated in the ceremonial lustration of the unclean, Gen. 35, 2; Ex. 19, 10; Num. 19, 7; Judith 12, 7, and was soon extended to embrace every form of Levitical purifying that was done with water, Heb. 9, 10.
 

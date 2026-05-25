@@ -4,6 +4,14 @@ title: Introduction
 book: Ephesians
 bookId: 49
 bookCode: EPH
+printed_pages:
+  - 260
+  - 261
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 278
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 279
 ---
 To Ephesus, the flourishing metropolis of Ionia, the capital and commercial center of the great and wealthy Roman province of proconsular Asia, in Western Asia Minor, the seat of Greek learning and science, the home of the heathen cult of the goddess Diana and of witchcraft and superstition as well, St. Paul had come on his second journey, Acts 18, 19--21. Finding it impossible to remain for the length of time that he himself desired and that the few Christians of the city pleaded for, he returned to Ephesus on his third journey, at the end of the year 52 or somewhat later, Acts 19, 1, remaining there for almost three years, and preaching the Gospel with remarkable success, "so that all they which dwelt in Asia heard the Word of the Lord Jesus, both Jews and Greeks," Acts 19, 10. The congregation at Ephesus, although begun with a nucleus of Jewish Christians, consisted chiefly of Gentile Christians, Acts 20, 21; Eph. 3, 1, and, by reason of its size and growth in knowledge soon held the position of chief church in that region of Asia, Acts 20, 17--38. After the end of the first Roman captivity, Paul visited the congregation once more, leaving Timothy in charge of the work, 1 Tim. 1, 3; 3, 14; 4, 13; 2 Tim. 1, 18. Still later the Apostle John lived in Ephesus. One of the messages which the Lord gave to John on the isle of Patmos for the seven churches in Asia Minor was addressed to the congregation at Ephesus, Rev. 2, 1--7.
 

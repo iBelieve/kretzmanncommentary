@@ -6,6 +6,17 @@ bookId: 40
 bookCode: MAT
 order: 6
 afterChapter: 16
+printed_pages:
+  - 91
+  - 92
+  - 93
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 113
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 114
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 115
 ---
 The doctrine of the primacy of Peter and of the supremacy of the popes, which is derived therefrom, is insisted upon by the Catholic theologians with the greatest vehemence. "From the very fact of the existence of a supreme head in the Jewish Church; from the fact that a head is always necessary for civil governments, for families, and corporations; from the fact, especially, that a visible head is essential to the maintenance of unity in the Church, while the absence of a head necessarily leads to anarchy, we are forced to conclude, even though positive evidence were wanting, that, in the establishment of His Church, it must have entered into the mind of the divine Lawgiver to place over it a primate invested with superior judicial powers. But have we any positive proof that Christ did appoint a supreme ruler over His Church? To those, indeed, who read the Scriptures with the single eye of pure intention, the most abundant evidence of this fact is furnished. To my mind, the New Testament establishes no doctrine, unless it satisfies every candid reader that our Lord gave plenipotentiary powers to Peter to govern the whole Church."[^129] The promise of the primacy, according to Catholic theologians, is found Matt. 16, 16--19, and its fulfilment John 21, 15--17, the word "sheep" there being applied to the pastors, and "lambs" to the lay people.
 

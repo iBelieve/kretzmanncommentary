@@ -4,6 +4,14 @@ title: Introduction
 book: 1 Corinthians
 bookId: 46
 bookCode: 1CO
+printed_pages:
+  - 86
+  - 87
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 104
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 105
 ---
 Of this epistle Luther writes, in his succinct way: "In this epistle St. Paul admonishes the Corinthians that they should be harmonious in faith and in doctrine, and attend to it that they learn this chief part well, namely, that Christ is our salvation, in whom all reason and wisdom is offended."1)
 

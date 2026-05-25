@@ -4,6 +4,14 @@ title: Introduction
 book: Ecclesiastes
 bookId: 21
 bookCode: ECC
+printed_pages:
+  - 260
+  - 261
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 276
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 277
 ---
 Luther writes, in the introduction to his exposition of this book: "This book is one of the most difficult books of all Holy Scriptures, into whose depths no one, till now, has fully penetrated; yea, rather, through improper explanations of many it has been so corrupted that it is almost a greater task to cleanse and liberate our author from the dreams of those people, which they have brought into the text, than to show the true meaning. There was, however, a twofold reason why this book was unusually dark to others. The one is that they did not see the purpose and the scope of the author. ... The other reason is based upon their ignorance of the Hebrew language and upon a certain peculiar manner of expressing himself which the author has, one which deviates from the ordinary usage of language and differs widely from our own manner of speaking. The consequence has been that this book, which in many respects is worthy of being in the hands of all men daily, with which, moreover, the leaders of a community should particularly be familiar, ... has been deprived of its name and dignity and been cast aside in miserable contempt, so that we to-day have neither the use nor the effect of it. ... Therefore our first endeavor must be to mark the scope of the book, what it intends to accomplish and what is its object."1)
 

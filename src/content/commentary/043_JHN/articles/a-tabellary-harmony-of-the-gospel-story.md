@@ -6,6 +6,14 @@ bookId: 43
 bookCode: JHN
 order: 4
 afterChapter: 21
+printed_pages:
+  - 530
+  - 531
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 552
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 553
 ---
 The prolog of John's gospel. John 1, 1--18.
 

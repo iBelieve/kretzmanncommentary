@@ -6,6 +6,14 @@ bookId: 40
 bookCode: MAT
 order: 9
 afterChapter: 28
+printed_pages:
+  - 162
+  - 163
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 184
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 185
 ---
 In view of the fact that the rights of children, so called and real, are being discussed more and more at teachers' conventions, mothers' meetings, neighborhood clubs, federations of woman's clubs, and in countless other organizations, it seems almost like an anachronism to hear the objection to children's baptism voiced time and again with great emphasis and bitterness.
 

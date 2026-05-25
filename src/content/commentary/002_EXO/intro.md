@@ -4,6 +4,14 @@ title: Introduction
 book: Exodus
 bookId: 2
 bookCode: EXO
+printed_pages:
+  - 111
+  - 112
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 127
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 128
 ---
 The second book of Moses, called Exodus (going out, departure), has been recognized as a distinct book since the time of the Jewish Church. It is not a continuation, but a sequel of the Book of Genesis, a long interval of time being passed over without record. The family of Jacob had now grown into a large nation, and the inspired author proceeds to show how the Lord carried out His promise of leading the children of Israel back to the land where Abraham, Isaac, and Jacob had been strangers. Gen. 15, 13--16; 35, 11. 12; 48, 21. 22; 50, 25. The main purpose of the book is to relate how the theocracy, the direct government of God, was established among the people of Israel by the solemn giving of the Law on Mount Sinai, the act by which God made and confirmed the covenant which He had hinted at to the patriarchs. The book tells the history of Israel from the time that God arranged for their departure out of Egypt until the time that the Tabernacle had been dedicated near Mount Horeb. A large part of the book is devoted to the legislation on Mount Sinai, which included not only the giving of the Moral, or Natural, Law in the form of the Ten Commandments, but also the Ceremonial, or Levitical, Law, which prescribed all forms of divine worship which were to be observed by the people of God in the centuries before the coming of Christ, and the Civil Law, which was given to the children of Israel as a separate people among the nations of the earth and which regulated their political affairs and provided for sanitary rules throughout the country.
 

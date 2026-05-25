@@ -6,6 +6,14 @@ bookId: 44
 bookCode: ACT
 order: 3
 afterChapter: 16
+printed_pages:
+  - 618
+  - 619
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 640
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 641
 ---
 ### (Theophany and Angelophany.)
 

@@ -4,6 +4,14 @@ title: Introduction
 book: Revelation
 bookId: 66
 bookCode: REV
+printed_pages:
+  - 589
+  - 590
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 607
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 608
 ---
 The Lord had given the Apostolic Church the special gift of prophecy, by which ordinary Christians as well as the apostles were able to predict future events. Prophetical passages are found in a number of books of the New Testament, for instance, 2 Thess. 2, 3--10; 1 Tim. 4, 1--3. But the prophecy of the last book of the Bible belongs to that special form of foretelling future events which is known as apocalypse, in which the future is unveiled to the eyes of the seer in the form of visions or pictures. Thus we have here a symbolic history of the fortunes of the Church from the first century to the end of time. "In a series of vivid pictures John was shown how the Church would develop, pass through dreadful conflicts with the wicked powers of earth and hell, and ultimately gain the victory."
 

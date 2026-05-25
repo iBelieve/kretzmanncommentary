@@ -4,6 +4,11 @@ title: Introduction
 book: Hosea
 bookId: 28
 bookCode: HOS
+printed_pages:
+  - 634
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 648
 ---
 Hosea ("Jehovah has redeemed,") was the son of Beeri, a citizen of the kingdom of Israel. He was an early contemporary of Isaiah and Micah. But while these two prophets preached in the southern kingdom, Hosea prophesied in the midst of the northern kingdom, which he regularly called Ephraim, which was then, in the eighth century before Christ, at the zenith of its power. Jeroboam II had greatly enlarged the borders of the land, so that the material prosperity of the country became proverbial. But to this outward glory of the kingdom its moral corruption corresponded, for shameless idolatry went hand in hand with an open transgression of all the commandments of the Second Table. The people of the land forgot and forsook the true God and followed after false gods. Chaps. 1, 2; 2, 5. 13; 3, 1; 4, 17.
 

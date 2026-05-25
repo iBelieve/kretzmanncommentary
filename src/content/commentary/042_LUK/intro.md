@@ -4,6 +4,14 @@ title: Introduction
 book: Luke
 bookId: 42
 bookCode: LUK
+printed_pages:
+  - 258
+  - 259
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 280
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 281
 ---
 There is no reason to doubt the tradition transmitted by the church historian Eusebius that the third gospel was written by Luke. This evangelist, whom Paul calls the "beloved physician," Col. 4, 14, was a heathen by birth, Col. 4, 11, who was born and grew up in Antioch, Acts 6, 5; 11, 19--28. There are many evidences of his profession in the gospel as well as in the Acts, Luke 4, 38; 5, 12; 6, 6; 7, 2; 8, 42; 10, 30--37; 16, 20--22; Acts 28, 8. He had received a good education and wrote in an easy, flowing, elegant style, a fact which gives his books a high rank also as literature. Luke had not known Jesus personally, but seems to have been converted in Antioch, probably by Paul, with whom he was connected in a lifelong, intimate friendship. The great apostle esteemed him very highly as a companion and assistant, Col. 4, 14; Philemon 24; 2 Tim. 4, 11. On Paul's second journey, Luke joined him at Troas and accompanied him to Philippi, Acts 16, 10--17. On the third journey, Luke was again among the companions of Paul, going with him from Philippi to Jerusalem, Acts 20, 5--21, 18. Afterwards, Luke made the voyage from Caesarea to Rome with Paul, the captive, and was with him in Rome, Acts 27, 1--28, 16. During the second captivity Luke was again with Paul, for which the apostle was duly thankful, 2 Tim. 4, 11. Outside of these facts nothing is known concerning Luke, either of the circumstances of his life or of the time and manner of his death.
 

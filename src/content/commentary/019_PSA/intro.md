@@ -4,6 +4,14 @@ title: Introduction
 book: Psalms
 bookId: 19
 bookCode: PSA
+printed_pages:
+  - 59
+  - 60
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 75
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 76
 ---
 The Book of Psalms, or the Psalter, is the great prayer-book of the Church of all times, the collection of divinely inspired odes or songs whose singing was of old accompanied by instruments of music. Under the guidance of God the Psalms as we now know them were at various times collected, five sections, or books, being distinguished (Ps. 41, 13; 72, 18. 19; 89, 52; 106, 48; 150), the final arrangement being made after the Babylonian Captivity by Ezra, as the tradition of the Jews has it.
 

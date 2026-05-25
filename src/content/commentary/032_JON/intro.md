@@ -4,6 +4,14 @@ title: Introduction
 book: Jonah
 bookId: 32
 bookCode: JON
+printed_pages:
+  - 670
+  - 671
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 684
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 685
 ---
 The prophet Jonah ("dove"), the son of Amittai, was undoubtedly identical with the man who is called a prophet in 2 Kings 14, 25. The village of Gath-hepher in Galilee, in the tribe of Zebulun, was his home town, which makes it probable that he lived under Jeroboam II of Israel and prophesied at about the end of the ninth century or at the beginning of the eighth century before Christ. The period in which he lived was approximately that of the prophets Amos and Hosea in the northern kingdom and of Isaiah and Micah in the southern kingdom. As he had announced to King Jeroboam the restoration of the ancient boundaries of the kingdom, whereby the glory and majesty of Israel were once more established, so he was here sent to Nineveh as a special messenger of the Lord in order to preach the need of repentance to this wicked Assyrian metropolis.
 

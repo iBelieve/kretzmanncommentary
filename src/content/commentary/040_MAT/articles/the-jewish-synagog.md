@@ -6,6 +6,11 @@ bookId: 40
 bookCode: MAT
 order: 4
 afterChapter: 4
+printed_pages:
+  - 22
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 44
 ---
 The synagogs, or meeting-houses, which are mentioned so frequently in the New Testament, especially in the gospels and in the Acts, originated during, or in consequence of, the Babylonian captivity, probably as the result of the great need of common worship felt by all when the Temple lay in ruins. At the time of Jesus they were scattered over the whole country of Palestine, even in small towns, since ten persons of respectability were sufficient to compose a synagog. Jerusalem was credited with 480, or at least 460, of these houses of worship. Generally, a community would build its own synagog, or else depend upon the charitable assistance of neighbors, or even on private munificence, Luke 7, 5.
 

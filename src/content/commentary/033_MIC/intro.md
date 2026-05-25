@@ -4,6 +4,11 @@ title: Introduction
 book: Micah
 bookId: 33
 bookCode: MIC
+printed_pages:
+  - 675
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 689
 ---
 The prophet Micah ("Who is like Jehovah?") was a native of Moresheth, near Gath, a small town about twenty miles southwest of Jerusalem, and therefore was known as the Morasthite. His prophetic activity extended through all or parts of the reigns of Jotham, Ahaz, and Hezekiah, kings of Judah, during the second half of the eighth century before Christ. He was therefore a contemporary of Isaiah and Hosea. Like the former prophet, he prophesied chiefly in Jerusalem, against the southern kingdom, but the northern kingdom is also included.
 

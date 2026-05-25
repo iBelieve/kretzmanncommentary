@@ -4,6 +4,14 @@ title: Introduction
 book: 1 Timothy
 bookId: 54
 bookCode: 1TI
+printed_pages:
+  - 368
+  - 369
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 386
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 387
 ---
 This is one of the four letters of St. Paul which were not addressed to entire congregations, but to individuals. Of these, the Epistle to Philemon was written for a very special reason, concerning the return of the runaway slave Onesimus to Colossae. The two letters to Timothy and that to Titus are known as the Pastoral Letters, because they were addressed to these men chiefly in their capacity as ministers and pastors, and because their contents are concerned chiefly with the pastoral care of the churches.
 

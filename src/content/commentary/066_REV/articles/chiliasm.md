@@ -6,6 +6,11 @@ bookId: 66
 bookCode: REV
 order: 1
 afterChapter: 20
+printed_pages:
+  - 650
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 668
 ---
 Chiliasm, or Millennialism, is that peculiar doctrine which expects an era of temporal bliss on earth, with an earthly kingdom for all believers, Christ being the King, while Satan and all forces of evil are removed from the earth for the time being. All this is supposed to take place before the Day of Judgment and to last for one thousand years according to human reckoning. Hence the name Millennialism, or Chiliasm, from the thousand years spoken of in this chapter.
 

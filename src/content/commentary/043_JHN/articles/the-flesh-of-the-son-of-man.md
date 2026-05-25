@@ -6,6 +6,11 @@ bookId: 43
 bookCode: JHN
 order: 3
 afterChapter: 6
+printed_pages:
+  - 447
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 469
 ---
 Since the time of the Reformation, the Reformed sects, almost without exception, have understood the passage John 6, 51--63 of the Lord's Supper, in order to bolster up their false doctrine concerning a mere spiritual eating and drinking in the Eucharist. Their standpoint may be summarized in one sentence: "Even if Christ does give us His flesh in the Holy Supper, it still has no value; for everything depends upon the spirit."
 

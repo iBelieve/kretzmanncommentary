@@ -6,6 +6,14 @@ bookId: 47
 bookCode: 2CO
 order: 1
 afterChapter: 13
+printed_pages:
+  - 225
+  - 226
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 243
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 244
 ---
 Until a few years ago this subject was broached in many congregations only with fear and trembling, because, for some reason or other, it was not considered proper to think and speak of the business of the congregation as such. But due to an agitation which was inaugurated chiefly by the members of the congregations themselves, the prevalent idea of an onerous duty has been replaced in most communities by that of a cherished privilege. Just as the pastors are the stewards of the mysteries of God and are expected, in the name of Jesus and in the stead of the congregations, to dispense freely from the unlimited treasures of God's grace, so all church-members, being stewards of the goodness of God and holding their property in trust for the Lord, are investing the property entrusted to them in the interest of the Owner and are realizing rich returns.
 

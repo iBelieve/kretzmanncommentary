@@ -4,6 +4,14 @@ title: Introduction
 book: James
 bookId: 59
 bookCode: JAS
+printed_pages:
+  - 496
+  - 497
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 514
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 515
 ---
 The last seven epistles of the New Testament are known as the general, or catholic, epistles, being called catholic, universal, or circular, because they were not written to any single congregation, city, or nation, but to believers everywhere. "The early writers of the Church, who introduced the term, probably meant it to indicate that these letters were more general in their contents and purpose than those of Paul, who directed his epistles to certain named churches or individuals, while Peter, John, James, and Jude addressed whole groups of churches."
 

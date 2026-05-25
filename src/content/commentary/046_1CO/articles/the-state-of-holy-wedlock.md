@@ -6,6 +6,11 @@ bookId: 46
 bookCode: 1CO
 order: 2
 afterChapter: 7
+printed_pages:
+  - 124
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 142
 ---
 It is a sign of our times that the institution of holy marriage is so generally disparaged. So great has the moral ruin become that the knowledge of the holiness of marriage and of the sacredness of its obligations has been lost. The most distorted views of the relation of the sexes inside and outside of marriage are freely circulated by means of cleverly written articles in periodicals, novels of the prevailing degenerate type, and the abomination of the average moving-picture show. To enter into marriage without the consent of the parents has become the usual thing. Many a young man seeks a speedy marriage with the first pretty face that catches his fancy, for the mere gratification of his sexual desires and with no idea of establishing a home and maintaining a family. Or he deliberately sets about to marry a wealthy girl in order to take his ease in a parasite's life. And the cold-blooded planning that characterizes the matrimonial ventures of many a modern girl leaves the sanctity of marriage sullied beyond all hopes of cleansing. Unfit and unwilling to be true helpmates and wives, many of these girls permit themselves to be married, that is, the formality of a wedding ceremony is still observed, but they do not intend to become either wives or mothers. Their motive is convenience, selfishness, they marry to be supported in a style which they deem fitting their beauty and accomplishments. And motherhood is a lost and despised art in the eyes of the majority.
 

@@ -4,6 +4,14 @@ title: Introduction
 book: 1 Kings
 bookId: 11
 bookCode: 1KI
+printed_pages:
+  - 555
+  - 556
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 571
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 572
 ---
 The Books of the Kings, like those of Samuel, formed but one account in the original Hebrew collection, the division into two parts being made at the time when the Old Testament was translated into Greek. As their name indicates, the books contain a history of the people of God under the kings of the Jews, beginning with Solomon and ending with the Babylonian exile. But these books do not give us a history of kings such as mere human accounts furnish. "Like all historical books of the Bible, they are not intended merely as a source of historical information, but were written chiefly for religious purposes." The writer points out again and again how God fulfilled His promise to David, His servant, namely, that He would always keep a man from his house and lineage on the royal throne. Again, he invariably tells us, in a practically stereotyped formula, whether the reign of a king was good or evil "in the sight of the Lord." Moreover, he describes in great detail the labors of the prophets of the Lord, particularly the ministry of the great prophets Elijah and Elisha. And, finally, the fact that the author wrote from a religious standpoint appears also from the fact that he shows the division of the kingdom, the overthrow of Israel, the Northern Kingdom of the ten tribes, and the Babylonian captivity of Judah, the Southern Kingdom of the tribes of Judah and Benjamin, to have been the inevitable consequence and punishment of the idolatry and other sins of the people; and thus his history shows the ruin to which sin invariably leads if not repented of, but persisted in.
 

@@ -6,6 +6,11 @@ bookId: 44
 bookCode: ACT
 order: 2
 afterChapter: 14
+printed_pages:
+  - 606
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 628
 ---
 The Bible and its contents are not in need of vindication. To us Christians the Bible in all its parts is the inspired Word of God, whose foolishness is wiser than men. In taking this standpoint, we do not throttle reason, well knowing that the doctrines of Scriptures are not, strictly speaking, against human reason, but simply above and beyond reason. In studying the Bible, therefore, we make use of our reason in a very decided fashion, but always so that we take it captive under the obedience of Christ. For this reason, also, we welcome all research in history and archeology which will throw additional light on Bible lands, Bible customs, Bible language, and all other questions pertaining to a better understanding of the Word of salvation. For this reason we feel a great deal of satisfaction in the fact that the trustworthiness of Luke as a historian, aside from the fact of inspiration, has been established most gloriously by recent investigations.
 

@@ -4,6 +4,11 @@ title: Introduction
 book: Esther
 bookId: 17
 bookCode: EST
+printed_pages:
+  - 785
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 801
 ---
 The Book of Esther takes its name from the chief character of the story it relates, the Jewish maiden Esther (Star or Young Woman), also known as Hadassah (Myrtle, Bride). Having been reared as the foster-daughter of Mordecai, one of the Jews who had remained in Babylon after the return of the first exiles to the city of their fathers, Esther was elevated to the dignity of queen of the Persian Empire, after Ahasuerus, or Xerxes, had found it necessary to repudiate Vashti, the first queen, for open insubordination. In her position as queen, Esther was used by the Lord as His instrument in foiling the murderous schemes of the wicked Haman and in delivering the Jewish people from extermination at the hand of their enemies. The Book of Esther therefore not only relates the wonderful deliverance of God's chosen people, from whom the Messiah was to come, but also explains the origin of the Feast of Purim (Feast of Lots), as it was afterward observed in the Jewish Church.
 

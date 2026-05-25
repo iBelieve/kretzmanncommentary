@@ -4,6 +4,11 @@ title: Introduction
 book: Job
 bookId: 18
 bookCode: JOB
+printed_pages:
+  - 1
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 17
 ---
 The Book of Job bears the name of the patient sufferer whose history is rightly regarded as the great example of ready submission to the will of God. The purpose of the book is to discuss the question, the great and perplexing problem, why the righteous God inflicts suffering on a good man while many a godless person seems to be enjoying nothing but the greatest good fortune. The question is answered in such a manner as to show that Job is a righteous man, that his faith and patience are exemplary, that his sufferings were sent upon him not as a punishment, but as a wholesome chastisement, to prove, test, and purify his faith, and that they, in the last analysis, served for the glorification of God. It was not because Job had committed some extraordinary sin that he was afflicted with such extraordinary suffering, but because the Lord, in His sovereign majesty, chose to apply such measures for the highest spiritual welfare of His servant.
 

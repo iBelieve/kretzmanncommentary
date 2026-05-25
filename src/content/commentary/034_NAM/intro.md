@@ -4,6 +4,11 @@ title: Introduction
 book: Nahum
 bookId: 34
 bookCode: NAM
+printed_pages:
+  - 685
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 699
 ---
 Concerning Nahum ("consolation," or "the consoler") we have only so much authentic information that we know he was a native of Elkosh, probably a village of Galilee. The period in which he prophesied may only approximately be fixed by the fact that he was active before the destruction of Nineveh in the year 606 B. C., but after the dissolution of the northern kingdom through the Assyrian hosts and after some serious visitation which struck the southern kingdom. The time of his activity may thus be placed either at the very end of the eighth century or in the first half of the seventh century before Christ. He seems to have been at that time a citizen of Judah, residing in Jerusalem. The object of Nahum's book was to bring his nation, representative of the spiritual Israel, comfort and strength over against the Assyrian world-power, which at that time had subdued Israel and assumed the sovereignty over Judah. The gist of the book is the Lord's announcement of Nineveh's total destruction, in accordance with which its conquest took place in the year 606 B. C.
 

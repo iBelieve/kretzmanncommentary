@@ -4,6 +4,11 @@ title: Introduction
 book: 1 John
 bookId: 62
 bookCode: 1JN
+printed_pages:
+  - 557
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 575
 ---
 Although the author of this epistle does not mention his name, the fact that he speaks of himself as an eye-witness of the ministry and of the Passion of Christ, and the other point, that the thoughts, the style, and the entire contents of the letter agree so closely with those of the fourth gospel, make it certain beyond reasonable doubt that John, the Apostle of Love, is the author. From the tone which he employs throughout it appears that John was well known to his readers, was on terms of loving intimacy with them. It is generally assumed that they were members of the Christian congregations in Asia Minor, especially of the western part, in the Roman province of Asia. They seem to have been the same people for whom John also wrote his gospel. These congregations had been founded by Paul or his companions and pupils. But after Paul had died as martyr in Rome, about 67 A. D., John left Jerusalem and made Ephesus his home. During the remaining thirty odd years of his life he had the oversight over the churches in Asia Minor. It was toward the end of his life that he wrote this letter. As the only surviving apostle and as an aged pastor addressing men of a later generation, he speaks in a tone befitting his station, that of a father instructing and admonishing his children, in a series of most beautiful appeals.
 

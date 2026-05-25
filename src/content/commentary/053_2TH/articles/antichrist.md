@@ -6,6 +6,14 @@ bookId: 53
 bookCode: 2TH
 order: 1
 afterChapter: 2
+printed_pages:
+  - 364
+  - 365
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 382
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 383
 ---
 "Therefore the Church can never be better governed and preserved than if we all live under one head, Christ, and all the bishops, equal in office (although they be unequal in gifts), be diligently joined in unity of doctrine, faith, Sacraments, prayer, and works of love, etc., as St. Jerome writes that the priests at Alexandria together and in common governed the churches, as did also the apostles, and afterwards all bishops throughout all Christendom, until the Pope raised his head above all. This teaching shows forcefully that the Pope is the very Antichrist, who has exalted himself above, and opposed himself against, Christ, because he will not permit Christians to be saved without his power, which, nevertheless, is nothing, and is neither ordained nor commanded by God. This is, properly speaking, to 'exalt himself above all that is called God,' as Paul says, 2 Thess. 2, 4. ... Accordingly he ... had to make himself equal and superior to Christ, and had to cause himself to be proclaimed the head and then the lord of the Church, and finally of the whole world, and simply God on earth, until he has dared to issue commands even to the angels in heaven."3)
 

@@ -4,6 +4,11 @@ title: Introduction
 book: 2 Peter
 bookId: 61
 bookCode: 2PE
+printed_pages:
+  - 543
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 561
 ---
 Having warned the Christians of Asia Minor against dangers which were threatening them from without, the Apostle Peter, not very long after, found it necessary to address a second letter to the same people. He not only expressly mentions his name as the author, but he also says that he was a witness of the transfiguration of Christ, chap. 1, 1. 16. 18, and states that he has already written a letter, chap. 3, 1. 2.
 

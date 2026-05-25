@@ -6,6 +6,11 @@ bookId: 44
 bookCode: ACT
 order: 1
 afterChapter: 9
+printed_pages:
+  - 582
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 604
 ---
 Paul, the great missionary of the Gentiles, was born in Tarsus, the capital of Cilicia, a province in the southeastern part of Asia Minor. The city was situated on the Cydnus River, about twelve miles from the Mediterranean Sea, and was noted for its schools of philosophy and rhetoric. Since Tarsus was a free city, its citizens enjoyed special privileges under the Roman government; and Paul himself possessed the prized right of Roman citizenship, chap. 22, 28. He was of Jewish parentage, of the tribe of Benjamin, Phil. 3, 5, a Hebrew of the Hebrews, brought up in strict Pharisaic training. Although born in a Greek city and acquainted with Greek language and culture, he remained thoroughly Jewish in religion and life.
 

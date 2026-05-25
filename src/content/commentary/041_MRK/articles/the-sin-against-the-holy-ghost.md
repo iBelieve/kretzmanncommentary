@@ -6,6 +6,14 @@ bookId: 41
 bookCode: MRK
 order: 1
 afterChapter: 3
+printed_pages:
+  - 179
+  - 180
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 201
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 202
 ---
 It is a solemn and impressive warning which Jesus gave to the Pharisees upon the occasion of their blasphemy and one well worth heeding even in our days, perhaps with greater force than ever. There is so much levity, so much frivolity at the present time that people refuse to give heed to the seriousness of their eternal welfare and foolishly squander the time of grace.
 

@@ -1,6 +1,14 @@
 ---
 type: article
 title: Foreword
+printed_pages: []
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 17
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 18
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 19
 ---
 Four hundred years ago, in the fall of 1521, Dr. Martin Luther, in the seclusion of Wartburg Castle, conceived the stupendous task of translating the Bible into the vernacular of his country. Through the performance of this astounding work Luther removed the Book of Books from the library and study of the scholar and placed it where the divine Author of the Word desired it to be, in the hands of the people. Luther has made the Bible a *popular book*, studied, understood, and loved by all.
 

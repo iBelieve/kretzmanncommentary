@@ -6,6 +6,14 @@ bookId: 40
 bookCode: MAT
 order: 8
 afterChapter: 23
+printed_pages:
+  - 131
+  - 132
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 153
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 154
 ---
 Although there were a number of parties or sects among the Jews, all of which had their adherents among the common people, such as the Herodians, the Essenes, and the political parties of various times, yet none were so influential nor exerted their sway over the people for a longer period of time than the Pharisees and Sadducees.
 

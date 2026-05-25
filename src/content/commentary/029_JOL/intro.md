@@ -4,6 +4,11 @@ title: Introduction
 book: Joel
 bookId: 29
 bookCode: JOL
+printed_pages:
+  - 651
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 665
 ---
 The prophet Joel ("Jehovah is God") is distinguished from other men bearing this rather common name by the statement that he was the son of Bethuel. Nothing definite is known concerning the circumstances of his life. Nor can we tell with certainty where he lived, although it seems most probable that he labored in Judea and proclaimed his prophecies in Jerusalem. Joel belongs to the earliest of the so-called minor prophets, for there are evident references to his book in the writings of Amos and even of Isaiah. The fact that he names the Phenicians, Philistines, Egyptians, and Edomites as the enemies of Judah, but neglects to mention the Syrians, indicates that this world-power and others were not yet a factor when he lived. Altogether, it seems best to assume that Joel lived in the earlier half of the ninth century before Christ.
 

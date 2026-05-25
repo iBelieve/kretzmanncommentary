@@ -6,6 +6,11 @@ bookId: 51
 bookCode: COL
 order: 1
 afterChapter: 4
+printed_pages:
+  - 339
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 357
 ---
 The privileges, duties, and obligations which devolve upon both children and parents according to the Fourth Commandment must be the subject of constant instruction and admonition, lest the will of God, as expressed by the apostle in various passages of his letters, be disregarded. It must always be kept in mind that all parents are the representatives of God with reference to their children, and that children are precious gifts of God entrusted to the parents. If these facts are kept in mind at all times, the question of obedience and respect toward the parents will regulate itself.
 

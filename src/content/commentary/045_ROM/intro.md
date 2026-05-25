@@ -4,6 +4,14 @@ title: Introduction
 book: Romans
 bookId: 45
 bookCode: ROM
+printed_pages:
+  - 1
+  - 2
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 19
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 20
 ---
 The author of the Epistle to the Romans, as he himself states in the introduction, was the Apostle Paul, chap. 1, 1. A large part of this great missionary's life is described in the Acts of the Apostles, and a short history of his youth and of his work as an apostle of Christ is given in articles appended to Acts 9 and 28 of this Commentary. "It will be sufficient to state here that Saul (afterwards called Paul) was born in Tarsus, a city of Cilicia, of Jewish parents, who possessed the right of Roman citizens; that, when young, he was sent to Jerusalem for the purpose of receiving a Jewish education; that he was there put under the tuition of the famous Rabbi Gamaliel, and was incorporated with the sect of the Pharisees, of whose system he imbibed all the pride, self-confidence, and intolerance, distinguishing himself as one of the most inveterate enemies of the Christian cause; but, being converted by a most singular interposition of Divine Providence and grace, he became one of the most zealous promoters and successful defenders of the cause which he had before so inveterately persecuted."[^1] The letter throughout bears the characteristic impress of Paul, both in content and form. It is a part of the apostolic teaching, a part of Scriptures, given by inspiration of God, to make us wise unto salvation by faith which is in Christ Jesus.
 

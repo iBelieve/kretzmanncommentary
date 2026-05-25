@@ -4,6 +4,11 @@ title: Introduction
 book: Habakkuk
 bookId: 35
 bookCode: HAB
+printed_pages:
+  - 689
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 703
 ---
 The prophet Habakkuk ("embrace," "one who loves most dearly and sincerely") was a member of the tribe of Judah and apparently a Levite, who was thoroughly familiar with the ancient psalms and the liturgy of the Jewish Church, who was called by God to be His prophet. Otherwise nothing is known concerning his person, although some scholars have made various statements regarding his family and occupation. The period of his activity may be determined quite definitely by the contents of his prophecy, for he predicted the invasion of Judah by the Chaldeans, which took place in the year 606 B. C. At the same time, his apparent references to the reformation of the Temple cultus under Josiah make it probable that he prophesied some years before the first subjugation of Judah by the Babylonians, and it seems safe, therefore, to say that his chief activity falls in the third decade of the seventh century before Christ. He was contemporary of Zephaniah and of Jeremiah, both of whom use expressions similar to those found in his book.
 

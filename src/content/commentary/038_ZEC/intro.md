@@ -4,6 +4,11 @@ title: Introduction
 book: Zechariah
 bookId: 38
 bookCode: ZEC
+printed_pages:
+  - 702
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 716
 ---
 The prophet Zechariah ("Jehovah remembers," "he whom Jehovah remembers") was a son of Berechiah and a grandson of Iddo, a member of a priestly family. Cp. Neh. 12, 4. As late as the time of the high priest Joiakim, Neh. 12, 12. 16, he was the chief of his generation or order. His prophetic activity followed immediately upon that of Haggai, as far as his writing is concerned, for he received his first recorded revelation in November of the year 520 B. C. Both Haggai and Zechariah were active in furthering the construction of the second Temple. Cp. Ezra 5, 1; 6, 14. He was still a comparatively young man when he began his work as prophet, and there is no record of the length of his activity. We may conclude from certain references in the Book of Nehemiah that he reached a ripe old age.
 

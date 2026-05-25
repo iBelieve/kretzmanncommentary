@@ -4,6 +4,11 @@ title: Introduction
 book: Proverbs
 bookId: 20
 bookCode: PRO
+printed_pages:
+  - 214
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 230
 ---
 The third poetical book of the Old Testament is that of the Proverbs of Solomon, not a collection of popular sayings or a product of human speculation and observation, but a book setting forth the principles of true wisdom and making the divine truth the object of believing contemplation. The scope of the wise sayings in this book is to direct all men, but especially the believers, so to order their life and conduct as to please God and promote their welfare here on earth. And there is one outstanding feature in this book, namely, the revelation of the true Source and Fountain of wisdom, the Son of God. He who knows and accepts the Son of God, Jesus Christ, by faith, will bring his entire conduct in life in agreement with the true reverence and fear of the Lord over against the foolishness and blindness of such as despise this true wisdom, the sum of all instruction in the Word of God.
 

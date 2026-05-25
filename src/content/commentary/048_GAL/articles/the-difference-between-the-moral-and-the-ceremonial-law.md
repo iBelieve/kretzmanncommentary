@@ -6,6 +6,14 @@ bookId: 48
 bookCode: GAL
 order: 1
 afterChapter: 6
+printed_pages:
+  - 259
+  - 260
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 277
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 278
 ---
 When God created man, He made him in His image, Gen. 1, 27, implanting into his heart the knowledge of His holy will. Man thus was created after God in righteousness and true holiness, Eph. 4, 24. The minds and thoughts of Adam and Eve were pure and holy; they had but one desire, to serve their heavenly Father and each other in love. Both the man and the woman had this feeling toward God and were happy in this relation toward Him and toward each other. But when Adam and Eve sinned, the image of God in their hearts was destroyed. Their love for God gave way to fear and opposition, their unadulterated love for each other was mixed with accusations and recriminations. Of their former perfect knowledge of the will of God a mere shadow and memory remained in the form of the conscience, the work of the Law written in their hearts, Rom. 2, 15, which caused their thoughts to accuse and excuse one another.
 

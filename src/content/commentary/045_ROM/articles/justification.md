@@ -6,6 +6,11 @@ bookId: 45
 bookCode: ROM
 order: 1
 afterChapter: 3
+printed_pages:
+  - 20
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 38
 ---
 The doctrine of the justification of a poor sinner before God is the central doctrine of Christian faith, the doctrine with which the Church stands and falls. "If this article of justification is lost, then there is lost at the same time the entire Christian doctrine. . . . For in it are contained all the other articles of our faith, and if this one is considered in the right light, then all the others will be judged properly. . . . If this article is put aside, then nothing remains but error, hypocrisy, godlessness, idolatry, no matter how much it may appear as the highest truth."[^10] "From this article we can yield or recede nothing, no matter if heaven and earth fall and everything that will not remain. For there is none other name under heaven given among men whereby we must be saved, says Peter, Acts 4, 12. And by His stripes we are healed, Is. 53, 3. And upon this article everything rests that we teach and live against the Pope, devil, and the world. Therefore we must be altogether sure of it and not doubt, else everything is lost, and Pope and devil and everything will have and keep the victory and right against us."[^11]
 

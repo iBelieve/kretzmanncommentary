@@ -4,6 +4,11 @@ title: Introduction
 book: Amos
 bookId: 30
 bookCode: AMO
+printed_pages:
+  - 657
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 671
 ---
 Amos ("burden, burden-bearer") was a herdsman and a dresser of fig-trees, an inhabitant of Tekoah, a small fortified town in Judea, lying on the borders of the Wilderness of Judea, about nine miles south of Jerusalem, when the Lord called him to be a prophet in the midst of the northern kingdom. He went to Bethel, the chief center of idolatrous calf-worship in the ten tribes, and there testified to the truth. His fearlessness in reproving the manifold transgression of Israel was bitterly resented by the chief priests of Bethel, who made every effort to have Amos driven out of their land.
 

@@ -4,6 +4,11 @@ title: Introduction
 book: Matthew
 bookId: 40
 bookCode: MAT
+printed_pages:
+  - 1
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 23
 ---
 The apostle and evangelist Matthew, the author of the first synoptic Gospel, had been a publican, bearing the name of Levi, the son of Alphaeus, in or near the city of Capernaum, before his conversion, Matt. 10, 3. He was sitting at the receipt of custom when Jesus called him, Matt. 9, 9; Mark 2, 14. 15; Luke 5, 27--29. There can be no doubt as to the identity of the former publican Levi and the later apostle Matthew, from a comparison of the parallel passages as well as from the established custom of the Jews to adopt a new name upon the occasion of some important happening in their lives. Cp. Acts 4, 36; 12, 12; 13, 9. It is evident throughout the Gospel that the author was a Jewish Christian of Palestine, whose familiarity with the Roman method of tax collection indicates an intimate knowledge of the publican's work. Within the circle of the apostles, Matthew was never conspicuous. His was the quiet, unostentatious content of the disciple happy in the companionship of his Lord. Of his activity after the ascension of Christ only so much is recorded that he was engaged as missionary among the Jews of Palestine. Tradition has it that he spent the last years of his life in proclaiming the Gospel in Ethiopia and other heathen countries and died at an advanced age.
 

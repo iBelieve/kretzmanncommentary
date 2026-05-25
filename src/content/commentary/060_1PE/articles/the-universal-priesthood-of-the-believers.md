@@ -6,6 +6,14 @@ bookId: 60
 bookCode: 1PE
 order: 1
 afterChapter: 5
+printed_pages:
+  - 541
+  - 542
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 559
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 560
 ---
 In the Old Testament there was a hierarchy, a special class of priests, by God's institution. The members of the tribe of Levi were expressly designated by God as the men that were to have charge of the public worship of the people and to perform all the ordinary functions which served to mediate between God and man. Among these, the members of the family of Aaron were the bearers of the high-priesthood, being charged with the performance of the most important sacrifices during the entire year, those of the great Day of Atonement, Lev. 16. None but the members of the hierarchy were so much as permitted to enter into the Court of the Priests and into the Holy Place of the Tabernacle and of the various Temples, and as for the Most Holy Place, only the high priest was permitted to enter, and he only once a year. The priests were the official mediators between God and the people, having charge of the public and private sacrifices at all times.
 

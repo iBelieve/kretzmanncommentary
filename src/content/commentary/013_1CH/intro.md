@@ -4,6 +4,11 @@ title: Introduction
 book: 1 Chronicles
 bookId: 13
 bookCode: 1CH
+printed_pages:
+  - 651
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 667
 ---
 Like the Books of Samuel and the Books of the Kings, the Books of the Chronicles were originally written as one volume, bearing a name in the Hebrew which signifies "Words of Days," a name which may be freely translated as "History." The English title is taken from the name suggested by Jerome, who prepared the first Latin translation of the Bible which came into general use in the Church.
 

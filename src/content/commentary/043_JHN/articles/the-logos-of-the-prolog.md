@@ -6,6 +6,14 @@ bookId: 43
 bookCode: JHN
 order: 2
 afterChapter: 1
+printed_pages:
+  - 414
+  - 415
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 436
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 437
 ---
 The opening verses of the Gospel according to St. John have given occasion to numerous expositions which refuse to distinguish between inspiration and philosophy. John's choice of a name for Christ especially has brought on a veritable flood of opinions concerning the influence of pagan philosophy upon the doctrine of Christianity. It has been stated that the evangelist tried to effect a compromise between Platonic and Stoic ideas, on the one hand, and the fundamentals of Christianity, on the other. The old Greek philosopher Plato had written much about *nous* and *logos*, and the latter schools of philosophy had carried out the ideas and founded a philosophical system which, about the time that John wrote his gospel, began to be known as the Neo-Platonic. One man especially made use of the terms of Plato in the attempt to harmonize Jewish theology and Greek philosophy. That was the Greek Jew Philo, of Alexandria, Egypt, who lived from about 20 B. C. to about 42 A. D. He makes use of the term *logos* throughout his writings, sometimes in a definite, then again in a vague way, to bring out his mystical speculations. For this reason many critics have stated that John borrowed the term from Philo, together with many of the latter's philosophical deductions.[^9] But a careful comparison of the works of Philo with the gospel of John and with all other New Testament books shows that Philo's *logos* is a vague, shadowy conception, as unreal to himself, perhaps, as it is to any one else, that it is merely a philosophic conception, the joint product of a peculiar theory respecting the nature of the Deity and the fact of the existence of the material universe. "The mere thought of an incarnation of the Logos would have been in the highest degree abhorrent to the tastes and sensibilities of the Alexandrians."[^10]
 

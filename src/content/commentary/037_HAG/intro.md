@@ -4,6 +4,14 @@ title: Introduction
 book: Haggai
 bookId: 37
 bookCode: HAG
+printed_pages:
+  - 698
+  - 699
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 712
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 713
 ---
 Concerning the prophet Haggai ("festive") we have no more definite information than that given in the superscription of his book and supported by Ezra 5, 1, namely, that his activity is to be placed in the second year of Darius Hystaspes, which means that he prophesied from September to December of the year 520 B. C. To him, together with Zechariah, was entrusted the task of encouraging the returned exiles to continue the construction of the Temple, which, on account of the enmity of the Samaritans and the subsequent indolence of the people, had not progressed beyond the foundation and the erection of the altar of burnt offering. The activity of Haggai was successful. A new zeal took hold of the people, and they applied themselves to the task entrusted to them by the Lord with all diligence, so that the Temple was completed some four years later. Beyond these facts we know nothing about the person and the history of the prophet.
 

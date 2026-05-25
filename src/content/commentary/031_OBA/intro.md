@@ -4,6 +4,11 @@ title: The Book of the Prophet Obadiah
 book: Obadiah
 bookId: 31
 bookCode: OBA
+printed_pages:
+  - 668
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 682
 ---
 Of the author of this book, the shortest in the Old Testament, very little is known. It appears from his book that Obadiah ("servant of Jehovah") was a member of the southern kingdom, and it may be right to identify him with the man of the same name who lived under Jehoram, the son of Jehoshaphat. This would place him in the first half of the ninth century before Christ, an assumption which receives some further support by the fact that both Joel (chap. 2, 32; 3, 2. 3. 7. 14. 17) and Jeremiah (chap. 49, 7--16) evidently refer to the prophecy of Obadiah.
 

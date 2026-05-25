@@ -6,6 +6,11 @@ bookId: 42
 bookCode: LUK
 order: 1
 afterChapter: 24
+printed_pages:
+  - 403
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 425
 ---
 There is no fact in Gospel history more consoling or more conducive to the strengthening of the Christian's faith than that of the readiness and willingness of Jesus in carrying out God's plan of salvation. If the Redeemer had faltered at any time, if the weakness of His human nature had at any time caused an unwillingness to carry out the work of atonement, the Gospel history would be worthless, and the comfort of a Christian in relying upon the satisfaction of Christ's vicarious suffering would be vain.
 

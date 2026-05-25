@@ -4,6 +4,11 @@ title: Introduction
 book: Titus
 bookId: 56
 bookCode: TIT
+printed_pages:
+  - 419
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 437
 ---
 Although Titus did not enjoy that degree of intimacy with the great apostle which bound the hearts of Paul and Timothy together, he also belonged to that inner circle of friends whom Paul valued very highly and whom he entrusted with very important missions in connection with his apostolic ministry. Titus was a Greek, a Gentile, by birth, Gal. 2, 3. We do not know from which province or city he hailed or when he was converted. At the time of the great meeting in Jerusalem Paul took him along, refusing, in his case, to administer the rite of circumcision, lest he deny the principle of Christian liberty. In later years we continually find Titus mentioned as a valued coworker of the apostle. After Paul had written the first letter to the Corinthians, his loving care for this congregation prompted him to send Titus for the purpose of obtaining reliable information concerning conditions in that city. It was a very delicate and important mission, one that affected the apostle so deeply that he had no rest, but traveled up to Troas in the hope of meeting Titus there. And when the news brought back by him proved to be joyful, it was probably Titus that returned to Corinth with the apostle's second letter. With this relation obtaining between Paul and Titus, it is no wonder that the latter is called "mine own son after the common faith," chap. 1, 4, that Paul believed him capable of handling the difficult situation in Crete, chap. 1, 5, that he desired his companionship at Nicopolis, chap. 3, 12, and that he sent him to Dalmatia as his representative in mission-work, 2 Tim. 4, 10.
 

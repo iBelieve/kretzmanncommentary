@@ -4,6 +4,14 @@ title: Introduction
 book: 1 Samuel
 bookId: 9
 bookCode: 1SA
+printed_pages:
+  - 452
+  - 453
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 468
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 469
 ---
 The First Book of Samuel is really only the first part of a larger history, which was later divided into two parts. When the Greek translation of the Hebrew Bible was made, the translators divided both the Book of Samuel and the Book of Kings into two, and each of the four parts was called a book of the Kings, for which reason the subtitle in the Authorized Version is retained, "The First Book of the Kings." Books of Samuel the historical account is called, not because Samuel was the author, although he may have left some written notes, but because he is the prominent figure in the earlier history and because he exerted a very pronounced influence in Israel even when the form of government had been changed to a monarchy. "The influence of Samuel, who had called and anointed both Saul and David, was felt in Israel throughout the reign of Saul, and must have been a decisive factor in the training of David for his future task. Beginning with a biographical sketch of Samuel's life before he became the last Judge of Israel, the author takes up the thread of history at the point where the Book of Judges drops it after relating the end of Samson, and carries it forward to the close of David's reign." Samuel, the last Judge of Israel, Saul, the first king of Israel, and David, the greatest king of Israel, are the three leading characters. But the book was not merely written "to be a record of the lives of three great men whom God gave to His people, although their story is full of human interest. The Christian reader will retain the proper point of view, that this story sets forth the providential control which God exercised over the affairs of His people, achieving His purposes without fail."1)
 

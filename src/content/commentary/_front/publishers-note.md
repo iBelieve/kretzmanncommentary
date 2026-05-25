@@ -1,6 +1,10 @@
 ---
 type: article
 title: Publishers' Note
+printed_pages: []
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 13
 ---
 Our Literary Board of 1918 initiated this undertaking and, after very mature consideration, nominated the author and drafted the general character and scope of this POPULAR COMMENTARY. Accordingly Prof. Paul E. Kretzmann, Ph. D., D. D., was called from the position of instructor at Concordia College, St. Paul, Minn., in 1919 and has been continuously engaged in the preparation of the manuscript for this COMMENTARY ever since. At the present time, April, 1923, he is writing the concluding chapters on the Old Testament, the two volumes on the New Testament having been published in 1921 and 1922, respectively. Credit is due not only to the Literary Board (Prof. Theo. Graebner, chairman, Prof. J. H. C. Fritz, Rev. L. Buchheimer, Rev. W. F. Wilk; later succeeded by Rev. A. Doerffler and Mr. E. Seuel), but also to Professors F. Pardieck and J. T. Mueller, who, on behalf of the theological faculty of Concordia Seminary, St. Louis, critically read the manuscripts and the proof-sheets. The author also acknowledges with thanks the cooperative and suggestive assistance of other living authorities besides the authors whose books he quotes, or the results of whose literary labor he has condensed or quoted. The reader is here referred to the preface written by Prof. J. T. Mueller for Vol. I of the New Testament.
 

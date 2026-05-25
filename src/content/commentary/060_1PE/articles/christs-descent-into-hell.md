@@ -6,6 +6,14 @@ bookId: 60
 bookCode: 1PE
 order: 2
 afterChapter: 5
+printed_pages:
+  - 542
+  - 543
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 560
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 561
 ---
 The fact of Christ's descent into hell, that is, to the abode of the damned, was a part of the Creed of Christianity since the fourth century, being expressly stated even in the Apostles' Creed. Some of the church fathers, indeed, understood this fact of Christ's soul only, explaining the words in this manner, that the soul of Christ, after His true death on the cross, was separated from His body and went to the kingdom of death. Others rightly understood it of a triumphant pageant of Christ, by which He demonstrated His victory over all His foes.
 

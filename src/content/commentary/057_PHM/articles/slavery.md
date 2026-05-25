@@ -6,6 +6,11 @@ bookId: 57
 bookCode: PHM
 order: 1
 afterChapter: 1
+printed_pages:
+  - 437
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 455
 ---
 There can be little doubt, as a prominent writer (Brace, *Gesta Christi*) has pointed out, that the spread of Christianity was the cause of the increasing sentiment among the nations against slavery. It is true that the position of the slaves among the Jews was not attended with such shameful degradations as among the heathen, where slavery was a canker and the lot of the average slave was worse than that of a beast of burden. As the influence of Christianity increased, the hold of slavery gradually weakened, and where it was still maintained, the inhuman cruelties which were formerly practised were gradually abandoned. Slavery in the Eastern Empire was abolished at the end of the fourteenth century, in Greece in 1437. The serfdom which arose from the universal disorder and chaos of society in the Latin Empire was looked upon with disfavor from the first by men that realized whither it tended. In modern times enlightened states have abrogated both serfdom and slavery, the latter being abolished in England in 1833, 1846 in Sweden, 1849 in Denmark, 1848 in France, 1855 in Portugal, 1863 in the United States, 1871 in Brazil.
 

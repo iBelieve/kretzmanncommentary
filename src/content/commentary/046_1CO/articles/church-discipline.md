@@ -6,6 +6,11 @@ bookId: 46
 bookCode: 1CO
 order: 1
 afterChapter: 5
+printed_pages:
+  - 112
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 130
 ---
 The question of church discipline in a Christian congregation does not come under the heading of things indifferent, as St. Paul shows in the chapter above, its use rather being enjoined and insisted upon in Scriptures in the most emphatic terms. The fact that very many congregations are neglecting this important part of the duties imposed upon them by the Lord of the Church argues for the increasing worldliness of the Church, is, in fact, in many cases an indication of disintegration. The teaching of Scriptures on this point is very plain.
 

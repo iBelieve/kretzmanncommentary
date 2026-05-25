@@ -4,6 +4,11 @@ title: Introduction
 book: Leviticus
 bookId: 3
 bookCode: LEV
+printed_pages:
+  - 186
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 202
 ---
 The third book of Moses received the name which we now apply to it because its precepts are concerned chiefly with the duties of the Levites and priests. It contains detailed ordinances describing the Levitic worship as it was to be observed in the Tabernacle and afterward in the Temple. The laws in Leviticus, mainly of a ceremonial character, constitute a handbook for the use of the priests in the performance of the various duties entrusted to them. A few supplementary rules to this Levitic law were added in the Book of Numbers.
 

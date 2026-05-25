@@ -6,6 +6,14 @@ bookId: 40
 bookCode: MAT
 order: 7
 afterChapter: 20
+printed_pages:
+  - 113
+  - 114
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 135
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 136
 ---
 "From the verse: Many are called, but few are chosen, many meddlesome heads draw various thoughts that are neither fitting nor divine, following this line of thought: He whom God has chosen will be saved without means; and again, he whom He has not chosen may do whatever he will, be as pious and believing as he will, still it is ordained unto him that he must fall and cannot be saved; therefore I shall let it go as it will. If I should be saved, it will be without my interference; if not, all that I do and attempt is futile. What manner of untoward, secure people grow out of such impious thoughts every one can figure out for himself. Now, on the day of the Magi [Epiphany], when we spoke of the verse of the Prophet Micah, it was sufficiently shown that such thoughts are to be shunned as the devil himself, and a different form to study and think about God's will be chosen; that is, we should not bother God in His glory and in His election (*Versehung*), for there He is incomprehensible. And it is impossible that a person should not be offended by such thoughts, and either fall into despair, or else become absolutely godless and bold.
 

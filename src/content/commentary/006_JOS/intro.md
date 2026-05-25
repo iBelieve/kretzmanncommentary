@@ -4,6 +4,11 @@ title: Introduction
 book: Joshua
 bookId: 6
 bookCode: JOS
+printed_pages:
+  - 363
+pdf_sources:
+  - filename: 1-ot-vol1-genesis-esther-1923.pdf
+    page: 379
 ---
 The Book of Joshua, so named from its principal character, the successor of Moses, under whose leadership the conquest of Canaan was successfully carried out, covers a period of about twenty-five years (B. C. 1450 to 1425). It takes up the history of Israel after the death of Moses, begins with the commission of the Lord to Joshua, describes in detail the campaigns of the army of Israel, the great successes as well as the occasional reverses, and finally gives an account of the last addresses of Joshua, of his farewell, and of his death. The work entrusted to Joshua was one requiring great intellectual and tactical ability, but above all an unwavering trust in God. Canaan was occupied by great nations and strong, inhabiting strongly fortified cities and able to place armies in the field consisting of skilled warriors. Joshua was fully qualified for the task set before him, since he had not only been associated with Moses during the entire wilderness journey, but was also full of the spirit of wisdom, Deut. 34, 9, possessed of true military ability, and had perfect faith in the word and promise of God, this trust being the source of all his strength and courage.
 

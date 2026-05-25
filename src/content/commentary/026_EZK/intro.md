@@ -4,6 +4,14 @@ title: Introduction
 book: Ezekiel
 bookId: 26
 bookCode: EZK
+printed_pages:
+  - 510
+  - 511
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 524
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 525
 ---
 This book, as the introductory paragraph clearly states, was written by Ezekiel, the son of Buzi, a priest of Jerusalem. He belonged to that company of Jews which had been carried into captivity from Jerusalem to Babylon about 597 B. C., some ten years before the destruction of the city. In the fifth year of his captivity he was called by God in a majestic vision to be His prophet. In this capacity he labored for at least twenty-two years among the captive Jews. He lived in the northern part of Mesopotamia, at Tel-abib, by the river Chebar. He owned a house there and was married. He apparently enjoyed the confidence of his fellow-exiles, for their elders frequently sought his advice and guidance; yet he shared the lot of other true prophets inasmuch as most of his hearers did not hearken to him nor do his words. The fall of Jerusalem served to give his words more emphasis and established his standing in a fair measure. The last date given in his book is the twenty-seventh year of the captivity; but we do not know how long he lived after that.
 

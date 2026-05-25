@@ -6,6 +6,14 @@ bookId: 43
 bookCode: JHN
 order: 1
 afterChapter: 1
+printed_pages:
+  - 413
+  - 414
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 435
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 436
 ---
 There is hardly a page of Scriptures which unbelief, often parading under the name of science and truth, has not touched and soiled with blasphemous hands. But no other doctrine has so challenged the most desperate efforts of unbelievers inside and outside of the Church than that of the person and office of Christ. The question of Jesus: "What think ye of Christ, whose Son is He?" Matt. 22, 42, important at all times since the Gospel was first proclaimed, has become a touchstone in our days; for by their answer to this question men range themselves with the friends or with the enemies of the Church of God in the real sense of the term.
 

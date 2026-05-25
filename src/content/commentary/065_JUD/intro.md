@@ -4,6 +4,11 @@ title: The General Epistle of Jude
 book: Jude
 bookId: 65
 bookCode: JUD
+printed_pages:
+  - 584
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 602
 ---
 The author of this letter calls himself "Jude, the servant of Jesus Christ, and brother of James," v. 1. This is not James, the son of Zebedee and brother of John, but James the Less, the son of Alphaeus, Jas. 1, 1; Gal. 1, 19; 1 Cor. 15, 7. This Jude, or Judas, therefore, was also a brother (or cousin) of the Lord; he was an apostle, and is probably to be identified with Judas Lebbaeus, or Thaddaeus, Matt. 10, 3; Mark 3, 18; Luke 6, 16; Acts 1, 13. The letter seems to have been written to Christians in Palestine, and since no mention is made of the destruction of Jerusalem, its date may safely be set at about 68 A. D.
 

@@ -6,6 +6,14 @@ bookId: 47
 bookCode: 2CO
 order: 2
 afterChapter: 13
+printed_pages:
+  - 226
+  - 227
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 244
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 245
 ---
 One of the significant features of the present-day theology is its emancipation from what it sneeringly designates as the "other-worldliness" of Christian doctrine. The movement began in Germany, almost a century ago; it had reached a high point in America even before the World War, and has now, when "reconstruction" has become a watchword, even in religion, assumed alarming proportions. The object of the movement, as stated recently by a prominent speaker, is not the salvation of souls, but "that of Christ Himself, to establish the kingdom of heaven or a celestial civilization on earth, to fight all injustice and sin, individual or social."
 

@@ -4,6 +4,14 @@ title: Introduction
 book: 2 Corinthians
 bookId: 47
 bookCode: 2CO
+printed_pages:
+  - 171
+  - 172
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 189
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 190
 ---
 After Paul had sent his first letter to the Corinthians, either with Timothy and his companions, or by Stephanas, Fortunatus, and Achaicus, the delegates of the Corinthian congregation, he stayed on in Ephesus for some time. Timothy and Erastus were in Macedonia, intending to go to Corinth as soon as possible; they must, in fact, have made the journey and accomplished its purpose in a very short time, since Timothy was with Paul when he wrote the second letter, chap. 1, 1. Titus had also been sent by the apostle, chap. 7, 13. 14; 12, 18, and for his return Paul had waited with great anxiety. At the appointed time, 1 Cor. 16, 5. 8, the apostle had departed from Ephesus to go into Macedonia, Acts 20, 1. When Titus did not meet him at Ephesus, he continued his journey to Macedonia, where his faithful pupil brought him the news regarding the effect of the first epistle, supplementing the report made by Timothy which had probably been concerned with the affairs of the congregation in general, chap. 7, 5. 6.
 

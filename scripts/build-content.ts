@@ -459,6 +459,7 @@ type ChapterSegment = {
   number: number;
   heading: string;
   body: string;
+  pages: PageFile[];
   footnotes: Footnote[];
 };
 
@@ -467,6 +468,7 @@ type BookIntroSegment = {
   book: Book;
   heading: string;
   body: string;
+  pages: PageFile[];
   footnotes: Footnote[];
 };
 
@@ -479,6 +481,7 @@ type ArticleSegment = {
   order: number | null;
   /** Number of the chapter this article follows (null if before any chapter). */
   afterChapter: number | null;
+  pages: PageFile[];
   footnotes: Footnote[];
 };
 
@@ -577,8 +580,11 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
   let lastChapterByBook = new Map<number, number>();
   let articleCountByBook = new Map<number, number>();
 
-  const attachFootnotes = (block: HeadingBlock): Footnote[] => {
-    const pages = pagesOverlapping(join.ranges, block.start, block.end);
+  const attachPages = (block: HeadingBlock): PageFile[] => {
+    return pagesOverlapping(join.ranges, block.start, block.end);
+  };
+
+  const attachFootnotes = (block: HeadingBlock, pages = attachPages(block)): Footnote[] => {
     const candidates: Footnote[] = [];
     for (const page of pages) candidates.push(...page.footnotes);
     return collectReferencedFootnotes(block.body, candidates);
@@ -586,12 +592,14 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
 
   const emitIntro = (book: Book, block: HeadingBlock, body = block.body): void => {
     if (body.trim() === "") return;
+    const pages = attachPages(block);
     segments.push({
       kind: "book-intro",
       book,
       heading: block.heading,
       body,
-      footnotes: attachFootnotes(block),
+      pages,
+      footnotes: attachFootnotes(block, pages),
     });
   };
 
@@ -604,13 +612,15 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       });
     }
     lastChapterByBook.set(book.ord, number);
+    const pages = attachPages(block);
     segments.push({
       kind: "chapter",
       book,
       number,
       heading: block.heading,
       body: block.body,
-      footnotes: attachFootnotes(block),
+      pages,
+      footnotes: attachFootnotes(block, pages),
     });
   };
 
@@ -622,6 +632,7 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       articleCountByBook.set(currentBook.ord, order);
       afterChapter = lastChapterByBook.get(currentBook.ord) ?? null;
     }
+    const pages = attachPages(block);
     segments.push({
       kind: "article",
       book: currentBook,
@@ -629,7 +640,8 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       body: block.body,
       order,
       afterChapter,
-      footnotes: attachFootnotes(block),
+      pages,
+      footnotes: attachFootnotes(block, pages),
     });
   };
 
@@ -947,6 +959,43 @@ function serializeFrontmatter(data: Record<string, unknown>): string {
   return `---\n${yaml}---\n`;
 }
 
+function uniquePageNumbers(pages: PageFile[], key: "pdfPage" | "printedPage"): number[] {
+  const numbers: number[] = [];
+  const seen = new Set<number>();
+  for (const page of pages) {
+    const number = page[key];
+    if (number === null || seen.has(number)) continue;
+    seen.add(number);
+    numbers.push(number);
+  }
+  return numbers;
+}
+
+type PdfSource = {
+  filename: string;
+  page: number | null;
+};
+
+function pdfSources(pages: PageFile[]): PdfSource[] {
+  const sources: PdfSource[] = [];
+  const seen = new Set<string>();
+  for (const page of pages) {
+    const filename = `${page.volume}.pdf`;
+    const key = `${filename}:${page.pdfPage ?? ""}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    sources.push({ filename, page: page.pdfPage });
+  }
+  return sources;
+}
+
+function pageFrontmatter(seg: Segment): { printed_pages: number[]; pdf_sources: PdfSource[] } {
+  return {
+    printed_pages: uniquePageNumbers(seg.pages, "printedPage"),
+    pdf_sources: pdfSources(seg.pages),
+  };
+}
+
 async function listVolumes(): Promise<string[]> {
   const entries = await readdir(PAGES_DIR, { withFileTypes: true });
   return entries
@@ -984,6 +1033,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       book: seg.book.name,
       bookId: seg.book.ord,
       bookCode: seg.book.code,
+      ...pageFrontmatter(seg),
     });
     await writeFile(join(folder, "intro.md"), fm + bodyWithFootnotes(seg.body, seg.footnotes));
     return;
@@ -1016,6 +1066,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       bookId: seg.book.ord,
       bookCode: seg.book.code,
       chapter: seg.number,
+      ...pageFrontmatter(seg),
       sections,
       ...(summary ? { summary } : {}),
     });
@@ -1029,7 +1080,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
   if (!seg.book) {
     const folder = join(OUT_DIR, "_front");
     await mkdir(folder, { recursive: true });
-    const fm = serializeFrontmatter({ type: "article", title });
+    const fm = serializeFrontmatter({ type: "article", title, ...pageFrontmatter(seg) });
     await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
     warnings.push({
       source: `article "${title}"`,
@@ -1047,6 +1098,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     bookCode: seg.book.code,
     order: seg.order,
     ...(seg.afterChapter !== null ? { afterChapter: seg.afterChapter } : {}),
+    ...pageFrontmatter(seg),
   });
   await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
 }

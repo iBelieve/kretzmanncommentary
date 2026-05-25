@@ -4,6 +4,11 @@ title: Introduction
 book: Jeremiah
 bookId: 24
 bookCode: JER
+printed_pages:
+  - 398
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 414
 ---
 The prophet Jeremiah, a native of Anathoth, a town situated a little over three miles northeast of Jerusalem, within the boundaries of Benjamin, was born shortly before Josiah became king. He was a member of a priestly family, and God called him to be a prophet when he was still a very young man. He witnessed the great reformation in the eighteenth year of Josiah, whose death he lamented. During the early years of Jehoiakim's reign he was in danger of losing his life on account of his faithful preaching. He was threatened even by his townsmen and opposed by his own family. He was obliged to endure many other indignities and adversities, not only under the reign of Jehoiakim, but also under that of Zedekiah, the climax of his sufferings being reached when the armies of the Chaldeans approached the city. After the capture of Jerusalem, Jeremiah was taken in chains as far as Ramah, but released by Nebuchadnezzar's general. He lived with Gedaliah, the governor of the country, for a while, but after the assassination of Gedaliah was carried to Egypt by force. He continued to preach and prophesy in Egypt, predicting the conquest of the country by Nebuchadnezzar and warning the Jews to abstain from idolatry. He seems to have died in Egypt, according to tradition having been stoned to death by his own countrymen.
 

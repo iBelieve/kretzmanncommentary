@@ -6,6 +6,11 @@ bookId: 40
 bookCode: MAT
 order: 2
 afterChapter: 1
+printed_pages:
+  - 7
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 29
 ---
 In view of the fact that the modern conception of the marriage-tie is rapidly sinking to the level of the heathen idea in its most immoral manifestations, and that playing with the sanctity of the marriage-bond has become the order of the day, it is necessary to emphasize the Scriptural view of the obligation of a valid betrothal, as indicated in the text above, vv. 18--20. To maintain that passages of this kind have historical value only, that they therefore concern the Jews alone, and that their commands are not binding upon the Christians of to-day, is inconsistent with the demand which properly makes the Bible the rule of life as well as the norm of doctrine.
 

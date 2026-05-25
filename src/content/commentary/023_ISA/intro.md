@@ -4,6 +4,14 @@ title: Introduction
 book: Isaiah
 bookId: 23
 bookCode: ISA
+printed_pages:
+  - 287
+  - 288
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 303
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 304
 ---
 Among the people of God of the Old Covenant who were actively engaged in His ministry were not only the priests, who were chiefly in charge of public worship, although they also did some teaching, but also the prophets, the official spokesmen of God to the children of Israel and others, whose work consisted not only in foretelling future events, but, in general, in uttering the message of God entrusted to them, whether this pertained to an exposition of the will of God, to an application of the Law to the circumstances of their time, or to an unveiling of the future, particularly of the glories of the Messianic period. The prophets were also called seers, men of God, messengers of Jehovah, servants of the Lord, in short, organs and instruments of the Lord in making Himself, His person and His will, known to men. They performed their work either in prophetical speech, spoken or written, or by the narration of visions and dreams vouchsafed to them by the Lord, or by symbolical acts signifying certain events in the coming history of God's people.
 

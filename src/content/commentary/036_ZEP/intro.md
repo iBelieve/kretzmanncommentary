@@ -4,6 +4,11 @@ title: Introduction
 book: Zephaniah
 bookId: 36
 bookCode: ZEP
+printed_pages:
+  - 694
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 708
 ---
 The prophet Zephaniah ("Jehovah hides") himself traces his family back to Hizkiah, or Hezekiah, and there seems to be little doubt that this is the king of that name and that Zephaniah was of royal descent. He prophesied under King Josiah, and was therefore a contemporary of Jeremiah, of Habakkuk, and of the prophetess Huldah, in the last half of the seventh century before Christ. The date of his book may safely be placed at about the year 625 B. C. His preaching, of which a summary is offered in his book, strongly supported the king in his work of reforming the Jewish Church.
 

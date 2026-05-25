@@ -4,6 +4,11 @@ title: Introduction
 book: 1 Thessalonians
 bookId: 52
 bookCode: 1TH
+printed_pages:
+  - 340
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 358
 ---
 The city of Thessalonica, now known as Saloniki, is situated at the head of what was formerly called the Thermaic Gulf (the ancient name of the city having been Therma, from the hot springs in the neighborhood), but is now known as the Gulf of Saloniki, a part of the Aegean Sea. By reason of its location this city was a great commercial center, being the capital of Macedonia and the largest city on the Balkan Peninsula until Byzantium, or Constantinople, was built. Even at the present time its excellent harbor is the chief factor in keeping Saloniki in its position as the second largest city of what was formerly European Turkey. Since about 315 B. C., the city has borne the name Thessalonica, either on account of a victory over the Thessalians which Philip of Macedonia won in the neighborhood, or in honor of Philip's daughter, who was married to Cassander. At the time of St. Paul the city was inhabited chiefly by Greeks, with some Romans and a considerable number of Jews who were attracted there on account of its commerce. During the medieval period the city belonged for a time to the Venetians, from whom, in 1430, it was captured by the Turks, who, in turn, were forced to give up the territory in which the city is situated during the last Balkan War. The city rises from the sea in the form of an amphitheater, and presents a mixture of squalor and splendor. "In Saloniki may still be seen vestiges of Cyclopean and Hellenic walls, triumphal arches, and remains of Roman temples, Byzantine structures, and Venetian castles."
 

@@ -4,6 +4,14 @@ title: Introduction
 book: Hebrews
 bookId: 58
 bookCode: HEB
+printed_pages:
+  - 437
+  - 438
+pdf_sources:
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 455
+  - filename: 4-nt-vol2-romans-revelation-1922.pdf
+    page: 456
 ---
 The author of the Epistle to the Hebrews does not mention his name, nor does the letter itself furnish any definite clue as to his person. There is only one direct reference to the author's person, chap. 10, 34: "For ye had compassion of me in my bonds," but this will hardly serve for more than a general conjecture. Among the men that have been named as the probable writers of this letter is the Apostle Paul, this view being held by a great many commentators, both ancient and modern, chiefly on account of the close of the epistle, which seems to agree with other writings of Paul, chap. 13, 18--25, as well as on account of the style and language; then also Apollos, Barnabas, Luke, Silvanus, Timothy, and others. From the choice of language and from the form of presentation it seems evident that the author was a pupil and close companion of St. Paul, who had learned to express the doctrine which he taught in such excellent Greek, in the style of the great apostle himself, probably at the suggestion and under the direction of Paul. The contents of the letter, at any rate, are strongly Pauline in character, and the doctrine of justification through the merits of Jesus Christ alone is emphasized throughout.
 

@@ -4,6 +4,14 @@ title: Introduction
 book: Acts
 bookId: 44
 bookCode: ACT
+printed_pages:
+  - 532
+  - 533
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 554
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 555
 ---
 The author of the Acts of the Apostles, by the unanimous consent of the early Church, is Luke, the "beloved physician," the friend, companion, and coworker of St. Paul. The book, by its own testimony, is a sequel to the Gospel of St. Luke. Cp. chap. 1, 1 with Luke 1, 1--4. To all those that doubt the authorship of Luke, after comparing this book with the third gospel and noting the similarity in style, language, and vocabulary, it must be said, as one commentator has it: "The question of authorship lies between Luke and some other writer; and the adverse testimony, to be conclusive, should name that other writer."[^1] Luke had the best opportunity to get his information from the most authentic sources, from the apostles, especially from Paul himself, and by his own personal observation, as the so-called "we" passages show. If one takes into consideration that the Holy Spirit, in using the holy writers as His tools for the penning of the divine truths, made use of their natural gifts and acquired abilities, the "Pauline character" of the book will stand out very prominently. The Book of Acts, like the Gospel of St. Luke, is inscribed to Theophilus, very probably a Roman convert belonging to the wealthier and more influential class. It is thus addressed principally to the Gentile Christians of Italy and elsewhere, by whom the easy style and fluent Greek of the author could readily be understood.
 

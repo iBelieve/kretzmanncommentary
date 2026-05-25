@@ -4,6 +4,14 @@ title: Introduction
 book: Mark
 bookId: 41
 bookCode: MRK
+printed_pages:
+  - 163
+  - 164
+pdf_sources:
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 185
+  - filename: 3-nt-vol1-matthew-acts-1921.pdf
+    page: 186
 ---
 Though Mark, as the author of the second gospel is called, was not himself an apostle, he was the pupil and companion of two great apostles, Peter and Paul. He was a Jew by birth, Col. 4, 10, and his Jewish name was John, which means "God is gracious." His surname, which he adopted when he became a Christian, was Mark, which means "Mallet," Acts 12, 12. 25; 13, 5. 13; 15, 37. He was the son of a woman of Jerusalem who later became a prominent member of the congregation in that city. Her name was Mary, Acts 12, 12--17. It was she who offered her house, at the first critical period in the history of the young congregation, for devotional meetings. It was to her house that Peter went upon his miraculous deliverance from prison, Acts 12, 12--17. It is very probable, from Gospel history, that Mark had had an acquaintance with Jesus even before the great Passion. Many commentators think that he is identical with the young man who, according to his own report, left the linen cloth with which he was clothed on the night of Christ's capture and fled naked from Gethsemane, chapter 14, 51. Mark was especially intimate with Peter, by whom he had been converted, if the usual manner of speaking of this event has been followed in this case, 1 Pet. 5, 13; Acts 12, 12. His intimacy with Barnabas is explained by the fact that he was his cousin, Col. 4, 10. Through Barnabas he came into closer contact with Paul, and he accompanied Paul and Barnabas on their first missionary journey as an attendant or assistant. At that time, however, he was not yet firmly established in Christian fortitude, for he left them at Perga, in Pamphylia, and returned to Jerusalem, much to the displeasure of Paul, Acts 13, 5. 13. For this reason Paul refused to take him on the next journey, while Barnabas was willing to overlook the temporary weakness, Acts 15, 38. There was a sharp contention over the matter at the time, with the result that Paul and Barnabas parted company, Barnabas taking Mark with him to Cyprus, while Paul chose Silas, Acts 15, 36--40. But the estrangement was only temporary, for about ten years afterwards Mark was in Rome as one of Paul's fellow-workers unto the kingdom of God and a comfort in his imprisonment, Col. 4, 10. 11; Philemon 24; 2 Tim. 4, 11. But Mark also assisted Peter in his work, both in Babylon, 1 Pet. 5, 13, and in Rome, Rev. 14, 8; 16, 19; 17, 5; 18, 10. 21. This is all that the New Testament records of him. From fairly reliable tradition it appears that he afterwards founded the church at Alexandria, in Egypt, where he is supposed to have died as a martyr. In 827 his relics were removed to Venice, where a magnificent church was built in his honor, a worthy monument to the present day.
 

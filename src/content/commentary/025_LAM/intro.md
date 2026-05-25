@@ -4,6 +4,11 @@ title: Introduction
 book: Lamentations
 bookId: 25
 bookCode: LAM
+printed_pages:
+  - 500
+pdf_sources:
+  - filename: 2-ot-vol2-job-malachi-1924.pdf
+    page: 514
 ---
 The Jews had the custom of singing songs of lamentation after the death of some beloved person, some of these elegies being of unusual beauty and power. Cp. 2 Sam. 1, 17; 3, 33. In a similar way they mourned over the destruction of cities and countries. Cp. Amos 7, 1; Ezek. 26, 17.
 
