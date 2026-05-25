@@ -219,9 +219,44 @@ type PageRange = { page: PageFile; start: number; end: number };
 
 type JoinResult = { corpus: string; ranges: PageRange[] };
 
+type HyphenJoinMode = "remove" | "keep";
+
+// Page-boundary hyphenation is usually just a split word, but some breaks are
+// real compounds or adjacent words. Keep these source-specific exceptions small
+// and PDF-checked.
+const HYPHEN_JOIN_OVERRIDES: Record<string, HyphenJoinMode> = {
+  "1-ot-vol1-genesis-esther-1923/421.md": "keep", // city-states
+  "1-ot-vol1-genesis-esther-1923/455.md": "keep", // Bethlehem-judah
+  "1-ot-vol1-genesis-esther-1923/662.md": "keep", // Beer-sheba
+  "2-ot-vol2-job-malachi-1924/158.md": "keep", // sycomore-trees
+  "2-ot-vol2-job-malachi-1924/315.md": "keep", // teil-tree
+  "2-ot-vol2-job-malachi-1924/612.md": "keep", // peace-offerings
+  "4-nt-vol2-romans-revelation-1922/080.md": "keep", // self-complacency
+  "4-nt-vol2-romans-revelation-1922/114.md": "keep", // Gospel-truth
+  "4-nt-vol2-romans-revelation-1922/185.md": "keep", // God-man
+  "4-nt-vol2-romans-revelation-1922/348.md": "keep", // self-evident
+  "4-nt-vol2-romans-revelation-1922/422.md": "keep", // proof-passages
+};
+
+function hyphenJoinSeparator(mode: HyphenJoinMode): string {
+  switch (mode) {
+    case "keep":
+      return "-";
+    case "remove":
+      return "";
+  }
+}
+
+function hasPrintedPageGap(previous: PageFile | null, page: PageFile): boolean {
+  return previous?.printedPage != null &&
+    page.printedPage != null &&
+    page.printedPage > previous.printedPage + 1;
+}
+
 function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
   let combined = "";
   const ranges: PageRange[] = [];
+  let previousContentPage: PageFile | null = null;
   for (const page of pages) {
     const piece = page.body;
     if (!piece) {
@@ -233,41 +268,50 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
     if (combined === "") {
       combined = piece;
       ranges.push({ page, start: 0, end: combined.length });
+      previousContentPage = page;
       continue;
     }
 
     const nextStartsHeading = /^#{1,6}\s/.test(piece);
-    const boldHyphen = /\w-\*\*\s*$/.test(combined) && /^\*\*\w/.test(piece);
-    const plainHyphen = !boldHyphen && /\w-\s*$/.test(combined);
+    const printedPageGap = hasPrintedPageGap(previousContentPage, page);
+    const boldHyphen = !printedPageGap &&
+      /\w-\*\*\s*$/.test(combined) &&
+      /^\*\*\w/.test(piece);
+    const boldEndHyphen = !printedPageGap &&
+      !boldHyphen &&
+      /\w-\*\*\s*$/.test(combined) &&
+      /^\w/.test(piece);
+    const plainHyphen = !printedPageGap &&
+      !boldHyphen &&
+      !boldEndHyphen &&
+      /\w-\s*$/.test(combined);
     const boldSpanContinuation =
       !boldHyphen && /\*\*\s*$/.test(combined) && /^\*\*\w/.test(piece);
 
     // Word-level joins fire first: hyphenation and bold-span splits across
     // page boundaries are stylistic, not paragraph-structural, so they apply
     // regardless of the paragraph-level signal.
-    if (boldHyphen && !nextStartsHeading) {
+    if ((boldHyphen || boldEndHyphen || plainHyphen) && !nextStartsHeading) {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
-      const prefix =
-        combined.replace(/-\*\*\s*$/, "") + firstParagraph.replace(/^\*\*/, "");
-      const start = prefix.length - firstParagraph.length;
+      const mode = HYPHEN_JOIN_OVERRIDES[src] ?? "remove";
+      const separator = hyphenJoinSeparator(mode);
+      const base = boldHyphen || boldEndHyphen
+        ? combined.replace(/-\*\*\s*$/, separator)
+        : combined.replace(/-\s*$/, separator);
+      const first = boldHyphen || /^\*\*\w/.test(firstParagraph)
+        ? firstParagraph.replace(/^\*\*/, "")
+        : firstParagraph;
+      const prefix = base + first;
+      const start = base.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
-      warnings.push({
-        source: src,
-        message: `joined bold hyphenated word across page boundary; review manually`,
-      });
-      continue;
-    }
-    if (plainHyphen && !nextStartsHeading) {
-      const { firstParagraph, rest } = splitFirstParagraph(piece);
-      const prefix = combined.replace(/-\s*$/, "") + firstParagraph;
-      const start = prefix.length - firstParagraph.length;
-      combined = prefix + rest;
-      ranges.push({ page, start, end: combined.length });
-      warnings.push({
-        source: src,
-        message: `joined hyphenated word across page boundary; review manually`,
-      });
+      if (!HYPHEN_JOIN_OVERRIDES[src]) {
+        warnings.push({
+          source: src,
+          message: `joined hyphenated word across page boundary; review manually`,
+        });
+      }
+      previousContentPage = page;
       continue;
     }
 
@@ -275,7 +319,9 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
     // fall back to heuristics that pattern-match against well-known shapes in
     // this commentary (verse number splits, section labels, Summary blocks).
     let continuation: boolean;
-    if (page.startsNewParagraph === true) {
+    if (printedPageGap) {
+      continuation = false;
+    } else if (page.startsNewParagraph === true) {
       continuation = false;
     } else if (page.startsNewParagraph === false) {
       continuation = true;
@@ -325,6 +371,7 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
       const start = prefix.length - firstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
+      previousContentPage = page;
       continue;
     }
     if (continuation) {
@@ -333,11 +380,13 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
       const start = prefix.length - firstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
+      previousContentPage = page;
       continue;
     }
     const start = combined.length + 2;
     combined += "\n\n" + piece;
     ranges.push({ page, start, end: combined.length });
+    previousContentPage = page;
   }
   return { corpus: combined, ranges };
 }
