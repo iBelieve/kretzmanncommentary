@@ -216,7 +216,7 @@ function parsePage(volume: string, fileName: string, raw: string): PageFile {
 type Warning = { source: string; message: string };
 
 type SectionOutline = {
-  title: string;
+  title?: string;
   children?: string[];
 };
 
@@ -826,10 +826,10 @@ function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
   return `${trimmed}\n\n${fn}\n`;
 }
 
-function extractSectionOutline(body: string): SectionOutline[] {
+function extractSectionOutline(seg: ChapterSegment, warnings: Warning[]): SectionOutline[] {
   const sections: SectionOutline[] = [];
   let current: SectionOutline | null = null;
-  for (const line of body.split("\n")) {
+  for (const line of seg.body.split("\n")) {
     const h3 = /^### (.+?)\s*$/.exec(line);
     if (h3) {
       const heading = cleanHeading(h3[1]);
@@ -840,7 +840,15 @@ function extractSectionOutline(body: string): SectionOutline[] {
     }
 
     const inlineHeading = extractInlineHeading(line);
-    if (!inlineHeading || !current) continue;
+    if (!inlineHeading) continue;
+    if (!current) {
+      warnings.push({
+        source: `${seg.book.name} ${seg.number}`,
+        message: `sub-section without preceding section heading: "${inlineHeading}"`,
+      });
+      current = { children: [] };
+      sections.push(current);
+    }
     current.children = current.children ?? [];
     current.children.push(inlineHeading);
   }
@@ -848,7 +856,7 @@ function extractSectionOutline(body: string): SectionOutline[] {
 }
 
 function extractInlineHeading(line: string): string | null {
-  const dotLabel = /^([A-Z][^.\n]{2,100}\.)\s+--\s+[Vv]\.\s*\d+/.exec(line);
+  const dotLabel = /^([A-Z][^.\n]{2,100}\.)\s+--\s+(?:[Vv]\.\s*\d+|Chap\.\s*\d+)/.exec(line);
   if (dotLabel) return cleanHeading(dotLabel[1]);
   const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
   if (colonLabel) return cleanHeading(colonLabel[1]);
@@ -963,7 +971,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
   if (seg.kind === "chapter") {
     const folder = join(OUT_DIR, bookFolder(seg.book), "chapters");
     await mkdir(folder, { recursive: true });
-    const sections = extractSectionOutline(seg.body);
+    const sections = extractSectionOutline(seg, warnings);
     warnMissingNtSectionReferences(seg, warnings);
     const shouldExtractSummary = isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
     const summary = shouldExtractSummary ? extractSummary(seg.body) : null;
