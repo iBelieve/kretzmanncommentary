@@ -217,6 +217,7 @@ type Warning = { source: string; message: string };
 
 type SectionOutline = {
   title?: string;
+  reference?: string;
   children?: string[];
 };
 
@@ -834,7 +835,7 @@ function extractSectionOutline(seg: ChapterSegment, warnings: Warning[]): Sectio
     if (h3) {
       const heading = cleanHeading(h3[1]);
       if (isBibleReferenceHeading(heading)) continue;
-      current = { title: heading };
+      current = splitSectionHeadingReference(heading);
       sections.push(current);
       continue;
     }
@@ -853,6 +854,25 @@ function extractSectionOutline(seg: ChapterSegment, warnings: Warning[]): Sectio
     current.children.push(inlineHeading);
   }
   return sections;
+}
+
+function splitSectionHeadingReference(heading: string): SectionOutline {
+  const footnoteMarker = String.raw`(?:\.?\[\^\d+\])?`;
+  const bibleReference = new RegExp(
+    `\\b(${BIBLE_REFERENCE_PATTERN.source}[\\dabcd]*(?:\\s*(?:[,.;]|--?|-)\\s*[\\dabcd]+)*)${footnoteMarker}$`,
+  ).exec(heading);
+  const verseReference = new RegExp(
+    String.raw`\b(Vv?\.\s*\d[\dabcd]*(?:\s*(?:[,.;]|--?|-)\s*[\dabcd]+)*)${footnoteMarker}$`,
+  ).exec(heading);
+  const reference = bibleReference?.[1] ?? verseReference?.[1];
+  if (!reference) return { title: heading };
+
+  const matchedSuffix = bibleReference?.[0] ?? verseReference?.[0] ?? reference;
+  const title = heading.slice(0, -matchedSuffix.length).trim();
+  return {
+    title,
+    reference,
+  };
 }
 
 function extractInlineHeading(line: string): string | null {
