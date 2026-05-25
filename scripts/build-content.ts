@@ -843,8 +843,34 @@ function extractSectionHeadings(body: string): string[] {
   return headings;
 }
 
+function warnMissingNtSectionReferences(seg: ChapterSegment, warnings: Warning[]): void {
+  if (!isNewTestament(seg.book.ord)) return;
+  for (const line of seg.body.split("\n")) {
+    if (/^\*?\*?\s*Summary[.:]/i.test(line)) break;
+    const h3 = /^### (.+?)\s*$/.exec(line);
+    if (!h3) continue;
+    const heading = cleanHeading(h3[1]);
+    if (containsSectionReference(heading)) continue;
+    warnings.push({
+      source: `${seg.book.name} ${seg.number}`,
+      message: `section heading missing Bible reference: "${heading}"`,
+    });
+  }
+}
+
 function isBibleReferenceHeading(heading: string): boolean {
-  return /^(?:[1-3]\s*)?(?:Gen|Ex|Lev|Num|Deut|Josh|Judg|Ruth|[12]\s*Sam|[12]\s*Kings|[12]\s*Chron|Ezra|Neh|Esth|Job|Ps|Prov|Eccl|Song|Is|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Mark|Luke|John|Acts|Rom|[12]\s*Cor|Gal|Eph|Phil|Col|[12]\s*Thess|[12]\s*Tim|Titus|Philem|Heb|James|[12]\s*Pet|[123]\s*John|Jude|Rev)\.?\s+\d/.test(heading);
+  return new RegExp(`^${BIBLE_REFERENCE_PATTERN.source}`).test(heading);
+}
+
+const BIBLE_REFERENCE_PATTERN =
+  /(?:[1-3]\s*)?(?:Gen|Ex|Lev|Num|Deut|Josh|Judg|Ruth|[12]\s*Sam|[12]\s*Kings|[12]\s*Chron|Ezra|Neh|Esth|Job|Ps|Prov|Eccl|Song|Is|Isa|Jer|Lam|Ezek|Dan|Hos|Joel|Amos|Obad|Jonah|Mic|Nah|Hab|Zeph|Hag|Zech|Mal|Matt|Mark|Luke|John|Acts|Rom|[12]\s*Cor|Gal|Eph|Phil|Col|[12]\s*Thess|[12]\s*Tim|Titus|Philem|Heb|Jas|James|[12]\s*Pet|[123]\s*John|Jude|Rev)\.?\s+\d/;
+
+function containsBibleReference(heading: string): boolean {
+  return BIBLE_REFERENCE_PATTERN.test(heading);
+}
+
+function containsSectionReference(heading: string): boolean {
+  return containsBibleReference(heading) || /\bVv?\.\s*\d/.test(heading);
 }
 
 function extractSummary(body: string): string | null {
@@ -926,6 +952,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const folder = join(OUT_DIR, bookFolder(seg.book), "chapters");
     await mkdir(folder, { recursive: true });
     const sections = extractSectionHeadings(seg.body);
+    warnMissingNtSectionReferences(seg, warnings);
     const shouldExtractSummary = isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
     const summary = shouldExtractSummary ? extractSummary(seg.body) : null;
     if (shouldExtractSummary && summary === null) {
