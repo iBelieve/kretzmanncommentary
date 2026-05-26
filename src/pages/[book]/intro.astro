@@ -1,0 +1,60 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  bookSlug,
+  chapterHref,
+  getBooks,
+  getChapters,
+  getBookIntro,
+} from "../../lib/commentary";
+
+export async function getStaticPaths() {
+  const books = await getBooks();
+  return books.map((b) => ({
+    params: { book: b.slug },
+    props: { bookCode: b.bookCode, bookName: b.book },
+  }));
+}
+
+const { book: slug } = Astro.params;
+const { bookName } = Astro.props;
+
+const intro = await getBookIntro(slug!);
+if (!intro) {
+  throw new Error(`No intro for book slug ${slug}`);
+}
+
+const chapters = await getChapters(slug!);
+const firstChapter = chapters[0]?.data.chapter;
+
+const { Content } = await render(intro);
+---
+
+<BaseLayout title={`${bookName} — Introduction`}>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <header class="mb-8">
+      <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">{intro.data.title}</h1>
+    </header>
+
+    <article
+      class="prose-commentary [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-4 [&_p]:leading-relaxed [&_em]:italic [&_strong]:font-semibold [&_a]:underline"
+    >
+      <Content />
+    </article>
+
+    {
+      firstChapter !== undefined && (
+        <div class="mt-12 border-t border-stone-200 pt-6 text-right text-sm">
+          <a
+            href={chapterHref(slug!, firstChapter)}
+            class="text-stone-700 hover:text-stone-950 hover:underline"
+          >
+            Chapter {firstChapter} →
+          </a>
+        </div>
+      )
+    }
+  </main>
+</BaseLayout>

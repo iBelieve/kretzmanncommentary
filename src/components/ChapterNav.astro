@@ -1,0 +1,50 @@
+---
+import { bookHref, chapterHref } from "../lib/commentary";
+
+interface Props {
+  bookSlug: string;
+  prevChapter?: number;
+  nextChapter?: number;
+}
+
+const { bookSlug, prevChapter, nextChapter } = Astro.props;
+---
+
+<nav class="flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm">
+  <div class="min-w-0 flex-1 text-left">
+    {
+      prevChapter !== undefined ? (
+        <a
+          href={chapterHref(bookSlug, prevChapter)}
+          class="text-stone-700 hover:text-stone-950 hover:underline"
+        >
+          ← Chapter {prevChapter}
+        </a>
+      ) : (
+        <span class="text-stone-400">← Chapter</span>
+      )
+    }
+  </div>
+  <div class="flex-shrink-0 text-center">
+    <a
+      href={bookHref(bookSlug)}
+      class="text-stone-700 hover:text-stone-950 hover:underline"
+    >
+      Introduction
+    </a>
+  </div>
+  <div class="min-w-0 flex-1 text-right">
+    {
+      nextChapter !== undefined ? (
+        <a
+          href={chapterHref(bookSlug, nextChapter)}
+          class="text-stone-700 hover:text-stone-950 hover:underline"
+        >
+          Chapter {nextChapter} →
+        </a>
+      ) : (
+        <span class="text-stone-400">Chapter →</span>
+      )
+    }
+  </div>
+</nav>
