@@ -14,9 +14,19 @@ export type BookRecord = {
 export type ArticleGroup = {
   key: string;
   label: string;
-  bookSlug: string | null;
+  bookSlug: string;
   articles: ArticleEntry[];
 };
+
+export type FrontPage = {
+  href: string;
+  title: string;
+};
+
+export const FRONT_PAGES: FrontPage[] = [
+  { href: "/foreword", title: "Foreword" },
+  { href: "/publishers-note", title: "Publishers' Note" },
+];
 
 export function bookSlug(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, "-");
@@ -76,23 +86,14 @@ export async function getArticles(): Promise<ArticleGroup[]> {
   const articles = await getCollection("articles");
   const books = await getBooks();
 
-  const front = articles
-    .filter((a) => !a.data.bookCode)
-    .sort((a, b) => a.id.localeCompare(b.id));
-
   const byBook = new Map<string, ArticleEntry[]>();
   for (const a of articles) {
-    if (!a.data.bookCode) continue;
     const list = byBook.get(a.data.bookCode) ?? [];
     list.push(a);
     byBook.set(a.data.bookCode, list);
   }
 
   const groups: ArticleGroup[] = [];
-  if (front.length > 0) {
-    groups.push({ key: "_front", label: "Front matter", bookSlug: null, articles: front });
-  }
-
   for (const book of books) {
     const list = byBook.get(book.bookCode);
     if (!list) continue;

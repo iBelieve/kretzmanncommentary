@@ -8,6 +8,11 @@ const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(SCRIPT_DIR, "..");
 const PAGES_DIR = resolve(REPO_ROOT, "scans/pages");
 const OUT_DIR = resolve(REPO_ROOT, "src/content/commentary");
+// Front matter articles (FOREWORD, PUBLISHERS' NOTE) are written as standalone
+// top-level Astro pages rather than as collection content. The script only
+// overwrites the files it generates here — it does not clear PAGES_OUT_DIR.
+const PAGES_OUT_DIR = resolve(REPO_ROOT, "src/pages");
+const FRONT_PAGE_LAYOUT = "../layouts/ArticleLayout.astro";
 
 // USX book registry. `ord` is the canonical USX numeric identifier;
 // `code` is the 3-letter USX code (e.g. GEN, 1CO, REV).
@@ -128,7 +133,10 @@ function titleCase(upper: string): string {
 }
 
 function cleanHeading(raw: string): string {
-  return raw.replace(/\.\s*$/, "").trim();
+  return raw
+    .replace(/\.\s*$/, "")
+    .replace(/ -- /g, " — ")
+    .trim();
 }
 
 type Footnote = {
@@ -1296,14 +1304,16 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
   const title = titleCase(cleanHeading(seg.heading));
   const slug = slugify(title) || "untitled";
   if (!seg.book) {
-    const folder = join(OUT_DIR, "_front");
-    await mkdir(folder, { recursive: true });
-    const fm = serializeFrontmatter({ type: "article", title, ...pageFrontmatter(seg) });
-    await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
-    warnings.push({
-      source: `article "${title}"`,
-      message: `article appears before any book; placed in _front/`,
+    await mkdir(PAGES_OUT_DIR, { recursive: true });
+    const fm = serializeFrontmatter({
+      layout: FRONT_PAGE_LAYOUT,
+      title,
+      ...pageFrontmatter(seg),
     });
+    await writeFile(
+      join(PAGES_OUT_DIR, `${slug}.md`),
+      fm + bodyWithFootnotes(seg.body, seg.footnotes),
+    );
     return;
   }
   const folder = join(OUT_DIR, bookFolder(seg.book), "articles");
@@ -1360,7 +1370,7 @@ async function main(): Promise<void> {
     } else {
       const title = titleCase(cleanHeading(seg.heading));
       const slug = slugify(title) || "untitled";
-      const folder = seg.book ? join(bookFolder(seg.book), "articles") : "_front";
+      const folder = seg.book ? join(bookFolder(seg.book), "articles") : "../pages";
       path = join(folder, `${slug}.md`);
     }
     if (seen.has(path)) {

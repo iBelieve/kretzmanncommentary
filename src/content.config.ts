@@ -35,18 +35,13 @@ const chapters = defineCollection({
 
 const articles = defineCollection({
   loader: glob({
-    pattern: ["*/articles/*.md", "_front/*.md"],
+    pattern: "*/articles/*.md",
     base: "./src/content/commentary",
   }),
   schema: z.object({
-    title: z.string(),
-    book: z.string().optional(),
-    bookId: z.number().optional(),
-    bookCode: z.string().optional(),
+    ...bookFields,
     order: z.number().optional(),
     afterChapter: z.number().optional(),
-    printed_pages: z.array(z.number()).optional(),
-    pdf_sources: z.array(pdfSource).optional(),
   }),
 });
 

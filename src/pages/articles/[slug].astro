@@ -24,23 +24,15 @@ if (!entry) {
 
 const { Content } = await render(entry);
 const bookName = entry.data.book;
-const bookHrefValue = bookName ? bookHref(makeBookSlug(bookName)) : undefined;
+const bookHrefValue = bookHref(makeBookSlug(bookName));
 ---
 
 <BaseLayout title={`${entry.data.title} — Kretzmann Commentary`}>
   <main class="mx-auto max-w-3xl px-6 py-12">
     <header class="mb-8">
-      {
-        bookName && bookHrefValue ? (
-          <p class="text-sm uppercase tracking-wide text-stone-500">
-            <a href={bookHrefValue} class="hover:underline">
-              {bookName}
-            </a>
-          </p>
-        ) : (
-          <p class="text-sm uppercase tracking-wide text-stone-500">Front matter</p>
-        )
-      }
+      <p class="text-sm uppercase tracking-wide text-stone-500">
+        <a href={bookHrefValue} class="hover:underline">{bookName}</a>
+      </p>
       <h1 class="mt-1 text-3xl font-semibold tracking-tight">{entry.data.title}</h1>
     </header>
 

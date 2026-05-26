@@ -1,0 +1,34 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  frontmatter: {
+    title: string;
+    eyebrow?: string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+const eyebrow = frontmatter.eyebrow ?? "Front matter";
+---
+
+<BaseLayout title={`${frontmatter.title} — Kretzmann Commentary`}>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <header class="mb-8">
+      <p class="text-sm uppercase tracking-wide text-stone-500">{eyebrow}</p>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">{frontmatter.title}</h1>
+    </header>
+
+    <article
+      class="prose-commentary [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-4 [&_p]:leading-relaxed [&_em]:italic [&_strong]:font-semibold [&_a]:underline"
+    >
+      <slot />
+    </article>
+
+    <div class="mt-12 border-t border-stone-200 pt-6 text-sm">
+      <a href="/articles" class="text-stone-700 hover:text-stone-950 hover:underline">
+        ← All articles
+      </a>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,5 +1,5 @@
 ---
-type: article
+layout: ../layouts/ArticleLayout.astro
 title: Foreword
 printed_pages: []
 pdf_sources:

@@ -1,6 +1,6 @@
 ---
 type: article
-title: Obedience -- Absolute and Relative
+title: Obedience — Absolute and Relative
 book: Colossians
 bookId: 51
 bookCode: COL
