@@ -17,6 +17,6 @@ The Books of the Kings, like those of Samuel, formed but one account in the orig
 
 The style, language, and the plan of the books preclude the idea of a compilation or of divided authorship. It is true that the author made use of several compends of history, such as the Book of the Acts of Solomon, 1 Kings 11, 41, the Book of the Chronicles of the Kings of Israel, 1 Kings 14, 19, and elsewhere, and the Book of the Chronicles of the Kings of Judah, 1 Kings 14, 29, and elsewhere, but it was under the guidance of the Spirit of God that he chose from these prophetic documents such information as he needed for his purpose. The unknown author seems to have lived among the captive Jews in Babylon, and he wrote his book about 560 B. C.
 
-The contents of the Books of Kings may be summarized as follows: 1. The reign of Solomon, 1 Kings 1--11; 2. the history of the divided kingdom until the fall of the Northern Kingdom, 1 Kings 12--2 Kings 17; 3. the Kingdom of Judah till the Babylonian captivity, 2 Kings 18--25.1)
+The contents of the Books of Kings may be summarized as follows: 1. The reign of Solomon, 1 Kings 1--11; 2. the history of the divided kingdom until the fall of the Northern Kingdom, 1 Kings 12--2 Kings 17; 3. the Kingdom of Judah till the Babylonian captivity, 2 Kings 18--25.[^1]
 
-1) Cp. *Concordia Bible Class*, March, 1919, 41--44; Fuerbringer, *Einleitung in das Alte Testament*, 32--35.
+[^1]: Cp. *Concordia Bible Class*, March, 1919, 41--44; Fuerbringer, *Einleitung in das Alte Testament*, 32--35.

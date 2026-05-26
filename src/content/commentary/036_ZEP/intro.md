@@ -14,6 +14,6 @@ The prophet Zephaniah ("Jehovah hides") himself traces his family back to Hizkia
 
 The Book of Zephaniah offers his prophecies in a condensed form and in a continuous discourse. Its theme is the great day of Jehovah's judgment upon Judah and Jerusalem, as well as upon the entire sinful world. But his powerful, at times overwhelmingly impressive call to repentance concludes with a most cheering promise of salvation through the Messiah.
 
-The style of the book, though not uniformly sublime, is graphic and vivid in the presentation of details. There are passages which agree to a remarkable extent with the sayings of former prophets, a factor which supports the brotherhood existing between the inspired men of that day. The comforting promises of the third chapter are the outstanding feature of the entire book.1)
+The style of the book, though not uniformly sublime, is graphic and vivid in the presentation of details. There are passages which agree to a remarkable extent with the sayings of former prophets, a factor which supports the brotherhood existing between the inspired men of that day. The comforting promises of the third chapter are the outstanding feature of the entire book.[^1]
 
-1) Cp. Fuerbringer, *Einleitung in das Alte Testament,* 92. 93.
+[^1]: Cp. Fuerbringer, *Einleitung in das Alte Testament,* 92. 93.

@@ -16,6 +16,6 @@ The prophecies of Hosea fully take these conditions into account, for the two se
 
 The style of the book is unique, with a strong character of individuality and an equally strong subjective trend. It is rich in bold and strong figures, often with passages of marked beauty, sometimes rather abrupt, particularly in passing rapidly from one picture to another. The vocabulary is sometimes strange and the language involved, with peculiar grammatical constructions.
 
-Hosea has some Messianic passages of singular power and beauty; for while he declares that the Lord must and will disown His reprobate children, he says, at the same time, that Jehovah will gather for Himself a numerous people. He predicts that in the days of the Messiah the true Israel, including men from all nations of the world, shall return and seek the Lord and shall fear Him and His goodness.1)
+Hosea has some Messianic passages of singular power and beauty; for while he declares that the Lord must and will disown His reprobate children, he says, at the same time, that Jehovah will gather for Himself a numerous people. He predicts that in the days of the Messiah the true Israel, including men from all nations of the world, shall return and seek the Lord and shall fear Him and His goodness.[^1]
 
-1) Cp. Fuerbringer, *Einleitung in das Alte Testament*, 78-80; *Concordia Bible Class*, June, 1919, 79-81.
+[^1]: Cp. Fuerbringer, *Einleitung in das Alte Testament*, 78-80; *Concordia Bible Class*, June, 1919, 79-81.

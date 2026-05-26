@@ -22,6 +22,6 @@ Chiliasm in every form is wrong and therefore, incidentally, very dangerous. In 
 
 We shall, therefore, continue to believe and confess what we have stated in the Augsburg Confession: "Also they teach that, at the consummation of the world, Christ shall appear for Judgment, and shall raise up all the dead. He shall give to the godly and elect eternal life and everlasting joys, but ungodly men and the devils He shall condemn to be tormented without end.
 
-"They condemn the Anabaptists, who think that there will be an end to the punishments of condemned men and devils. They condemn also others, who are now spreading certain Jewish opinions, that before the resurrection of the dead the godly shall take possession of the kingdom of the world, the ungodly being everywhere suppressed."10)
+"They condemn the Anabaptists, who think that there will be an end to the punishments of condemned men and devils. They condemn also others, who are now spreading certain Jewish opinions, that before the resurrection of the dead the godly shall take possession of the kingdom of the world, the ungodly being everywhere suppressed."[^10]
 
-10) *Conc. Trigl.*, 51; *Syn. Ber.*, Southern Dist., 1918; Engl. Dist., 1918; Allgem., 1857; Ebeling, *Gottes Wort, der Christen Hoffnung und der Welt Traeume*; Schumm, *Essay on Rev. 20.*
+[^10]: *Conc. Trigl.*, 51; *Syn. Ber.*, Southern Dist., 1918; Engl. Dist., 1918; Allgem., 1857; Ebeling, *Gottes Wort, der Christen Hoffnung und der Welt Traeume*; Schumm, *Essay on Rev. 20.*

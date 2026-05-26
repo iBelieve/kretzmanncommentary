@@ -131,14 +131,13 @@ function cleanHeading(raw: string): string {
   return raw.replace(/\.\s*$/, "").trim();
 }
 
-type FootnoteStyle = "pandoc" | "numbered";
-
 type Footnote = {
-  /** Lookup key as it appears in references — e.g. `9` for `[^9]`, `24` for `24)`. */
+  /** Lookup key — e.g. `9` for source `9)` / output `[^9]`. */
   key: string;
-  style: FootnoteStyle;
   /** Definition body text, without the leading marker. */
   text: string;
+  /** `volume/file` where the def was parsed, used for diagnostics. */
+  source: string;
 };
 
 type PageFile = {
@@ -158,35 +157,51 @@ type PageFile = {
   startsNewParagraph?: boolean;
 };
 
-const PANDOC_FOOTNOTE_DEF = /^\[\^([^\]]+)\]:\s+(.*)$/;
-const NUMBERED_FOOTNOTE_DEF = /^([\d¹²³⁴⁵⁶⁷⁸⁹⁰]+)\)\s+(.*)$/;
+/**
+ * Page scans mirror the source PDF: footnote definitions use `N) text` form,
+ * inline references use `text.N)` form. The build script converts both to the
+ * standard markdown `[^N]:` / `[^N]` form when emitting chapter/intro/article
+ * files.
+ */
+const FOOTNOTE_DEF = /^(\d+)\)\s+(.*)$/;
+const MARKDOWN_DEF_GUARD = /^\[\^[^\]]+\]:\s/;
+const SUPERSCRIPT_GUARD = /[⁰¹²³⁴⁵⁶⁷⁸⁹]/;
 
-const SUPERSCRIPT_DIGIT_MAP: Record<string, string> = {
-  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
-  "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
-};
-
-function normalizeSuperscriptDigits(s: string): string {
-  return s.replace(/[¹²³⁴⁵⁶⁷⁸⁹⁰]/g, (c) => SUPERSCRIPT_DIGIT_MAP[c] ?? c);
-}
-
-function extractFootnotes(body: string): { body: string; footnotes: Footnote[] } {
+function extractFootnotes(
+  source: string,
+  body: string,
+  warnings: Warning[],
+): { body: string; footnotes: Footnote[] } {
+  if (SUPERSCRIPT_GUARD.test(body)) {
+    warnings.push({
+      source: `page: ${source}`,
+      message: "unicode superscript digits found; normalize to ASCII",
+    });
+  }
   const lines = body.split("\n");
   const kept: string[] = [];
   const footnotes: Footnote[] = [];
+  const seenKeys = new Set<string>();
   for (const line of lines) {
-    const pandoc = line.match(PANDOC_FOOTNOTE_DEF);
-    if (pandoc) {
-      footnotes.push({ key: pandoc[1], style: "pandoc", text: pandoc[2].trim() });
+    if (MARKDOWN_DEF_GUARD.test(line)) {
+      warnings.push({
+        source: `page: ${source}`,
+        message: `markdown-style footnote def in page scan (use \`N) text\`): ${line.slice(0, 80)}`,
+      });
+      kept.push(line);
       continue;
     }
-    const numbered = line.match(NUMBERED_FOOTNOTE_DEF);
-    if (numbered) {
-      footnotes.push({
-        key: normalizeSuperscriptDigits(numbered[1]),
-        style: "numbered",
-        text: numbered[2].trim(),
-      });
+    const def = line.match(FOOTNOTE_DEF);
+    if (def) {
+      const key = def[1];
+      if (seenKeys.has(key)) {
+        warnings.push({
+          source: `page: ${source}`,
+          message: `duplicate footnote definition ${key})`,
+        });
+      }
+      seenKeys.add(key);
+      footnotes.push({ key, text: def[2].trim(), source });
       continue;
     }
     kept.push(line);
@@ -197,7 +212,12 @@ function extractFootnotes(body: string): { body: string; footnotes: Footnote[] }
   return { body: cleaned, footnotes };
 }
 
-function parsePage(volume: string, fileName: string, raw: string): PageFile {
+function parsePage(
+  volume: string,
+  fileName: string,
+  raw: string,
+  warnings: Warning[],
+): PageFile {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   let pdfPage: number | null = null;
   let printedPage: number | null = null;
@@ -214,7 +234,11 @@ function parsePage(volume: string, fileName: string, raw: string): PageFile {
     if (snp) startsNewParagraph = snp[1] === "true";
   }
   const normalized = body.replace(/\r\n/g, "\n").trim();
-  const { body: stripped, footnotes } = extractFootnotes(normalized);
+  const { body: stripped, footnotes } = extractFootnotes(
+    `${volume}/${fileName}`,
+    normalized,
+    warnings,
+  );
   return {
     volume,
     fileName,
@@ -585,30 +609,77 @@ function pagesOverlapping(ranges: PageRange[], start: number, end: number): Page
   return pages;
 }
 
-function collectReferencedFootnotes(body: string, candidates: Footnote[]): Footnote[] {
-  const pandocRefs = new Set<string>();
-  const numberedRefs = new Set<string>();
-  for (const m of body.matchAll(/\[\^([^\]]+)\]/g)) pandocRefs.add(m[1]);
-  // Numbered references appear immediately after a word or punctuation, never
-  // preceded by whitespace.  This avoids matching `v. 1) word` style references.
-  for (const m of body.matchAll(/(?<=[^\s\d])(\d+)\)/g)) numberedRefs.add(m[1]);
-  // Unicode superscript footnote markers, e.g. `text.¹)`. Normalize to digits.
-  for (const m of body.matchAll(/([¹²³⁴⁵⁶⁷⁸⁹⁰]+)\)/g)) {
-    numberedRefs.add(normalizeSuperscriptDigits(m[1]));
+// Source-style refs sit directly after sentence-ending punctuation, a closing
+// emphasis marker, or a letter, with no intervening whitespace — e.g.
+// `text.16)` or `**bold.**56)`. The lookbehind excludes whitespace, digits,
+// and hyphens, since hyphens would otherwise let chapter/verse spans like
+// `(... 3--16)` match as refs.
+const SOURCE_REF_STRICT = /(?<=[.,;:!?"'*_)\]a-zA-Z])(\d+)\)/g;
+// Looser pattern for refs preceded by a space after closing quote/punctuation,
+// e.g. `text." 25)`. Used only with a key-set guard to avoid false positives.
+const SOURCE_REF_LOOSE = /(["'.,;:!?\])])(\s+)(\d+)\)/g;
+
+type FootnoteCollection = {
+  used: Footnote[];
+  /** Reference keys present in body that no def matched. */
+  undefinedRefs: string[];
+};
+
+function collectReferencedFootnotes(
+  body: string,
+  candidates: Footnote[],
+): FootnoteCollection {
+  const knownKeys = new Set(candidates.map((c) => c.key));
+  // For determining which defs survive: trust the key set. Any `N)` that
+  // matches a known def keys is a ref; everything else is left as-is.
+  const usedKeys = new Set<string>();
+  for (const m of body.matchAll(SOURCE_REF_STRICT)) {
+    if (knownKeys.has(m[1])) usedKeys.add(m[1]);
+  }
+  // The loose pattern (post-punct + space + N)) is only checked against known
+  // keys, so cross-references like `Is. 9, 6 (5)` can't slip in.
+  for (const m of body.matchAll(SOURCE_REF_LOOSE)) {
+    if (knownKeys.has(m[3])) usedKeys.add(m[3]);
+  }
+
+  // For undefined-ref warnings, scan again and pick up `N)` patterns with no
+  // matching def. Filter out numeric continuations like `$19.20)` (decimal)
+  // and `22,273)` (thousands separator) where the lookbehind char is acting
+  // as a number separator rather than sentence-ending punctuation.
+  const undefinedRefs = new Set<string>();
+  for (const m of body.matchAll(SOURCE_REF_STRICT)) {
+    if (knownKeys.has(m[1])) continue;
+    const at = m.index!;
+    const prev = at >= 1 ? body[at - 1] : "";
+    const prev2 = at >= 2 ? body[at - 2] : "";
+    if ((prev === "." || prev === ",") && /\d/.test(prev2)) continue;
+    undefinedRefs.add(m[1]);
   }
 
   // Preserve the order definitions were found on the contributing pages.
   const used: Footnote[] = [];
   const seen = new Set<string>();
   for (const fn of candidates) {
-    const tag = `${fn.style}:${fn.key}`;
-    if (seen.has(tag)) continue;
-    if (fn.style === "pandoc" && !pandocRefs.has(fn.key)) continue;
-    if (fn.style === "numbered" && !numberedRefs.has(fn.key)) continue;
-    seen.add(tag);
+    if (seen.has(fn.key)) continue;
+    seen.add(fn.key);
+    if (!usedKeys.has(fn.key)) continue;
     used.push(fn);
   }
-  return used;
+  return { used, undefinedRefs: [...undefinedRefs] };
+}
+
+/**
+ * Rewrites the source-style `N)` refs in `body` to markdown `[^N]` form, for
+ * footnotes that survive segment assembly. Refs whose key isn't in `keys` are
+ * left alone — those `N)` patterns weren't footnote refs to begin with.
+ */
+function rewriteFootnoteRefs(body: string, keys: Set<string>): string {
+  const out = body.replace(SOURCE_REF_STRICT, (whole, key) =>
+    keys.has(key) ? `[^${key}]` : whole,
+  );
+  return out.replace(SOURCE_REF_LOOSE, (whole, punct, _ws, key) =>
+    keys.has(key) ? `${punct}[^${key}]` : whole,
+  );
 }
 
 function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
@@ -622,10 +693,21 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
     return pagesOverlapping(join.ranges, block.start, block.end);
   };
 
-  const attachFootnotes = (block: HeadingBlock, pages = attachPages(block)): Footnote[] => {
+  const attachFootnotes = (
+    segmentDescription: string,
+    block: HeadingBlock,
+    pages = attachPages(block),
+  ): Footnote[] => {
     const candidates: Footnote[] = [];
     for (const page of pages) candidates.push(...page.footnotes);
-    return collectReferencedFootnotes(block.body, candidates);
+    const { used, undefinedRefs } = collectReferencedFootnotes(block.body, candidates);
+    for (const key of undefinedRefs) {
+      warnings.push({
+        source: segmentDescription,
+        message: `footnote reference ${key}) has no matching definition on contributing pages`,
+      });
+    }
+    return used;
   };
 
   const emitIntro = (book: Book, block: HeadingBlock, body = block.body): void => {
@@ -637,7 +719,7 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       heading: block.heading,
       body,
       pages,
-      footnotes: attachFootnotes(block, pages),
+      footnotes: attachFootnotes(`${book.name} intro`, block, pages),
     });
   };
 
@@ -658,7 +740,7 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       heading: block.heading,
       body: block.body,
       pages,
-      footnotes: attachFootnotes(block, pages),
+      footnotes: attachFootnotes(`${book.name} chapter ${number}`, block, pages),
     });
   };
 
@@ -671,6 +753,9 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       afterChapter = lastChapterByBook.get(currentBook.ord) ?? null;
     }
     const pages = attachPages(block);
+    const articleDescription = currentBook
+      ? `${currentBook.name} article "${cleanHeading(block.heading)}"`
+      : `article "${cleanHeading(block.heading)}"`;
     segments.push({
       kind: "article",
       book: currentBook,
@@ -679,7 +764,7 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
       order,
       afterChapter,
       pages,
-      footnotes: attachFootnotes(block, pages),
+      footnotes: attachFootnotes(articleDescription, block, pages),
     });
   };
 
@@ -859,22 +944,39 @@ function isSingleChapterSectionHeading(heading: string): boolean {
 
 function formatFootnotes(footnotes: Footnote[]): string {
   if (footnotes.length === 0) return "";
-  const lines: string[] = [];
-  for (const fn of footnotes) {
-    if (fn.style === "pandoc") {
-      lines.push(`[^${fn.key}]: ${fn.text}`);
-    } else {
-      lines.push(`${fn.key}) ${fn.text}`);
-    }
-  }
-  return lines.join("\n");
+  return footnotes.map((fn) => `[^${fn.key}]: ${fn.text}`).join("\n");
 }
 
 function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
-  const trimmed = body.trim();
+  const keys = new Set(footnotes.map((fn) => fn.key));
+  const rewritten = rewriteFootnoteRefs(body, keys).trim();
   const fn = formatFootnotes(footnotes);
-  if (!fn) return trimmed + "\n";
-  return `${trimmed}\n\n${fn}\n`;
+  if (!fn) return rewritten + "\n";
+  return `${rewritten}\n\n${fn}\n`;
+}
+
+function warnOrphanFootnoteDefs(
+  pages: PageFile[],
+  segments: Segment[],
+  warnings: Warning[],
+): void {
+  // A def is orphan only if no segment ended up emitting it. A def can be
+  // attached to overlapping segments (e.g. a page that spans a book intro and
+  // chapter 1); it counts as referenced if any of them used it.
+  const used = new Set<string>();
+  for (const seg of segments) {
+    for (const fn of seg.footnotes) used.add(`${fn.source}#${fn.key}`);
+  }
+  for (const page of pages) {
+    for (const fn of page.footnotes) {
+      if (!used.has(`${fn.source}#${fn.key}`)) {
+        warnings.push({
+          source: `page: ${fn.source}`,
+          message: `footnote definition ${fn.key}) is defined but never referenced`,
+        });
+      }
+    }
+  }
 }
 
 function extractSectionOutline(seg: ChapterSegment, warnings: Warning[]): SectionOutline[] {
@@ -1042,13 +1144,16 @@ async function listVolumes(): Promise<string[]> {
     .sort();
 }
 
-async function loadVolumePages(volume: string): Promise<PageFile[]> {
+async function loadVolumePages(
+  volume: string,
+  warnings: Warning[],
+): Promise<PageFile[]> {
   const dir = join(PAGES_DIR, volume);
   const files = (await readdir(dir)).filter((name) => name.endsWith(".md"));
   const pages: PageFile[] = [];
   for (const file of files) {
     const raw = await readFile(join(dir, file), "utf8");
-    pages.push(parsePage(volume, file, raw));
+    pages.push(parsePage(volume, file, raw, warnings));
   }
   pages.sort((a, b) => {
     if (a.printedPage != null && b.printedPage != null && a.printedPage !== b.printedPage) {
@@ -1159,12 +1264,15 @@ async function main(): Promise<void> {
   // volume (FOREWORD, PUBLISHERS' NOTE, etc.) inherits the last book of the
   // previous volume.
   const segments: Segment[] = [];
+  const allPages: PageFile[] = [];
   for (const vol of volumes) {
-    const pages = await loadVolumePages(vol);
+    const pages = await loadVolumePages(vol, warnings);
+    allPages.push(...pages);
     warnPrintedPageGaps(pages, warnings);
     const join = joinPages(pages, warnings);
     segments.push(...buildSegments(join, warnings));
   }
+  warnOrphanFootnoteDefs(allPages, segments, warnings);
 
   // Detect duplicate output paths (e.g. two articles slugifying to the same
   // name) before we write so we can warn rather than silently overwrite.
