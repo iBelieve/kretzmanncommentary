@@ -551,15 +551,44 @@ type HeadingBlock = {
   body: string;
   start: number;
   end: number;
+  /**
+   * Key of a source-style footnote ref attached to the heading line itself,
+   * e.g. `THE SECOND BOOK OF THE KINGS. 1)`. The trailing `N)` is stripped
+   * from `heading`. Only populated for level-1 (book title) headings; chapter
+   * and section headings don't carry footnote refs in this corpus.
+   */
+  headingFootnoteKey?: string;
 };
+
+/**
+ * Detects a trailing source-style footnote ref on a heading, e.g.
+ *   "THE SECOND BOOK OF THE KINGS. 1)"  -> { cleaned: "THE …KINGS.", key: "1" }
+ *   "THE SECOND BOOK OF THE CHRONICLES.1)" -> ditto (no space before N)
+ * Returns the original heading and a null key when there's no trailing ref.
+ */
+function extractHeadingFootnoteRef(heading: string): { cleaned: string; key: string | null } {
+  const m = heading.match(/^(.+?\.)\s*(\d+)\)\s*$/);
+  if (!m) return { cleaned: heading, key: null };
+  return { cleaned: m[1], key: m[2] };
+}
 
 function splitHeadingBlocks(joined: string): HeadingBlock[] {
   // Walk character-by-character via line scanning while tracking byte offsets
   // so each heading block knows its character range in the joined corpus.
   const blocks: HeadingBlock[] = [];
   let pos = 0;
-  let current: { level: 1 | 2; heading: string; bodyStart: number; lines: string[] } | null = null;
+  let current:
+    | { level: 1 | 2; heading: string; headingFootnoteKey?: string; bodyStart: number; lines: string[] }
+    | null = null;
   const lines = joined.split("\n");
+  const finalize = (block: typeof current, end: number): HeadingBlock => ({
+    level: block!.level,
+    heading: block!.heading,
+    body: block!.lines.join("\n").trim(),
+    start: block!.bodyStart,
+    end,
+    ...(block!.headingFootnoteKey ? { headingFootnoteKey: block!.headingFootnoteKey } : {}),
+  });
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const lineStart = pos;
@@ -567,18 +596,14 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
     pos += lineLen;
     const m = /^(#{1,2}) (.+?)\s*$/.exec(line);
     if (m) {
-      if (current) {
-        blocks.push({
-          level: current.level,
-          heading: current.heading,
-          body: current.lines.join("\n").trim(),
-          start: current.bodyStart,
-          end: lineStart,
-        });
-      }
+      if (current) blocks.push(finalize(current, lineStart));
+      const level = m[1].length as 1 | 2;
+      const rawHeading = m[2].trim();
+      const ref = level === 1 ? extractHeadingFootnoteRef(rawHeading) : { cleaned: rawHeading, key: null };
       current = {
-        level: m[1].length as 1 | 2,
-        heading: m[2].trim(),
+        level,
+        heading: ref.cleaned,
+        ...(ref.key ? { headingFootnoteKey: ref.key } : {}),
         bodyStart: pos,
         lines: [],
       };
@@ -586,15 +611,7 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
       current.lines.push(line);
     }
   }
-  if (current) {
-    blocks.push({
-      level: current.level,
-      heading: current.heading,
-      body: current.lines.join("\n").trim(),
-      start: current.bodyStart,
-      end: pos,
-    });
-  }
+  if (current) blocks.push(finalize(current, pos));
   return blocks;
 }
 
@@ -682,9 +699,21 @@ function rewriteFootnoteRefs(body: string, keys: Set<string>): string {
   );
 }
 
-function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
+type BuildResult = {
+  segments: Segment[];
+  /**
+   * `${source}#${key}` tuples for footnote defs that were consumed by
+   * heading-attached synthesis. These should be exempt from orphan-def
+   * warnings since their text is rendered as intro prose rather than as a
+   * formal markdown footnote.
+   */
+  consumedHeadingDefs: Set<string>;
+};
+
+function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
   const raw = splitHeadingBlocks(join.corpus);
   const segments: Segment[] = [];
+  const consumedHeadingDefs = new Set<string>();
   let currentBook: Book | null = null;
   let lastChapterByBook = new Map<number, number>();
   let articleCountByBook = new Map<number, number>();
@@ -710,16 +739,52 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
     return used;
   };
 
+  /**
+   * Searches contributing pages for a footnote def with `key`. Used when a
+   * book-title heading carries an attached footnote ref but the book has no
+   * intro body — we promote the def text to a synthesized intro paragraph.
+   */
+  const findHeadingDef = (block: HeadingBlock, key: string): Footnote | null => {
+    for (const page of attachPages(block)) {
+      for (const fn of page.footnotes) if (fn.key === key) return fn;
+    }
+    return null;
+  };
+
   const emitIntro = (book: Book, block: HeadingBlock, body = block.body): void => {
-    if (body.trim() === "") return;
-    const pages = attachPages(block);
+    const trimmed = body.trim();
+    if (trimmed !== "") {
+      const pages = attachPages(block);
+      segments.push({
+        kind: "book-intro",
+        book,
+        heading: block.heading,
+        body,
+        pages,
+        footnotes: attachFootnotes(`${book.name} intro`, block, pages),
+      });
+      return;
+    }
+    // Body is empty. If the book-title heading has an attached footnote ref
+    // (e.g. `THE SECOND BOOK OF THE KINGS. 1)`), promote the def text to an
+    // intro paragraph. The def is then exempt from orphan-def warnings.
+    if (!block.headingFootnoteKey) return;
+    const def = findHeadingDef(block, block.headingFootnoteKey);
+    if (!def) {
+      warnings.push({
+        source: `${book.name} intro`,
+        message: `book-title footnote ref ${block.headingFootnoteKey}) has no matching def`,
+      });
+      return;
+    }
+    consumedHeadingDefs.add(`${def.source}#${def.key}`);
     segments.push({
       kind: "book-intro",
       book,
       heading: block.heading,
-      body,
-      pages,
-      footnotes: attachFootnotes(`${book.name} intro`, block, pages),
+      body: def.text,
+      pages: attachPages(block),
+      footnotes: [],
     });
   };
 
@@ -836,7 +901,7 @@ function buildSegments(join: JoinResult, warnings: Warning[]): Segment[] {
     }
   }
 
-  return segments;
+  return { segments, consumedHeadingDefs };
 }
 
 function isSingleChapterBook(book: Book): boolean {
@@ -868,6 +933,7 @@ function splitSingleChapterBookBody(block: HeadingBlock): SingleChapterSplit | n
       body: introBody,
       start: block.start,
       end: block.start + marker,
+      ...(block.headingFootnoteKey ? { headingFootnoteKey: block.headingFootnoteKey } : {}),
     },
     chapter: {
       level: block.level,
@@ -958,12 +1024,14 @@ function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
 function warnOrphanFootnoteDefs(
   pages: PageFile[],
   segments: Segment[],
+  consumedHeadingDefs: Set<string>,
   warnings: Warning[],
 ): void {
   // A def is orphan only if no segment ended up emitting it. A def can be
   // attached to overlapping segments (e.g. a page that spans a book intro and
-  // chapter 1); it counts as referenced if any of them used it.
-  const used = new Set<string>();
+  // chapter 1); it counts as referenced if any of them used it. Heading-
+  // attached defs that were promoted to intro prose also count as consumed.
+  const used = new Set<string>(consumedHeadingDefs);
   for (const seg of segments) {
     for (const fn of seg.footnotes) used.add(`${fn.source}#${fn.key}`);
   }
@@ -1265,14 +1333,17 @@ async function main(): Promise<void> {
   // previous volume.
   const segments: Segment[] = [];
   const allPages: PageFile[] = [];
+  const consumedHeadingDefs = new Set<string>();
   for (const vol of volumes) {
     const pages = await loadVolumePages(vol, warnings);
     allPages.push(...pages);
     warnPrintedPageGaps(pages, warnings);
     const join = joinPages(pages, warnings);
-    segments.push(...buildSegments(join, warnings));
+    const result = buildSegments(join, warnings);
+    segments.push(...result.segments);
+    for (const tag of result.consumedHeadingDefs) consumedHeadingDefs.add(tag);
   }
-  warnOrphanFootnoteDefs(allPages, segments, warnings);
+  warnOrphanFootnoteDefs(allPages, segments, consumedHeadingDefs, warnings);
 
   // Detect duplicate output paths (e.g. two articles slugifying to the same
   // name) before we write so we can warn rather than silently overwrite.
