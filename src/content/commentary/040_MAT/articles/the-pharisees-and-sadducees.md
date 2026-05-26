@@ -4,7 +4,7 @@ title: The Pharisees and Sadducees
 book: Matthew
 bookId: 40
 bookCode: MAT
-order: 8
+order: 9
 afterChapter: 23
 printed_pages:
   - 131

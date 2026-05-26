@@ -4,7 +4,7 @@ title: The Primacy of Peter
 book: Matthew
 bookId: 40
 bookCode: MAT
-order: 6
+order: 7
 afterChapter: 16
 printed_pages:
   - 91

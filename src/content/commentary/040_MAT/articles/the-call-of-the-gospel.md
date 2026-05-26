@@ -4,7 +4,7 @@ title: The Call of the Gospel
 book: Matthew
 bookId: 40
 bookCode: MAT
-order: 7
+order: 8
 afterChapter: 20
 printed_pages:
   - 113

@@ -4,7 +4,7 @@ title: The Baptism of Children
 book: Matthew
 bookId: 40
 bookCode: MAT
-order: 9
+order: 10
 afterChapter: 28
 printed_pages:
   - 162
