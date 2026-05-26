@@ -1,0 +1,75 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { bookHref, chapterHref, getBooks } from "../lib/commentary";
+
+const books = await getBooks();
+const allChapters = await getCollection("chapters");
+const allIntros = await getCollection("intros");
+
+const chaptersByBook = new Map<string, number[]>();
+for (const ch of allChapters) {
+  const list = chaptersByBook.get(ch.data.bookCode) ?? [];
+  list.push(ch.data.chapter);
+  chaptersByBook.set(ch.data.bookCode, list);
+}
+for (const list of chaptersByBook.values()) list.sort((a, b) => a - b);
+
+const introCodes = new Set(allIntros.map((i) => i.data.bookCode));
+
+const otBooks = books.filter((b) => b.bookId <= 39);
+const ntBooks = books.filter((b) => b.bookId >= 40);
+---
+
+<BaseLayout title="The Bible — Kretzmann Commentary">
+  <main class="mx-auto max-w-5xl px-6 py-12">
+    <header class="mb-10">
+      <h1 class="text-3xl font-semibold tracking-tight">The Bible</h1>
+      <p class="mt-2 text-stone-600">
+        All 66 books, with chapter-by-chapter commentary.
+      </p>
+    </header>
+
+    {
+      [
+        { label: "Old Testament", list: otBooks },
+        { label: "New Testament", list: ntBooks },
+      ].map((testament) => (
+        <section class="mb-12">
+          <h2 class="mb-6 text-2xl font-semibold tracking-tight">{testament.label}</h2>
+          <div class="space-y-6">
+            {testament.list.map((book) => {
+              const chapters = chaptersByBook.get(book.bookCode) ?? [];
+              const hasIntro = introCodes.has(book.bookCode);
+              return (
+                <section>
+                  <h3 class="text-lg font-semibold">
+                    {hasIntro ? (
+                      <a href={bookHref(book.slug)} class="hover:underline">
+                        {book.book}
+                      </a>
+                    ) : (
+                      book.book
+                    )}
+                  </h3>
+                  <ul class="mt-2 flex flex-wrap gap-1.5">
+                    {chapters.map((n) => (
+                      <li>
+                        <a
+                          href={chapterHref(book.slug, n)}
+                          class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950"
+                        >
+                          {n}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>

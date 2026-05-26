@@ -6,6 +6,20 @@ interface Props {
 }
 
 const { title = "Kretzmann Commentary" } = Astro.props;
+
+const navItems = [
+  { href: "/foreword", label: "Foreword", match: "exact" as const },
+  { href: "/publishers-note", label: "Publishers' Note", match: "exact" as const },
+  { href: "/bible", label: "Bible", match: "exact" as const },
+  { href: "/articles", label: "Articles", match: "prefix" as const },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isActive(href: string, match: "exact" | "prefix"): boolean {
+  if (match === "exact") return path === href;
+  return path === href || path.startsWith(href + "/");
+}
 ---
 
 <!doctype html>
@@ -18,6 +32,32 @@ const { title = "Kretzmann Commentary" } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="bg-stone-50 text-stone-950 antialiased">
+    <header class="border-b border-stone-200 bg-white">
+      <nav class="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm">
+        <a href="/" class="font-semibold tracking-tight hover:text-stone-700">
+          Kretzmann Commentary
+        </a>
+        <ul class="ml-auto flex items-center gap-5">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    "hover:text-stone-950",
+                    isActive(item.href, item.match)
+                      ? "font-semibold text-stone-950"
+                      : "text-stone-600",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
     <slot />
   </body>
 </html>
