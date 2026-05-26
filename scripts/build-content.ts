@@ -383,12 +383,14 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
       const prevEndsVerse = /[Vv]\.\s*\d+[a-z]?\.?\s*$/.test(combined);
       const nextStartsBold = /^\*\*\w/.test(piece);
       // Section labels that introduce a new paragraph inside chapter prose:
-      //   "Label. -- V. N. ..."   /   "Label: **V. N. ..."   /   "**Selah.** V. N. ..."
-      // And the verse-summary block at the end of NT chapters.
+      //   "Label. -- V. N. ..."   /   "Label. -- **V. N. ..."   /
+      //   "Label: **V. N. ..."   /   "**Selah.** V. N. ..."
+      // The optional `**` before the verse marker accommodates the
+      // PDF-faithful style where leading `V. N.` is inside the bold span.
       const nextIsSectionLabel =
-        /^[A-Z][^.\n]{2,80}\.\s+--\s+[Vv]\./.test(piece) ||
+        /^[A-Z][^.\n]{2,80}\.\s+--\s+\*{0,2}[Vv]\./.test(piece) ||
         /^[A-Z][^:\n]{2,80}:\s+\*\*[Vv]\./.test(piece) ||
-        /^\*\*Selah\.\*\*\s+[Vv]\./.test(piece);
+        /^\*\*Selah\.\*\*\s+\*{0,2}[Vv]\./.test(piece);
       const nextIsSummary = /^\*?\*?\s*Summary[.:]/i.test(piece);
 
       if (prevEndsVerse && nextStartsBold) continuation = true;
@@ -950,7 +952,7 @@ function findSingleChapterStart(body: string): number {
   const patterns = [
     /^## (?!INTRODUCTION\b).+$/gim,
     /^### .+$/gim,
-    /^[A-Z][^.\n]{2,100}\.\s+--\s+[Vv]\.\s*\d+/gm,
+    /^[A-Z][^.\n]{2,100}\.\s+--\s+\*{0,2}[Vv]\.\s*\d+/gm,
     /^[A-Z][^:\n]{2,100}:\s+\*\*[Vv]\./gm,
   ];
   let first = -1;
@@ -1096,7 +1098,8 @@ function splitSectionHeadingReference(heading: string): SectionOutline {
 }
 
 function extractInlineHeading(line: string): string | null {
-  const dotLabel = /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(line);
+  const dotLabel =
+    /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:\*{0,2}[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(line);
   if (dotLabel) return cleanHeading(dotLabel[1]);
   const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
   if (colonLabel) return cleanHeading(colonLabel[1]);
