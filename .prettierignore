@@ -4,3 +4,7 @@ dist
 .wrangler
 scans
 pnpm-lock.yaml
+src/content/commentary
+src/pages/foreword.md
+src/pages/publishers-note.md
+CONTENT_REVIEW.md

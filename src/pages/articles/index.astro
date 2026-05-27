@@ -8,7 +8,6 @@ import {
   getArticles,
 } from "../../lib/commentary";
 
-
 const groups = await getArticles();
 ---
 
@@ -23,7 +22,9 @@ const groups = await getArticles();
 
     <div class="space-y-10">
       <section>
-        <h2 class="border-b border-stone-200 pb-2 text-xl font-semibold">Front matter</h2>
+        <h2 class="border-b border-stone-200 pb-2 text-xl font-semibold">
+          Front matter
+        </h2>
         <ul class="mt-4 space-y-2">
           {
             FRONT_PAGES.map((page) => (

@@ -33,7 +33,9 @@ const bookHrefValue = bookHref(makeBookSlug(bookName));
       <p class="text-sm uppercase tracking-wide text-stone-500">
         <a href={bookHrefValue} class="hover:underline">{bookName}</a>
       </p>
-      <h1 class="mt-1 text-3xl font-semibold tracking-tight">{entry.data.title}</h1>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">
+        {entry.data.title}
+      </h1>
     </header>
 
     <article
@@ -43,7 +45,10 @@ const bookHrefValue = bookHref(makeBookSlug(bookName));
     </article>
 
     <div class="mt-12 border-t border-stone-200 pt-6 text-sm">
-      <a href="/articles" class="text-stone-700 hover:text-stone-950 hover:underline">
+      <a
+        href="/articles"
+        class="text-stone-700 hover:text-stone-950 hover:underline"
+      >
         ← All articles
       </a>
     </div>

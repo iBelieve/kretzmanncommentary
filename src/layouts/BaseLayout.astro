@@ -9,7 +9,11 @@ const { title = "Kretzmann Commentary" } = Astro.props;
 
 const navItems = [
   { href: "/foreword", label: "Foreword", match: "exact" as const },
-  { href: "/publishers-note", label: "Publishers' Note", match: "exact" as const },
+  {
+    href: "/publishers-note",
+    label: "Publishers' Note",
+    match: "exact" as const,
+  },
   { href: "/bible", label: "Bible", match: "exact" as const },
   { href: "/articles", label: "Articles", match: "prefix" as const },
 ];

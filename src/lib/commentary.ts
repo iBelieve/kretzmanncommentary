@@ -47,12 +47,16 @@ export async function getBooks(): Promise<BookRecord[]> {
   return booksCache;
 }
 
-export async function getBookBySlug(slug: string): Promise<BookRecord | undefined> {
+export async function getBookBySlug(
+  slug: string,
+): Promise<BookRecord | undefined> {
   const target = slug.toLowerCase();
   return (await getBooks()).find((b) => b.slug === target);
 }
 
-export async function getBookIntro(slug: string): Promise<IntroEntry | undefined> {
+export async function getBookIntro(
+  slug: string,
+): Promise<IntroEntry | undefined> {
   const book = await getBookBySlug(slug);
   if (!book) return undefined;
   const intros = await getCollection("intros");
@@ -71,7 +75,9 @@ export async function getChapters(slug: string): Promise<ChapterEntry[]> {
 export async function getChapter(
   slug: string,
   chapter: number,
-): Promise<{ entry: ChapterEntry; prev?: ChapterEntry; next?: ChapterEntry } | undefined> {
+): Promise<
+  { entry: ChapterEntry; prev?: ChapterEntry; next?: ChapterEntry } | undefined
+> {
   const chapters = await getChapters(slug);
   const idx = chapters.findIndex((c) => c.data.chapter === chapter);
   if (idx === -1) return undefined;
@@ -123,7 +129,9 @@ export async function getAllArticleEntries(): Promise<ArticleEntry[]> {
   return await getCollection("articles");
 }
 
-export async function getArticle(slug: string): Promise<ArticleEntry | undefined> {
+export async function getArticle(
+  slug: string,
+): Promise<ArticleEntry | undefined> {
   const all = await getAllArticleEntries();
   return all.find((e) => articleSlug(e) === slug);
 }

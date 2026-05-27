@@ -16,7 +16,9 @@ const eyebrow = frontmatter.eyebrow ?? "Front matter";
   <main class="mx-auto max-w-3xl px-6 py-12">
     <header class="mb-8">
       <p class="text-sm uppercase tracking-wide text-stone-500">{eyebrow}</p>
-      <h1 class="mt-1 text-3xl font-semibold tracking-tight">{frontmatter.title}</h1>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">
+        {frontmatter.title}
+      </h1>
     </header>
 
     <article
@@ -26,7 +28,10 @@ const eyebrow = frontmatter.eyebrow ?? "Front matter";
     </article>
 
     <div class="mt-12 border-t border-stone-200 pt-6 text-sm">
-      <a href="/articles" class="text-stone-700 hover:text-stone-950 hover:underline">
+      <a
+        href="/articles"
+        class="text-stone-700 hover:text-stone-950 hover:underline"
+      >
         ← All articles
       </a>
     </div>

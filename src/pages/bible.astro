@@ -36,7 +36,9 @@ const ntBooks = books.filter((b) => b.bookId >= 40);
         { label: "New Testament", list: ntBooks },
       ].map((testament) => (
         <section class="mb-12">
-          <h2 class="mb-6 text-2xl font-semibold tracking-tight">{testament.label}</h2>
+          <h2 class="mb-6 text-2xl font-semibold tracking-tight">
+            {testament.label}
+          </h2>
           <div class="space-y-6">
             {testament.list.map((book) => {
               const chapters = chaptersByBook.get(book.bookCode) ?? [];

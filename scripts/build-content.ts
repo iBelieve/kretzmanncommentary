@@ -34,23 +34,78 @@ const BOOKS: Book[] = [
   { ord: 6, code: "JOS", name: "Joshua", patterns: [/\bJOSHUA\b/] },
   { ord: 7, code: "JDG", name: "Judges", patterns: [/\bJUDGES\b/] },
   { ord: 8, code: "RUT", name: "Ruth", patterns: [/\bRUTH\b/] },
-  { ord: 9, code: "1SA", name: "1 Samuel", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bSAMUEL\b/] },
-  { ord: 10, code: "2SA", name: "2 Samuel", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bSAMUEL\b/] },
-  { ord: 11, code: "1KI", name: "1 Kings", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bKINGS\b/] },
-  { ord: 12, code: "2KI", name: "2 Kings", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bKINGS\b/] },
-  { ord: 13, code: "1CH", name: "1 Chronicles", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bCHRONICLES\b/] },
-  { ord: 14, code: "2CH", name: "2 Chronicles", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bCHRONICLES\b/] },
+  {
+    ord: 9,
+    code: "1SA",
+    name: "1 Samuel",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bSAMUEL\b/],
+  },
+  {
+    ord: 10,
+    code: "2SA",
+    name: "2 Samuel",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bSAMUEL\b/],
+  },
+  {
+    ord: 11,
+    code: "1KI",
+    name: "1 Kings",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bKINGS\b/],
+  },
+  {
+    ord: 12,
+    code: "2KI",
+    name: "2 Kings",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bKINGS\b/],
+  },
+  {
+    ord: 13,
+    code: "1CH",
+    name: "1 Chronicles",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bCHRONICLES\b/],
+  },
+  {
+    ord: 14,
+    code: "2CH",
+    name: "2 Chronicles",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bCHRONICLES\b/],
+  },
   { ord: 15, code: "EZR", name: "Ezra", patterns: [/\bEZRA\b/] },
   { ord: 16, code: "NEH", name: "Nehemiah", patterns: [/\bNEHEMIAH\b/] },
   { ord: 17, code: "EST", name: "Esther", patterns: [/\bESTHER\b/] },
   { ord: 18, code: "JOB", name: "Job", patterns: [/\bBOOK OF JOB\b/] },
-  { ord: 19, code: "PSA", name: "Psalms", patterns: [/\bBOOK OF PSALMS\b/, /\bTHE PSALMS\b/] },
+  {
+    ord: 19,
+    code: "PSA",
+    name: "Psalms",
+    patterns: [/\bBOOK OF PSALMS\b/, /\bTHE PSALMS\b/],
+  },
   { ord: 20, code: "PRO", name: "Proverbs", patterns: [/\bPROVERBS\b/] },
-  { ord: 21, code: "ECC", name: "Ecclesiastes", patterns: [/\bECCLESIASTES\b/] },
-  { ord: 22, code: "SNG", name: "Song of Solomon", patterns: [/\bSONG OF (?:SOLOMON|SONGS)\b/, /\bCANTICLES\b/] },
+  {
+    ord: 21,
+    code: "ECC",
+    name: "Ecclesiastes",
+    patterns: [/\bECCLESIASTES\b/],
+  },
+  {
+    ord: 22,
+    code: "SNG",
+    name: "Song of Solomon",
+    patterns: [/\bSONG OF (?:SOLOMON|SONGS)\b/, /\bCANTICLES\b/],
+  },
   { ord: 23, code: "ISA", name: "Isaiah", patterns: [/\bISAIAH\b/] },
-  { ord: 24, code: "JER", name: "Jeremiah", patterns: [/\bBOOK\b.*?\bJEREMIAH\b/, /\bPROPHET\b.*?\bJEREMIAH\b/] },
-  { ord: 25, code: "LAM", name: "Lamentations", patterns: [/\bLAMENTATIONS\b/] },
+  {
+    ord: 24,
+    code: "JER",
+    name: "Jeremiah",
+    patterns: [/\bBOOK\b.*?\bJEREMIAH\b/, /\bPROPHET\b.*?\bJEREMIAH\b/],
+  },
+  {
+    ord: 25,
+    code: "LAM",
+    name: "Lamentations",
+    patterns: [/\bLAMENTATIONS\b/],
+  },
   { ord: 26, code: "EZK", name: "Ezekiel", patterns: [/\bEZEKIEL\b/] },
   { ord: 27, code: "DAN", name: "Daniel", patterns: [/\bDANIEL\b/] },
   { ord: 28, code: "HOS", name: "Hosea", patterns: [/\bHOSEA\b/] },
@@ -69,31 +124,110 @@ const BOOKS: Book[] = [
   { ord: 41, code: "MRK", name: "Mark", patterns: [/\bMARK\b/] },
   { ord: 42, code: "LUK", name: "Luke", patterns: [/\bGOSPEL\b.*?\bLUKE\b/] },
   // Revelation must be detected before Gospel of John so "REVELATION OF SAINT JOHN" wins.
-  { ord: 66, code: "REV", name: "Revelation", patterns: [/\bREVELATION\b.*?\b(?:JOHN|DIVINE)\b/, /\bBOOK\b.*?\bREVELATION\b/, /\bAPOCALYPSE\b/] },
+  {
+    ord: 66,
+    code: "REV",
+    name: "Revelation",
+    patterns: [
+      /\bREVELATION\b.*?\b(?:JOHN|DIVINE)\b/,
+      /\bBOOK\b.*?\bREVELATION\b/,
+      /\bAPOCALYPSE\b/,
+    ],
+  },
   // Numbered Johannine epistles must be detected before the unqualified Gospel.
-  { ord: 62, code: "1JN", name: "1 John", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bEPISTLE\b.*?\bJOHN\b/] },
-  { ord: 63, code: "2JN", name: "2 John", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bEPISTLE\b.*?\bJOHN\b/] },
-  { ord: 64, code: "3JN", name: "3 John", patterns: [/\b(?:THIRD|3RD|3)\b.*?\bEPISTLE\b.*?\bJOHN\b/] },
+  {
+    ord: 62,
+    code: "1JN",
+    name: "1 John",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bEPISTLE\b.*?\bJOHN\b/],
+  },
+  {
+    ord: 63,
+    code: "2JN",
+    name: "2 John",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bEPISTLE\b.*?\bJOHN\b/],
+  },
+  {
+    ord: 64,
+    code: "3JN",
+    name: "3 John",
+    patterns: [/\b(?:THIRD|3RD|3)\b.*?\bEPISTLE\b.*?\bJOHN\b/],
+  },
   { ord: 43, code: "JHN", name: "John", patterns: [/\bGOSPEL\b.*?\bJOHN\b/] },
-  { ord: 44, code: "ACT", name: "Acts", patterns: [/\bACTS OF THE APOSTLES\b/, /\bBOOK OF ACTS\b/] },
+  {
+    ord: 44,
+    code: "ACT",
+    name: "Acts",
+    patterns: [/\bACTS OF THE APOSTLES\b/, /\bBOOK OF ACTS\b/],
+  },
   { ord: 45, code: "ROM", name: "Romans", patterns: [/\bROMANS\b/] },
-  { ord: 46, code: "1CO", name: "1 Corinthians", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bCORINTHIANS\b/] },
-  { ord: 47, code: "2CO", name: "2 Corinthians", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bCORINTHIANS\b/] },
+  {
+    ord: 46,
+    code: "1CO",
+    name: "1 Corinthians",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bCORINTHIANS\b/],
+  },
+  {
+    ord: 47,
+    code: "2CO",
+    name: "2 Corinthians",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bCORINTHIANS\b/],
+  },
   { ord: 48, code: "GAL", name: "Galatians", patterns: [/\bGALATIANS\b/] },
   { ord: 49, code: "EPH", name: "Ephesians", patterns: [/\bEPHESIANS\b/] },
   { ord: 50, code: "PHP", name: "Philippians", patterns: [/\bPHILIPPIANS\b/] },
   { ord: 51, code: "COL", name: "Colossians", patterns: [/\bCOLOSSIANS\b/] },
-  { ord: 52, code: "1TH", name: "1 Thessalonians", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bTHESSALONIANS\b/] },
-  { ord: 53, code: "2TH", name: "2 Thessalonians", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bTHESSALONIANS\b/] },
-  { ord: 54, code: "1TI", name: "1 Timothy", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bTIMOTHY\b/] },
-  { ord: 55, code: "2TI", name: "2 Timothy", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bTIMOTHY\b/] },
+  {
+    ord: 52,
+    code: "1TH",
+    name: "1 Thessalonians",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bTHESSALONIANS\b/],
+  },
+  {
+    ord: 53,
+    code: "2TH",
+    name: "2 Thessalonians",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bTHESSALONIANS\b/],
+  },
+  {
+    ord: 54,
+    code: "1TI",
+    name: "1 Timothy",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bTIMOTHY\b/],
+  },
+  {
+    ord: 55,
+    code: "2TI",
+    name: "2 Timothy",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bTIMOTHY\b/],
+  },
   { ord: 56, code: "TIT", name: "Titus", patterns: [/\bTITUS\b/] },
   { ord: 57, code: "PHM", name: "Philemon", patterns: [/\bPHILEMON\b/] },
   { ord: 58, code: "HEB", name: "Hebrews", patterns: [/\bHEBREWS\b/] },
-  { ord: 59, code: "JAS", name: "James", patterns: [/\bEPISTLE\b.*?\bJAMES\b/, /\bBOOK OF JAMES\b/] },
-  { ord: 60, code: "1PE", name: "1 Peter", patterns: [/\b(?:FIRST|1ST|1)\b.*?\bPETER\b/] },
-  { ord: 61, code: "2PE", name: "2 Peter", patterns: [/\b(?:SECOND|2ND|2)\b.*?\bPETER\b/] },
-  { ord: 65, code: "JUD", name: "Jude", patterns: [/\bEPISTLE\b.*?\bJUDE\b/, /\bBOOK OF JUDE\b/] },
+  {
+    ord: 59,
+    code: "JAS",
+    name: "James",
+    patterns: [/\bEPISTLE\b.*?\bJAMES\b/, /\bBOOK OF JAMES\b/],
+  },
+  {
+    ord: 60,
+    code: "1PE",
+    name: "1 Peter",
+    patterns: [/\b(?:FIRST|1ST|1)\b.*?\bPETER\b/],
+  },
+  {
+    ord: 61,
+    code: "2PE",
+    name: "2 Peter",
+    patterns: [/\b(?:SECOND|2ND|2)\b.*?\bPETER\b/],
+  },
+  {
+    ord: 65,
+    code: "JUD",
+    name: "Jude",
+    patterns: [/\bEPISTLE\b.*?\bJUDE\b/, /\bBOOK OF JUDE\b/],
+  },
 ];
 
 function pad3(n: number): string {
@@ -118,8 +252,22 @@ function slugify(input: string): string {
 
 function titleCase(upper: string): string {
   const small = new Set([
-    "a", "an", "and", "as", "at", "but", "by", "for", "in", "of", "on", "or",
-    "the", "to", "from", "with",
+    "a",
+    "an",
+    "and",
+    "as",
+    "at",
+    "but",
+    "by",
+    "for",
+    "in",
+    "of",
+    "on",
+    "or",
+    "the",
+    "to",
+    "from",
+    "with",
   ]);
   return upper
     .toLowerCase()
@@ -216,7 +364,10 @@ function extractFootnotes(
   }
   // Collapse any blank-line runs left behind by stripped footnotes so the join
   // step doesn't see spurious paragraph breaks at page ends.
-  const cleaned = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  const cleaned = kept
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
   return { body: cleaned, footnotes };
 }
 
@@ -300,9 +451,11 @@ function hyphenJoinSeparator(mode: HyphenJoinMode): string {
 }
 
 function hasPrintedPageGap(previous: PageFile | null, page: PageFile): boolean {
-  return previous?.printedPage != null &&
+  return (
+    previous?.printedPage != null &&
     page.printedPage != null &&
-    page.printedPage > previous.printedPage + 1;
+    page.printedPage > previous.printedPage + 1
+  );
 }
 
 function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
@@ -326,14 +479,15 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
 
     const nextStartsHeading = /^#{1,6}\s/.test(piece);
     const printedPageGap = hasPrintedPageGap(previousContentPage, page);
-    const boldHyphen = !printedPageGap &&
-      /\w-\*\*\s*$/.test(combined) &&
-      /^\*\*\w/.test(piece);
-    const boldEndHyphen = !printedPageGap &&
+    const boldHyphen =
+      !printedPageGap && /\w-\*\*\s*$/.test(combined) && /^\*\*\w/.test(piece);
+    const boldEndHyphen =
+      !printedPageGap &&
       !boldHyphen &&
       /\w-\*\*\s*$/.test(combined) &&
       /^\w/.test(piece);
-    const plainHyphen = !printedPageGap &&
+    const plainHyphen =
+      !printedPageGap &&
       !boldHyphen &&
       !boldEndHyphen &&
       /\w-\s*$/.test(combined);
@@ -347,12 +501,14 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
       const mode = HYPHEN_JOIN_OVERRIDES[src] ?? "remove";
       const separator = hyphenJoinSeparator(mode);
-      const base = boldHyphen || boldEndHyphen
-        ? combined.replace(/-\*\*\s*$/, separator)
-        : combined.replace(/-\s*$/, separator);
-      const first = boldHyphen || /^\*\*\w/.test(firstParagraph)
-        ? firstParagraph.replace(/^\*\*/, "")
-        : firstParagraph;
+      const base =
+        boldHyphen || boldEndHyphen
+          ? combined.replace(/-\*\*\s*$/, separator)
+          : combined.replace(/-\s*$/, separator);
+      const first =
+        boldHyphen || /^\*\*\w/.test(firstParagraph)
+          ? firstParagraph.replace(/^\*\*/, "")
+          : firstParagraph;
       const prefix = base + first;
       const start = base.length;
       combined = prefix + rest;
@@ -422,8 +578,7 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
       const first = firstParagraph.replace(/^\*\*/, "");
       const separator = continuedParagraphSeparator(first);
-      const prefix =
-        combined.replace(/\*\*\s*$/, "") + separator + first;
+      const prefix = combined.replace(/\*\*\s*$/, "") + separator + first;
       const start = prefix.length - firstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
@@ -432,9 +587,13 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
     }
     if (continuation) {
       const { firstParagraph, rest } = splitFirstParagraph(piece);
-      const normalizedFirstParagraph = normalizeContinuedFirstParagraph(combined, firstParagraph);
+      const normalizedFirstParagraph = normalizeContinuedFirstParagraph(
+        combined,
+        firstParagraph,
+      );
       const separator = continuedParagraphSeparator(normalizedFirstParagraph);
-      const prefix = combined.replace(/\s+$/, "") + separator + normalizedFirstParagraph;
+      const prefix =
+        combined.replace(/\s+$/, "") + separator + normalizedFirstParagraph;
       const start = prefix.length - normalizedFirstParagraph.length;
       combined = prefix + rest;
       ranges.push({ page, start, end: combined.length });
@@ -449,7 +608,10 @@ function joinPages(pages: PageFile[], warnings: Warning[]): JoinResult {
   return { corpus: combined, ranges };
 }
 
-function splitFirstParagraph(piece: string): { firstParagraph: string; rest: string } {
+function splitFirstParagraph(piece: string): {
+  firstParagraph: string;
+  rest: string;
+} {
   const idx = piece.search(/\n\n/);
   if (idx === -1) return { firstParagraph: piece, rest: "" };
   return { firstParagraph: piece.slice(0, idx), rest: piece.slice(idx) };
@@ -457,10 +619,13 @@ function splitFirstParagraph(piece: string): { firstParagraph: string; rest: str
 
 function hasOpenBoldSpan(text: string): boolean {
   const lastParagraph = text.split(/\n\n/).at(-1) ?? text;
-  return ((lastParagraph.match(/\*\*/g) ?? []).length % 2) === 1;
+  return (lastParagraph.match(/\*\*/g) ?? []).length % 2 === 1;
 }
 
-function normalizeContinuedFirstParagraph(previous: string, firstParagraph: string): string {
+function normalizeContinuedFirstParagraph(
+  previous: string,
+  firstParagraph: string,
+): string {
   if (hasOpenBoldSpan(previous) && /^\*\*\w/.test(firstParagraph)) {
     return firstParagraph.replace(/^\*\*/, "");
   }
@@ -486,9 +651,10 @@ function warnPrintedPageGaps(pages: PageFile[], warnings: Warning[]): void {
     ) {
       warnings.push({
         source: `${page.volume}/${page.fileName}`,
-        message: `printed page number gap after ${previous.fileName}: missing printed page(s) ${
-          formatNumberRange(previous.printedPage + 1, page.printedPage - 1)
-        }`,
+        message: `printed page number gap after ${previous.fileName}: missing printed page(s) ${formatNumberRange(
+          previous.printedPage + 1,
+          page.printedPage - 1,
+        )}`,
       });
     }
     previous = page;
@@ -508,7 +674,8 @@ function classifyBookHeading(heading: string): Book | null {
 
 function classifyBookChildHeading(
   heading: string,
-): { kind: "intro" }
+):
+  | { kind: "intro" }
   | { kind: "chapter"; number: number }
   | { kind: "psalm"; number: number }
   | { kind: "article" } {
@@ -576,7 +743,10 @@ type HeadingBlock = {
  *   "THE SECOND BOOK OF THE CHRONICLES.1)" -> ditto (no space before N)
  * Returns the original heading and a null key when there's no trailing ref.
  */
-function extractHeadingFootnoteRef(heading: string): { cleaned: string; key: string | null } {
+function extractHeadingFootnoteRef(heading: string): {
+  cleaned: string;
+  key: string | null;
+} {
   const m = heading.match(/^(.+?\.)\s*(\d+)\)\s*$/);
   if (!m) return { cleaned: heading, key: null };
   return { cleaned: m[1], key: m[2] };
@@ -587,9 +757,13 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
   // so each heading block knows its character range in the joined corpus.
   const blocks: HeadingBlock[] = [];
   let pos = 0;
-  let current:
-    | { level: 1 | 2; heading: string; headingFootnoteKey?: string; bodyStart: number; lines: string[] }
-    | null = null;
+  let current: {
+    level: 1 | 2;
+    heading: string;
+    headingFootnoteKey?: string;
+    bodyStart: number;
+    lines: string[];
+  } | null = null;
   const lines = joined.split("\n");
   const finalize = (block: typeof current, end: number): HeadingBlock => ({
     level: block!.level,
@@ -597,7 +771,9 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
     body: block!.lines.join("\n").trim(),
     start: block!.bodyStart,
     end,
-    ...(block!.headingFootnoteKey ? { headingFootnoteKey: block!.headingFootnoteKey } : {}),
+    ...(block!.headingFootnoteKey
+      ? { headingFootnoteKey: block!.headingFootnoteKey }
+      : {}),
   });
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -609,7 +785,10 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
       if (current) blocks.push(finalize(current, lineStart));
       const level = m[1].length as 1 | 2;
       const rawHeading = m[2].trim();
-      const ref = level === 1 ? extractHeadingFootnoteRef(rawHeading) : { cleaned: rawHeading, key: null };
+      const ref =
+        level === 1
+          ? extractHeadingFootnoteRef(rawHeading)
+          : { cleaned: rawHeading, key: null };
       current = {
         level,
         heading: ref.cleaned,
@@ -625,7 +804,11 @@ function splitHeadingBlocks(joined: string): HeadingBlock[] {
   return blocks;
 }
 
-function pagesOverlapping(ranges: PageRange[], start: number, end: number): PageFile[] {
+function pagesOverlapping(
+  ranges: PageRange[],
+  start: number,
+  end: number,
+): PageFile[] {
   // A page contributes if any portion of its corpus range overlaps the segment.
   const pages: PageFile[] = [];
   for (const r of ranges) {
@@ -739,7 +922,10 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
   ): Footnote[] => {
     const candidates: Footnote[] = [];
     for (const page of pages) candidates.push(...page.footnotes);
-    const { used, undefinedRefs } = collectReferencedFootnotes(block.body, candidates);
+    const { used, undefinedRefs } = collectReferencedFootnotes(
+      block.body,
+      candidates,
+    );
     for (const key of undefinedRefs) {
       warnings.push({
         source: segmentDescription,
@@ -754,14 +940,21 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
    * book-title heading carries an attached footnote ref but the book has no
    * intro body — we promote the def text to a synthesized intro paragraph.
    */
-  const findHeadingDef = (block: HeadingBlock, key: string): Footnote | null => {
+  const findHeadingDef = (
+    block: HeadingBlock,
+    key: string,
+  ): Footnote | null => {
     for (const page of attachPages(block)) {
       for (const fn of page.footnotes) if (fn.key === key) return fn;
     }
     return null;
   };
 
-  const emitIntro = (book: Book, block: HeadingBlock, body = block.body): void => {
+  const emitIntro = (
+    book: Book,
+    block: HeadingBlock,
+    body = block.body,
+  ): void => {
     const trimmed = body.trim();
     if (trimmed !== "") {
       const pages = attachPages(block);
@@ -798,7 +991,11 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
     });
   };
 
-  const emitChapter = (book: Book, number: number, block: HeadingBlock): void => {
+  const emitChapter = (
+    book: Book,
+    number: number,
+    block: HeadingBlock,
+  ): void => {
     const prev = lastChapterByBook.get(book.ord);
     if (prev != null && number !== prev + 1) {
       warnings.push({
@@ -815,7 +1012,11 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
       heading: block.heading,
       body: block.body,
       pages,
-      footnotes: attachFootnotes(`${book.name} chapter ${number}`, block, pages),
+      footnotes: attachFootnotes(
+        `${book.name} chapter ${number}`,
+        block,
+        pages,
+      ),
     });
   };
 
@@ -872,7 +1073,8 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
             if (split) {
               emitIntro(currentBook, split.intro);
               emitChapter(currentBook, 1, split.chapter);
-              for (const article of split.trailingArticles) emitArticle(article);
+              for (const article of split.trailingArticles)
+                emitArticle(article);
               break;
             }
           }
@@ -915,8 +1117,13 @@ function buildSegments(join: JoinResult, warnings: Warning[]): BuildResult {
 }
 
 function isSingleChapterBook(book: Book): boolean {
-  return book.code === "OBA" || book.code === "PHM" || book.code === "2JN" ||
-    book.code === "3JN" || book.code === "JUD";
+  return (
+    book.code === "OBA" ||
+    book.code === "PHM" ||
+    book.code === "2JN" ||
+    book.code === "3JN" ||
+    book.code === "JUD"
+  );
 }
 
 type SingleChapterSplit = {
@@ -925,7 +1132,9 @@ type SingleChapterSplit = {
   trailingArticles: HeadingBlock[];
 };
 
-function splitSingleChapterBookBody(block: HeadingBlock): SingleChapterSplit | null {
+function splitSingleChapterBookBody(
+  block: HeadingBlock,
+): SingleChapterSplit | null {
   const marker = findSingleChapterStart(block.body);
   if (marker === -1) return null;
   const introBody = block.body.slice(0, marker).trim();
@@ -943,7 +1152,9 @@ function splitSingleChapterBookBody(block: HeadingBlock): SingleChapterSplit | n
       body: introBody,
       start: block.start,
       end: block.start + marker,
-      ...(block.headingFootnoteKey ? { headingFootnoteKey: block.headingFootnoteKey } : {}),
+      ...(block.headingFootnoteKey
+        ? { headingFootnoteKey: block.headingFootnoteKey }
+        : {}),
     },
     chapter: {
       level: block.level,
@@ -977,7 +1188,8 @@ function splitTrailingSingleChapterArticles(
   bodyStart: number,
   bodyEnd: number,
 ): { chapterBody: string; chapterEnd: number; articles: HeadingBlock[] } {
-  const articleStarts: { index: number; heading: string; bodyStart: number }[] = [];
+  const articleStarts: { index: number; heading: string; bodyStart: number }[] =
+    [];
   const headingRe = /^### (.+?)\s*$/gm;
   for (const m of body.matchAll(headingRe)) {
     const heading = m[1].trim();
@@ -1015,7 +1227,10 @@ function splitTrailingSingleChapterArticles(
 }
 
 function isSingleChapterSectionHeading(heading: string): boolean {
-  return /\bVv?\.\s*\d/.test(heading) || isBibleReferenceHeading(cleanHeading(heading));
+  return (
+    /\bVv?\.\s*\d/.test(heading) ||
+    isBibleReferenceHeading(cleanHeading(heading))
+  );
 }
 
 function formatFootnotes(footnotes: Footnote[]): string {
@@ -1057,7 +1272,10 @@ function warnOrphanFootnoteDefs(
   }
 }
 
-function extractSectionOutline(seg: ChapterSegment, warnings: Warning[]): SectionOutline[] {
+function extractSectionOutline(
+  seg: ChapterSegment,
+  warnings: Warning[],
+): SectionOutline[] {
   const sections: SectionOutline[] = [];
   let current: SectionOutline | null = null;
   for (const line of seg.body.split("\n")) {
@@ -1107,14 +1325,19 @@ function splitSectionHeadingReference(heading: string): SectionOutline {
 
 function extractInlineHeading(line: string): string | null {
   const dotLabel =
-    /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:\*{0,2}[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(line);
+    /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:\*{0,2}[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(
+      line,
+    );
   if (dotLabel) return cleanHeading(dotLabel[1]);
   const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
   if (colonLabel) return cleanHeading(colonLabel[1]);
   return null;
 }
 
-function warnMissingNtSectionReferences(seg: ChapterSegment, warnings: Warning[]): void {
+function warnMissingNtSectionReferences(
+  seg: ChapterSegment,
+  warnings: Warning[],
+): void {
   if (!isNewTestament(seg.book.ord)) return;
   for (const line of seg.body.split("\n")) {
     if (/^\*?\*?\s*Summary[.:]/i.test(line)) break;
@@ -1178,7 +1401,10 @@ function serializeFrontmatter(data: Record<string, unknown>): string {
   return `---\n${yaml}---\n`;
 }
 
-function uniquePageNumbers(pages: PageFile[], key: "pdfPage" | "printedPage"): number[] {
+function uniquePageNumbers(
+  pages: PageFile[],
+  key: "pdfPage" | "printedPage",
+): number[] {
   const numbers: number[] = [];
   const seen = new Set<number>();
   for (const page of pages) {
@@ -1208,7 +1434,10 @@ function pdfSources(pages: PageFile[]): PdfSource[] {
   return sources;
 }
 
-function pageFrontmatter(seg: Segment): { printed_pages: number[]; pdf_sources: PdfSource[] } {
+function pageFrontmatter(seg: Segment): {
+  printed_pages: number[];
+  pdf_sources: PdfSource[];
+} {
   return {
     printed_pages: uniquePageNumbers(seg.pages, "printedPage"),
     pdf_sources: pdfSources(seg.pages),
@@ -1235,7 +1464,11 @@ async function loadVolumePages(
     pages.push(parsePage(volume, file, raw, warnings));
   }
   pages.sort((a, b) => {
-    if (a.printedPage != null && b.printedPage != null && a.printedPage !== b.printedPage) {
+    if (
+      a.printedPage != null &&
+      b.printedPage != null &&
+      a.printedPage !== b.printedPage
+    ) {
       return a.printedPage - b.printedPage;
     }
     return a.fileName.localeCompare(b.fileName);
@@ -1261,7 +1494,10 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       bookCode: seg.book.code,
       ...pageFrontmatter(seg),
     });
-    await writeFile(join(folder, "intro.md"), fm + bodyWithFootnotes(seg.body, seg.footnotes));
+    await writeFile(
+      join(folder, "intro.md"),
+      fm + bodyWithFootnotes(seg.body, seg.footnotes),
+    );
     return;
   }
   if (seg.kind === "chapter") {
@@ -1269,7 +1505,8 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     await mkdir(folder, { recursive: true });
     const sections = extractSectionOutline(seg, warnings);
     warnMissingNtSectionReferences(seg, warnings);
-    const shouldExtractSummary = isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
+    const shouldExtractSummary =
+      isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
     const summary = shouldExtractSummary ? extractSummary(seg.body) : null;
     if (shouldExtractSummary && summary === null) {
       warnings.push({
@@ -1277,7 +1514,11 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
         message: `no summary found at end of New Testament chapter`,
       });
     }
-    if (isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book) && sections.length === 0) {
+    if (
+      isNewTestament(seg.book.ord) &&
+      !isSingleChapterBook(seg.book) &&
+      sections.length === 0
+    ) {
       warnings.push({
         source: `${seg.book.name} ${seg.number}`,
         message: `no section headings found in chapter`,
@@ -1297,7 +1538,10 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       ...(summary ? { summary } : {}),
     });
     const fileName = `${pad3(seg.number)}.md`;
-    await writeFile(join(folder, fileName), fm + bodyWithFootnotes(seg.body, seg.footnotes));
+    await writeFile(
+      join(folder, fileName),
+      fm + bodyWithFootnotes(seg.body, seg.footnotes),
+    );
     return;
   }
   // article
@@ -1328,7 +1572,10 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     ...(seg.afterChapter !== null ? { afterChapter: seg.afterChapter } : {}),
     ...pageFrontmatter(seg),
   });
-  await writeFile(join(folder, `${slug}.md`), fm + bodyWithFootnotes(seg.body, seg.footnotes));
+  await writeFile(
+    join(folder, `${slug}.md`),
+    fm + bodyWithFootnotes(seg.body, seg.footnotes),
+  );
 }
 
 async function main(): Promise<void> {
@@ -1370,7 +1617,9 @@ async function main(): Promise<void> {
     } else {
       const title = titleCase(cleanHeading(seg.heading));
       const slug = slugify(title) || "untitled";
-      const folder = seg.book ? join(bookFolder(seg.book), "articles") : "../pages";
+      const folder = seg.book
+        ? join(bookFolder(seg.book), "articles")
+        : "../pages";
       path = join(folder, `${slug}.md`);
     }
     if (seen.has(path)) {

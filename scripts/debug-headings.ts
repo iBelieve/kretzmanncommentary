@@ -47,7 +47,11 @@ function parseMeta(raw: string): PageMeta {
   };
 }
 
-function extractHeadings(volume: string, fileName: string, raw: string): Heading[] {
+function extractHeadings(
+  volume: string,
+  fileName: string,
+  raw: string,
+): Heading[] {
   const meta = parseMeta(raw);
   const headings: Heading[] = [];
   const lines = raw.replace(/\r\n/g, "\n").split("\n");
@@ -82,7 +86,9 @@ function formatHeading(heading: Heading): string {
   const page = [
     heading.pdfPage === null ? null : `pdf=${heading.pdfPage}`,
     heading.printedPage === null ? null : `printed=${heading.printedPage}`,
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
   const pageSuffix = page ? ` ${page}` : "";
   return `${heading.volume}/${heading.fileName}:${heading.lineNumber}${pageSuffix} H${heading.level} ${"#".repeat(heading.level)} ${heading.text}`;
 }

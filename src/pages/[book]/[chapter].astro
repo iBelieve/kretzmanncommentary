@@ -39,10 +39,16 @@ const nextChapter = next?.data.chapter;
   <main class="mx-auto max-w-3xl px-6 py-12">
     <header class="mb-6">
       <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>
-      <h1 class="mt-1 text-3xl font-semibold tracking-tight">{entry.data.title}</h1>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight">
+        {entry.data.title}
+      </h1>
     </header>
 
-    <ChapterNav bookSlug={slug!} prevChapter={prevChapter} nextChapter={nextChapter} />
+    <ChapterNav
+      bookSlug={slug!}
+      prevChapter={prevChapter}
+      nextChapter={nextChapter}
+    />
 
     <article
       class="prose-commentary mt-8 [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-4 [&_p]:leading-relaxed [&_em]:italic [&_strong]:font-semibold [&_a]:underline [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2"
@@ -51,7 +57,11 @@ const nextChapter = next?.data.chapter;
     </article>
 
     <div class="mt-12">
-      <ChapterNav bookSlug={slug!} prevChapter={prevChapter} nextChapter={nextChapter} />
+      <ChapterNav
+        bookSlug={slug!}
+        prevChapter={prevChapter}
+        nextChapter={nextChapter}
+      />
     </div>
   </main>
 </BaseLayout>

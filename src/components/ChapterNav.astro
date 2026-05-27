@@ -10,7 +10,9 @@ interface Props {
 const { bookSlug, prevChapter, nextChapter } = Astro.props;
 ---
 
-<nav class="flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm">
+<nav
+  class="flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm"
+>
   <div class="min-w-0 flex-1 text-left">
     {
       prevChapter !== undefined ? (
