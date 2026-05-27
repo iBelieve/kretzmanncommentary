@@ -1246,6 +1246,90 @@ function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
   return `${rewritten}\n\n${fn}\n`;
 }
 
+const VERSE_MARKER_RE = /\b[Vv]\.\s*(\d+)(?:\s*([a-z]))?\.\s*/g;
+const HAS_VERSE_MARKER_RE = /\b[Vv]\.\s*\d+(?:\s*[a-z])?\./;
+
+function superscriptVerseMarkers(text: string): string {
+  return text.replace(
+    VERSE_MARKER_RE,
+    (_match, verse: string, suffix: string | undefined) => {
+      return `<sup>${verse}${suffix ?? ""}</sup>`;
+    },
+  );
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function bibleParagraph(text: string): string {
+  return `<p class="bible">${superscriptVerseMarkers(escapeHtml(text.trim()))}</p>`;
+}
+
+function normalizeOldTestamentBiblePassages(body: string): string {
+  return body
+    .replace(/\*\*([\s\S]*?)\*\*/g, (match, passage: string) => {
+      if (!HAS_VERSE_MARKER_RE.test(passage)) return match;
+      return `**${superscriptVerseMarkers(passage)}**`;
+    })
+    .replace(
+      /(\*\*[^*]*?\*\*)\s+\b[Vv]\.\s*(\d+)(?:\s*([a-z]))?\.\s+(\*\*)/g,
+      (
+        _match,
+        before: string,
+        verse: string,
+        suffix: string | undefined,
+        after: string,
+      ) => {
+        return `${before} <sup>${verse}${suffix ?? ""}</sup>${after}`;
+      },
+    )
+    .replace(
+      /\b[Vv]\.\s*(\d+)(?:\s*([a-z]))?\.\s+(\*\*)/g,
+      (_match, verse: string, suffix: string | undefined, bold: string) => {
+        return `<sup>${verse}${suffix ?? ""}</sup>${bold}`;
+      },
+    );
+}
+
+function splitNewTestamentBiblePassages(block: string): string[] {
+  const parts: string[] = [];
+  const passageRe =
+    /\b([Vv]\.\s*\d+(?:\s*[a-z])?\.)\s+\*\*([\s\S]*?)\*\*|\*\*([Vv]\.\s*\d+(?:\s*[a-z])?\.[\s\S]*?)\*\*/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = passageRe.exec(block)) !== null) {
+    const before = block.slice(lastIndex, match.index).trim();
+    if (before) parts.push(before);
+    parts.push(bibleParagraph(match[1] ? `${match[1]} ${match[2]}` : match[3]));
+    lastIndex = match.index + match[0].length;
+  }
+
+  const after = block.slice(lastIndex).trim();
+  if (after) parts.push(after);
+
+  return parts.length > 0 ? parts : [block];
+}
+
+function normalizeNewTestamentBiblePassages(body: string): string {
+  return body
+    .trim()
+    .split(/\n{2,}/)
+    .flatMap(splitNewTestamentBiblePassages)
+    .join("\n\n");
+}
+
+function normalizeBiblePassages(body: string, book: Book): string {
+  if (isNewTestament(book.ord)) {
+    return normalizeNewTestamentBiblePassages(body);
+  }
+  return normalizeOldTestamentBiblePassages(body);
+}
+
 function warnOrphanFootnoteDefs(
   pages: PageFile[],
   segments: Segment[],
@@ -1554,7 +1638,11 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const fileName = `${pad3(seg.number)}.md`;
     await writeFile(
       join(folder, fileName),
-      fm + bodyWithFootnotes(body, seg.footnotes),
+      fm +
+        bodyWithFootnotes(
+          normalizeBiblePassages(body, seg.book),
+          seg.footnotes,
+        ),
     );
     return;
   }

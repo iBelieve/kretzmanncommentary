@@ -1,3 +1,12 @@
 @import "tailwindcss";
 
 @source inline("sr-only");
+
+.prose-commentary .bible {
+  @apply my-5 border-y border-stone-300 bg-stone-100 p-3 text-left font-normal font-serif;
+}
+
+.prose-commentary .bible sup,
+.prose-commentary strong sup {
+  @apply text-xs leading-0 font-bold align-[4px] top-0 mr-0.5 font-sans;
+}
