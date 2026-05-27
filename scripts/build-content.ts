@@ -1386,6 +1386,19 @@ function extractSummary(body: string): string | null {
   return null;
 }
 
+function removeSummary(body: string): string {
+  const patterns: RegExp[] = [
+    /(?:^|\n\n)\*\*\s*Summary[.:]?\s*\*\*\s*\*[\s\S]+?\*/i,
+    /(?:^|\n\n)Summary[.:]\s*\*[\s\S]+?\*/i,
+    /(?:^|\n\n)\*Summary[.:]\s+[\s\S]+?\*/i,
+  ];
+  let cleaned = body;
+  for (const re of patterns) {
+    cleaned = cleaned.replace(re, "");
+  }
+  return cleaned.trim();
+}
+
 function serializeFrontmatter(data: Record<string, unknown>): string {
   const filtered: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(data)) {
@@ -1508,6 +1521,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const shouldExtractSummary =
       isNewTestament(seg.book.ord) && !isSingleChapterBook(seg.book);
     const summary = shouldExtractSummary ? extractSummary(seg.body) : null;
+    const body = summary ? removeSummary(seg.body) : seg.body;
     if (shouldExtractSummary && summary === null) {
       warnings.push({
         source: `${seg.book.name} ${seg.number}`,
@@ -1540,7 +1554,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
     const fileName = `${pad3(seg.number)}.md`;
     await writeFile(
       join(folder, fileName),
-      fm + bodyWithFootnotes(seg.body, seg.footnotes),
+      fm + bodyWithFootnotes(body, seg.footnotes),
     );
     return;
   }

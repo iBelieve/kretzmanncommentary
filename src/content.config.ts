@@ -30,6 +30,7 @@ const chapters = defineCollection({
     ...bookFields,
     chapter: z.number(),
     sections: z.any().optional(),
+    summary: z.string().optional(),
   }),
 });
 
