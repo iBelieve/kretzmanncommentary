@@ -172,7 +172,8 @@ const outlineSections = (
       function currentHeadingId() {
         const lastHeading = headings[headings.length - 1];
         const isNearPageEnd =
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+          window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2;
 
         if (isNearPageEnd && lastHeading) {
           return lastHeading.id;
@@ -195,7 +196,10 @@ const outlineSections = (
 
         if (lockedSectionId) {
           const target = document.getElementById(lockedSectionId);
-          if (target && Math.abs(target.getBoundingClientRect().top - 32) <= 2) {
+          if (
+            target &&
+            Math.abs(target.getBoundingClientRect().top - 32) <= 2
+          ) {
             const sectionId = lockedSectionId;
             lockedSectionId = undefined;
             setActive(sectionId);
