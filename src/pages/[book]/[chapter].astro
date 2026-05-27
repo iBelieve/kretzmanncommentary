@@ -29,39 +29,233 @@ if (!result) {
 }
 
 const { entry, prev, next } = result;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 
 const prevChapter = prev?.data.chapter;
 const nextChapter = next?.data.chapter;
+
+const sectionHeadings = headings.filter((heading) => heading.depth === 3);
+const outlineSections = (
+  Array.isArray(entry.data.sections) ? entry.data.sections : []
+)
+  .map((section, index) => ({
+    title: typeof section?.title === "string" ? section.title : "",
+    reference: typeof section?.reference === "string" ? section.reference : "",
+    id: sectionHeadings[index]?.slug,
+  }))
+  .filter((section) => section.title && section.id);
 ---
 
 <BaseLayout title={`${bookName} ${entry.data.chapter} — Kretzmann Commentary`}>
-  <main class="mx-auto max-w-3xl px-6 py-12">
-    <header class="mb-6">
-      <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>
-      <h1 class="mt-1 text-3xl font-semibold tracking-tight">
-        {entry.data.title}
-      </h1>
-    </header>
+  <main
+    class="mx-auto grid max-w-6xl grid-cols-1 gap-y-8 px-6 py-12 lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-x-12 xl:grid-cols-[18rem_minmax(0,48rem)] xl:gap-x-14"
+  >
+    <div class="hidden lg:block"></div>
+    <div>
+      <header class="mb-6">
+        <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>
+        <h1 class="mt-1 text-3xl font-semibold tracking-tight">
+          {entry.data.title}
+        </h1>
+      </header>
 
-    <ChapterNav
-      bookSlug={slug!}
-      prevChapter={prevChapter}
-      nextChapter={nextChapter}
-    />
+      {
+        entry.data.summary && (
+          <p class="mt-6 text-justify text-base leading-7 text-stone-700 italic">
+            {entry.data.summary}
+          </p>
+        )
+      }
 
-    <article
-      class="prose-commentary mt-8 [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-4 [&_p]:leading-relaxed [&_em]:italic [&_strong]:font-semibold [&_a]:underline [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2"
-    >
-      <Content />
-    </article>
+      <div class="mt-6">
+        <ChapterNav
+          bookSlug={slug!}
+          prevChapter={prevChapter}
+          nextChapter={nextChapter}
+        />
+      </div>
+    </div>
 
-    <div class="mt-12">
-      <ChapterNav
-        bookSlug={slug!}
-        prevChapter={prevChapter}
-        nextChapter={nextChapter}
-      />
+    <aside class="hidden lg:block">
+      {
+        outlineSections.length > 0 && (
+          <nav
+            aria-label="Chapter sections"
+            class="sticky top-8 mt-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
+            data-section-outline
+          >
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500">
+              Outline
+            </p>
+            <ol class="space-y-1">
+              {outlineSections.map((section, index) => (
+                <li>
+                  <a
+                    href={`#${section.id}`}
+                    class:list={[
+                      "block border-l-2 py-2 pl-3 text-sm transition-colors hover:border-stone-300 hover:text-stone-950",
+                      index === 0
+                        ? "border-stone-950 bg-white text-stone-950"
+                        : "border-transparent text-stone-600",
+                    ]}
+                    data-section-outline-link
+                    data-section-id={section.id}
+                    aria-current={index === 0 ? "true" : undefined}
+                  >
+                    <span class="block font-medium leading-snug">
+                      {section.title}
+                    </span>
+                    {section.reference && (
+                      <span class="mt-1 block text-xs leading-snug text-stone-500">
+                        {section.reference}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+
+    <div>
+      <article
+        class="prose-commentary [&_h3]:scroll-mt-8 [&_h3]:mt-8 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mt-4 [&_p]:text-justify [&_p]:leading-relaxed [&_em]:italic [&_strong]:font-semibold [&_a]:underline [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2"
+      >
+        <Content />
+      </article>
+
+      <div class="mt-12">
+        <ChapterNav
+          bookSlug={slug!}
+          prevChapter={prevChapter}
+          nextChapter={nextChapter}
+        />
+      </div>
     </div>
   </main>
+
+  <script>
+    const outline = document.querySelector("[data-section-outline]");
+    const links = Array.from(
+      document.querySelectorAll("[data-section-outline-link]"),
+    ) as HTMLAnchorElement[];
+
+    if (outline && links.length > 0) {
+      const activeClasses = ["border-stone-950", "bg-white", "text-stone-950"];
+      const inactiveClasses = ["border-transparent", "text-stone-600"];
+      const headings = links
+        .map((link) => {
+          const sectionId = link.dataset.sectionId;
+          return sectionId ? document.getElementById(sectionId) : null;
+        })
+        .filter((heading): heading is HTMLElement => Boolean(heading));
+
+      function setActive(id: string) {
+        for (const link of links) {
+          const isActive = link.dataset.sectionId === id;
+          link.setAttribute("aria-current", isActive ? "true" : "false");
+          link.classList.toggle(activeClasses[0], isActive);
+          link.classList.toggle(activeClasses[1], isActive);
+          link.classList.toggle(activeClasses[2], isActive);
+          link.classList.toggle(inactiveClasses[0], !isActive);
+          link.classList.toggle(inactiveClasses[1], !isActive);
+        }
+      }
+
+      const activeOffset = 96;
+      let scrollFrame: number | undefined;
+      let lockedSectionId: string | undefined;
+      let lockFallback: number | undefined;
+
+      function currentHeadingId() {
+        const lastHeading = headings[headings.length - 1];
+        const isNearPageEnd =
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+
+        if (isNearPageEnd && lastHeading) {
+          return lastHeading.id;
+        }
+
+        let current = headings[0];
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= activeOffset) {
+            current = heading;
+          } else {
+            break;
+          }
+        }
+
+        return current?.id;
+      }
+
+      function syncActiveToScroll() {
+        scrollFrame = undefined;
+
+        if (lockedSectionId) {
+          const target = document.getElementById(lockedSectionId);
+          if (target && Math.abs(target.getBoundingClientRect().top - 32) <= 2) {
+            const sectionId = lockedSectionId;
+            lockedSectionId = undefined;
+            setActive(sectionId);
+          }
+          return;
+        }
+
+        const sectionId = currentHeadingId();
+        if (sectionId) {
+          setActive(sectionId);
+        }
+      }
+
+      function requestActiveSync() {
+        if (scrollFrame !== undefined) {
+          return;
+        }
+
+        scrollFrame = requestAnimationFrame(syncActiveToScroll);
+      }
+
+      window.addEventListener("scroll", requestActiveSync, { passive: true });
+      window.addEventListener("resize", requestActiveSync);
+      requestActiveSync();
+
+      for (const link of links) {
+        link.addEventListener("click", (event) => {
+          const sectionId = link.dataset.sectionId;
+          const heading = sectionId ? document.getElementById(sectionId) : null;
+          if (!sectionId || !heading) {
+            return;
+          }
+
+          event.preventDefault();
+          setActive(sectionId);
+          lockedSectionId = sectionId;
+          if (lockFallback !== undefined) {
+            window.clearTimeout(lockFallback);
+          }
+
+          window.addEventListener(
+            "scrollend",
+            () => {
+              lockedSectionId = undefined;
+              setActive(sectionId);
+              requestActiveSync();
+            },
+            { once: true },
+          );
+
+          lockFallback = window.setTimeout(() => {
+            lockedSectionId = undefined;
+            setActive(sectionId);
+            requestActiveSync();
+          }, 2000);
+
+          heading.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.pushState(null, "", `#${sectionId}`);
+        });
+      }
+    }
+  </script>
 </BaseLayout>
