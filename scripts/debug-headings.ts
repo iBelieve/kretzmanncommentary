@@ -39,8 +39,10 @@ async function listPageFiles(volume: string): Promise<string[]> {
 function parseMeta(raw: string): PageMeta {
   const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!frontmatter) return { pdfPage: null, printedPage: null };
-  const pdf = frontmatter[1].match(/pdf_page:\s*(\d+)/);
-  const printed = frontmatter[1].match(/printed_page:\s*(\d+)/);
+  const pdf =
+    frontmatter[1].match(/^source_pdf_page:\s*(\d+)/m) ??
+    frontmatter[1].match(/^pdf_page:\s*(\d+)/m);
+  const printed = frontmatter[1].match(/^printed_page:\s*(\d+)/m);
   return {
     pdfPage: pdf ? Number(pdf[1]) : null,
     printedPage: printed ? Number(printed[1]) : null,

@@ -391,11 +391,12 @@ function parsePage(
     body = m[2];
     const pdf = fm.match(/^pdf_page:\s*(\d+)/m);
     const source = fm.match(/^source_pdf:\s*(.+)$/m);
-    const sourcePage = fm.match(/^source_pdf_page:\s*([\d+]+)/m);
+    const sourcePage = fm.match(/^source_pdf_page:\s*(\d+)/m);
     const printed = fm.match(/^printed_page:\s*(\d+)/m);
     pdfPage = pdf ? Number(pdf[1]) : null;
     sourcePdf = source ? source[1].trim() : null;
     sourcePdfPage = sourcePage ? Number(sourcePage[1]) : null;
+    if (sourcePdfPage === null && pdfPage !== null) sourcePdfPage = pdfPage;
     printedPage = printed ? Number(printed[1]) : null;
     const snp = fm.match(/starts_new_paragraph:\s*(true|false)/);
     if (snp) startsNewParagraph = snp[1] === "true";
@@ -437,18 +438,18 @@ type HyphenJoinMode = "remove" | "keep";
 // real compounds or adjacent words. Keep these source-specific exceptions small
 // and PDF-checked.
 const HYPHEN_JOIN_OVERRIDES: Record<string, HyphenJoinMode> = {
-  "1-ot-vol1-genesis-esther-1923/103.md": "keep", // daughter-in-law
-  "1-ot-vol1-genesis-esther-1923/421.md": "keep", // city-states
-  "1-ot-vol1-genesis-esther-1923/455.md": "keep", // Bethlehem-judah
-  "1-ot-vol1-genesis-esther-1923/662.md": "keep", // Beer-sheba
-  "2-ot-vol2-job-malachi-1924/158.md": "keep", // sycomore-trees
-  "2-ot-vol2-job-malachi-1924/315.md": "keep", // teil-tree
-  "2-ot-vol2-job-malachi-1924/612.md": "keep", // peace-offerings
-  "4-nt-vol2-romans-revelation-1922/080.md": "keep", // self-complacency
-  "4-nt-vol2-romans-revelation-1922/114.md": "keep", // Gospel-truth
-  "4-nt-vol2-romans-revelation-1922/185.md": "keep", // God-man
-  "4-nt-vol2-romans-revelation-1922/348.md": "keep", // self-evident
-  "4-nt-vol2-romans-revelation-1922/422.md": "keep", // proof-passages
+  "1-ot-vol1-genesis-esther-1923/087.md": "keep", // daughter-in-law
+  "1-ot-vol1-genesis-esther-1923/405.md": "keep", // city-states
+  "1-ot-vol1-genesis-esther-1923/439.md": "keep", // Bethlehem-judah
+  "1-ot-vol1-genesis-esther-1923/646.md": "keep", // Beer-sheba
+  "2-ot-vol2-job-malachi-1924/142.md": "keep", // sycomore-trees
+  "2-ot-vol2-job-malachi-1924/299.md": "keep", // teil-tree
+  "2-ot-vol2-job-malachi-1924/598.md": "keep", // peace-offerings
+  "4-nt-vol2-romans-revelation-1922/062.md": "keep", // self-complacency
+  "4-nt-vol2-romans-revelation-1922/096.md": "keep", // Gospel-truth
+  "4-nt-vol2-romans-revelation-1922/167.md": "keep", // God-man
+  "4-nt-vol2-romans-revelation-1922/330.md": "keep", // self-evident
+  "4-nt-vol2-romans-revelation-1922/404.md": "keep", // proof-passages
 };
 
 function hyphenJoinSeparator(mode: HyphenJoinMode): string {
@@ -1673,6 +1674,11 @@ async function loadVolumePages(
       a.printedPage !== b.printedPage
     ) {
       return a.printedPage - b.printedPage;
+    }
+    const aSourcePage = a.sourcePdfPage ?? a.pdfPage;
+    const bSourcePage = b.sourcePdfPage ?? b.pdfPage;
+    if (aSourcePage != null && bSourcePage != null) {
+      return aSourcePage - bSourcePage;
     }
     return a.fileName.localeCompare(b.fileName);
   });

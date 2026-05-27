@@ -306,20 +306,17 @@ heading to recover. The warnings are informational and can stay.
   Anchored both `pdf_page` and `printed_page` patterns to start-of-line
   with the `m` flag.
 
-- **Lexicographic file sort placed `448+1.md`/`448+2.md` before
-  `448.md`.** `loadVolumePages` sorted purely by filename, so the
-  alt-source overflow pages (printed pages 433–434) appeared in the
-  corpus before the main-PDF page they overflow from (printed page 432).
-  The Jeremiah 17 chapter therefore lost verses 11b–26a and Jeremiah 19
-  picked them up mid-verse. Re-sort pages by `printed_page` (falling
-  back to filename) after parse.
+- **Alt-source overflow pages must sort by printed page.** The
+  supplemental pages from the alternate scan (printed pages 433–434)
+  need to appear after printed page 432, regardless of their source PDF
+  page numbers. Re-sort pages by `printed_page` after parse.
 
 - **Jeremiah 17:26 / 19:3 bold-span repair.** With the page order
   corrected, the bold scripture that spans the page boundary needed
   matching markers on both sides. Removed an incorrectly leading `**`
   from "lands toward the Mediterranean Sea, and from the mountains," in
-  `scans/pages/.../448+1.md` (commentary, not scripture) and re-bolded
-  "inhabitants of Jerusalem," in `449.md` together with
+  `scans/pages/.../433.md` (commentary, not scripture) and re-bolded
+  "inhabitants of Jerusalem," in `435.md` together with
   `starts_new_paragraph: false` so the build script's
   `boldSpanContinuation` path joins "O kings of Judah and" cleanly with
   "inhabitants of Jerusalem,".
