@@ -1249,7 +1249,7 @@ function formatFootnotes(footnotes: Footnote[]): string {
 }
 
 function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
-  const withInlinedQuotes = inlineCitedQuoteFootnotes(body, footnotes);
+  const withInlinedQuotes = inlineCitedQuotes(body, footnotes);
   const keys = new Set(withInlinedQuotes.footnotes.map((fn) => fn.key));
   const rewritten = rewriteFootnoteRefs(withInlinedQuotes.body, keys).trim();
   const fn = formatFootnotes(withInlinedQuotes.footnotes);
@@ -1284,7 +1284,7 @@ function bibleParagraph(text: string): string {
   return `<p class="bible">${superscriptVerseMarkers(escapeHtml(text.trim()))}</p>`;
 }
 
-const CITED_QUOTE_RE = /"([^"\n]{40,})"\s*(\d+)\)/g;
+const CITED_QUOTE_RE = /"([^"\n]{40,})"\s*(?:(\d+)\)|\(([^()\n]{2,200})\))/g;
 
 type InlinedQuoteFootnotes = {
   body: string;
@@ -1313,12 +1313,10 @@ function canStartCitedQuoteBlock(
   return !!markdownFootnote && footnoteByKey.has(markdownFootnote[1]);
 }
 
-function inlineCitedQuoteFootnotes(
+function inlineCitedQuotes(
   body: string,
   footnotes: Footnote[],
 ): InlinedQuoteFootnotes {
-  if (footnotes.length === 0) return { body, footnotes };
-
   const footnoteByKey = new Map<string, Footnote>();
   for (const fn of footnotes) {
     if (!footnoteByKey.has(fn.key)) footnoteByKey.set(fn.key, fn);
@@ -1344,12 +1342,13 @@ function inlineCitedQuoteFootnotes(
           continue;
 
         const key = match[2];
-        const fn = footnoteByKey.get(key);
-        if (!fn) continue;
+        const inlineCitation = match[3];
+        const citation = key ? footnoteByKey.get(key)?.text : inlineCitation;
+        if (!citation) continue;
 
         if (leading) parts.push(leading);
-        parts.push(citedQuoteBlock(match[1], fn.text));
-        consumedKeys.add(key);
+        parts.push(citedQuoteBlock(match[1], citation));
+        if (key) consumedKeys.add(key);
         changed = true;
         lastIndex = match.index + match[0].length;
       }
@@ -1362,7 +1361,7 @@ function inlineCitedQuoteFootnotes(
     })
     .join("");
 
-  if (consumedKeys.size === 0) return { body, footnotes };
+  if (consumedKeys.size === 0) return { body: transformed, footnotes };
 
   const remainingReferenced = new Set(
     collectReferencedFootnotes(transformed, footnotes).used.map((fn) => fn.key),
