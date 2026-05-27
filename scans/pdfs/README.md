@@ -30,6 +30,14 @@ Source: https://archive.org/details/popularcommentar0002paul_n0e5
 NT Vol I — Matthew through Acts. Published 1921.
 Source: https://archive.org/details/popularcommentar0001paul
 
+### `3-nt-vol1-matthew-acts-1921-alt.pdf`
+
+Alternate full scan of the same 1921 Concordia edition. This copy is clearer
+for some blurred pages in `3-nt-vol1-matthew-acts-1921.pdf`; it was added after
+checking printed page 90 (Matthew 16:19--23), which appears at PDF page 106 in
+this file.
+Source: https://archive.org/details/popularcommentar0001paul_i8a2
+
 ### `4-nt-vol2-romans-revelation-1922.pdf`
 
 NT Vol II — Romans through Revelation. Published 1922.

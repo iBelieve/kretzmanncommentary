@@ -300,6 +300,8 @@ type PageFile = {
   volume: string;
   fileName: string;
   pdfPage: number | null;
+  sourcePdf: string | null;
+  sourcePdfPage: number | null;
   printedPage: number | null;
   /** Page body with footnote definitions stripped out. */
   body: string;
@@ -379,6 +381,8 @@ function parsePage(
 ): PageFile {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   let pdfPage: number | null = null;
+  let sourcePdf: string | null = null;
+  let sourcePdfPage: number | null = null;
   let printedPage: number | null = null;
   let startsNewParagraph: boolean | undefined;
   let body = raw;
@@ -386,8 +390,12 @@ function parsePage(
     const fm = m[1];
     body = m[2];
     const pdf = fm.match(/^pdf_page:\s*(\d+)/m);
+    const source = fm.match(/^source_pdf:\s*(.+)$/m);
+    const sourcePage = fm.match(/^source_pdf_page:\s*([\d+]+)/m);
     const printed = fm.match(/^printed_page:\s*(\d+)/m);
     pdfPage = pdf ? Number(pdf[1]) : null;
+    sourcePdf = source ? source[1].trim() : null;
+    sourcePdfPage = sourcePage ? Number(sourcePage[1]) : null;
     printedPage = printed ? Number(printed[1]) : null;
     const snp = fm.match(/starts_new_paragraph:\s*(true|false)/);
     if (snp) startsNewParagraph = snp[1] === "true";
@@ -402,6 +410,8 @@ function parsePage(
     volume,
     fileName,
     pdfPage,
+    sourcePdf,
+    sourcePdfPage,
     printedPage,
     body: stripped,
     footnotes,
@@ -1618,11 +1628,12 @@ function pdfSources(pages: PageFile[]): PdfSource[] {
   const sources: PdfSource[] = [];
   const seen = new Set<string>();
   for (const page of pages) {
-    const filename = `${page.volume}.pdf`;
-    const key = `${filename}:${page.pdfPage ?? ""}`;
+    const filename = page.sourcePdf ?? `${page.volume}.pdf`;
+    const pdfPage = page.sourcePdfPage ?? page.pdfPage;
+    const key = `${filename}:${pdfPage ?? ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    sources.push({ filename, page: page.pdfPage });
+    sources.push({ filename, page: pdfPage });
   }
   return sources;
 }
