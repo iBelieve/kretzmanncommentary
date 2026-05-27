@@ -1239,9 +1239,10 @@ function formatFootnotes(footnotes: Footnote[]): string {
 }
 
 function bodyWithFootnotes(body: string, footnotes: Footnote[]): string {
-  const keys = new Set(footnotes.map((fn) => fn.key));
-  const rewritten = rewriteFootnoteRefs(body, keys).trim();
-  const fn = formatFootnotes(footnotes);
+  const withInlinedQuotes = inlineCitedQuoteFootnotes(body, footnotes);
+  const keys = new Set(withInlinedQuotes.footnotes.map((fn) => fn.key));
+  const rewritten = rewriteFootnoteRefs(withInlinedQuotes.body, keys).trim();
+  const fn = formatFootnotes(withInlinedQuotes.footnotes);
   if (!fn) return rewritten + "\n";
   return `${rewritten}\n\n${fn}\n`;
 }
@@ -1265,8 +1266,103 @@ function escapeHtml(text: string): string {
     .replace(/>/g, "&gt;");
 }
 
+function inlineMarkdownToHtml(text: string): string {
+  return escapeHtml(text).replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+}
+
 function bibleParagraph(text: string): string {
   return `<p class="bible">${superscriptVerseMarkers(escapeHtml(text.trim()))}</p>`;
+}
+
+const CITED_QUOTE_RE = /"([^"\n]{40,})"\s*(\d+)\)/g;
+
+type InlinedQuoteFootnotes = {
+  body: string;
+  footnotes: Footnote[];
+};
+
+function citedQuoteBlock(quote: string, citation: string): string {
+  return `<blockquote>
+<p>${inlineMarkdownToHtml(quote.trim())}</p>
+<cite>${inlineMarkdownToHtml(citation.trim())}</cite>
+</blockquote>`;
+}
+
+function canStartCitedQuoteBlock(
+  leading: string,
+  quote: string,
+  footnoteByKey: Map<string, Footnote>,
+): boolean {
+  if (leading === "" || /[.!?":](?:\*\*)?$/.test(leading)) return true;
+  if (/\)$/.test(leading) && /^[A-Z]/.test(quote.trim())) return true;
+
+  const sourceFootnote = leading.match(/(\d+)\)$/);
+  if (sourceFootnote && footnoteByKey.has(sourceFootnote[1])) return true;
+
+  const markdownFootnote = leading.match(/\[\^(\d+)\]$/);
+  return !!markdownFootnote && footnoteByKey.has(markdownFootnote[1]);
+}
+
+function inlineCitedQuoteFootnotes(
+  body: string,
+  footnotes: Footnote[],
+): InlinedQuoteFootnotes {
+  if (footnotes.length === 0) return { body, footnotes };
+
+  const footnoteByKey = new Map<string, Footnote>();
+  for (const fn of footnotes) {
+    if (!footnoteByKey.has(fn.key)) footnoteByKey.set(fn.key, fn);
+  }
+
+  const consumedKeys = new Set<string>();
+  const blocks = body.split(/(\n{2,})/);
+  const transformed = blocks
+    .map((block) => {
+      if (/^\n{2,}$/.test(block) || block.includes('<p class="bible"')) {
+        return block;
+      }
+
+      const parts: string[] = [];
+      let lastIndex = 0;
+      let changed = false;
+      let match: RegExpExecArray | null;
+      CITED_QUOTE_RE.lastIndex = 0;
+
+      while ((match = CITED_QUOTE_RE.exec(block)) !== null) {
+        const leading = block.slice(lastIndex, match.index).trim();
+        if (!canStartCitedQuoteBlock(leading, match[1], footnoteByKey))
+          continue;
+
+        const key = match[2];
+        const fn = footnoteByKey.get(key);
+        if (!fn) continue;
+
+        if (leading) parts.push(leading);
+        parts.push(citedQuoteBlock(match[1], fn.text));
+        consumedKeys.add(key);
+        changed = true;
+        lastIndex = match.index + match[0].length;
+      }
+
+      if (!changed) return block;
+
+      const after = block.slice(lastIndex).trim();
+      if (after) parts.push(after);
+      return parts.join("\n\n");
+    })
+    .join("");
+
+  if (consumedKeys.size === 0) return { body, footnotes };
+
+  const remainingReferenced = new Set(
+    collectReferencedFootnotes(transformed, footnotes).used.map((fn) => fn.key),
+  );
+  return {
+    body: transformed,
+    footnotes: footnotes.filter(
+      (fn) => !consumedKeys.has(fn.key) || remainingReferenced.has(fn.key),
+    ),
+  };
 }
 
 function normalizeOldTestamentBiblePassages(body: string): string {

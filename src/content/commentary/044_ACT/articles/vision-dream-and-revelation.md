@@ -27,6 +27,9 @@ From these visions and revelations, which are properly termed theophanies (appea
 
 A final form of communication or extraordinary revelation was that by means of visions in the strictest sense, when the senses of the person concerned were affected in some unusual way and he was in a state of transport, or ecstasy. This was the case with Peter at Joppa, Acts 11, 5. It was probably also the condition of Paul at the time of his conversion, Acts 9; 22; 26. He himself describes such an ecstatic vision when he was caught up into paradise and heard unspeakable words, which it is not lawful for man to utter, 2 Cor. 12, 2. 4. Into this class belongs also the vision which John had when he received the information and saw the pictures which he has recorded in the Book of Revelation.
 
-It is well to remember, in connection with the many dreams in our days, for which people seek and receive explanations from mediums, fortune-tellers, etc., what Luther says: "Therefore we should not believe the dreams, nor explain them as it seems well to our reason, but leave it to God, as Joseph says, Gen. 40, 8. Although they are common to both Christians and Gentiles, yet no one knows what they mean unless the Holy Ghost also explains them. As Peter, 2 Ep. 1, 20, commands that we should not believe any explanation in spiritual things, unless it be from God. ... Therefore, dreams may come and dreams may go: do you not interpret them, let God make it sure, be not sure of thyself."[^65]
+It is well to remember, in connection with the many dreams in our days, for which people seek and receive explanations from mediums, fortune-tellers, etc., what Luther says:
 
-[^65]: Luther, 8, 1023. 1024.
+<blockquote>
+<p>Therefore we should not believe the dreams, nor explain them as it seems well to our reason, but leave it to God, as Joseph says, Gen. 40, 8. Although they are common to both Christians and Gentiles, yet no one knows what they mean unless the Holy Ghost also explains them. As Peter, 2 Ep. 1, 20, commands that we should not believe any explanation in spiritual things, unless it be from God. ... Therefore, dreams may come and dreams may go: do you not interpret them, let God make it sure, be not sure of thyself.</p>
+<cite>Luther, 8, 1023. 1024.</cite>
+</blockquote>

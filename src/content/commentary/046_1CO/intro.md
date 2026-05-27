@@ -13,7 +13,12 @@ pdf_sources:
   - filename: 4-nt-vol2-romans-revelation-1922.pdf
     page: 105
 ---
-Of this epistle Luther writes, in his succinct way: "In this epistle St. Paul admonishes the Corinthians that they should be harmonious in faith and in doctrine, and attend to it that they learn this chief part well, namely, that Christ is our salvation, in whom all reason and wisdom is offended."[^1]
+Of this epistle Luther writes, in his succinct way:
+
+<blockquote>
+<p>In this epistle St. Paul admonishes the Corinthians that they should be harmonious in faith and in doctrine, and attend to it that they learn this chief part well, namely, that Christ is our salvation, in whom all reason and wisdom is offended.</p>
+<cite>Luther, 14, 112.</cite>
+</blockquote>
 
 The author of this letter, as he himself states, is Paul the Apostle, chap. 1, 1. He was writing to the Christian congregation at Corinth, in Achaia. Paul had come to this city on his second missionary journey, Acts 18, 1, about 50 or 51 A. D. Corinth was the commercial center of Greece, but also a hotbed of corruption and vice, "the heiress of a glorious history, whose monuments in metal and marble glorified the gods of Greece; the mother of thriving colonies and the capital of the Roman province of Achaia; an emporium of the world's commerce, swarming with strangers and workers in various manufactures; a queen of style and of luxury, teeming with voluptuousness and lasciviousness, her idolatry horrible lewdness, in consequence of which the Corinthian custom had become proverbial even among the heathen to designate the acme of baseness; reveling in riches and incidentally full of the misery of abused slaves, also intoxicated with the conceit of wisdom and the enjoyment of art."[^2] To this infamous notoriety not only the cosmopolitanism of the city contributed, but the open consecration of shameless impurity in its temple service of Venus.
 
@@ -23,6 +28,5 @@ These disquieting facts had been brought to the attention of Paul, partly throug
 
 The contents of the letter may be briefly summarized as follows. After the salutation and an introductory thanksgiving, Paul exhorts the Corinthians to unity, and reproves their dissensions and factions. He then gives them some instructions concerning church discipline, rebuking the indifference with which the members had permitted the scandal to continue in their midst unreproved. He shows them that litigation of Christians with one another before the heathen courts is not permissible, and gives some information on matters pertaining to the Sixth Commandment and to the state of marriage. He dwells at length upon the duty of supporting the ministry, warns against carnal security, points out the proper decorum in church assemblies, especially during the celebration of the Eucharist. He instructs them concerning the use of spiritual gifts for the edification of the congregation, gives directions about the collection to be taken for the poor Christians in Jerusalem, and closes with recommendations and greetings.
 
-[^1]: Luther, 14, 112.
 [^2]: Besser, *Bibelstunden*, 8, 9.
 [^3]: Fuerbringer, *Einleitung in das Neue Testament*, 54-56.
