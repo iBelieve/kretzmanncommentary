@@ -1514,14 +1514,35 @@ function splitSectionHeadingReference(heading: string): SectionOutline {
 }
 
 function extractInlineHeading(line: string): string | null {
-  const dotLabel =
-    /^([A-Z][^\n]{2,150}?\.)\s+--\s+(?:\*{0,2}[Vv]\.\s*\d+|Chap\.\s*\d+|[A-Z])/.exec(
-      line,
-    );
+  const dotLabel = INLINE_DOT_HEADING_RE.exec(line);
   if (dotLabel) return cleanHeading(dotLabel[1]);
-  const colonLabel = /^([A-Z][^:\n]{2,100}):\s+\*\*[Vv]\./.exec(line);
-  if (colonLabel) return cleanHeading(colonLabel[1]);
+  const colonLabel = INLINE_COLON_HEADING_RE.exec(line);
+  if (colonLabel) return `${cleanHeading(colonLabel[1])}:`;
   return null;
+}
+
+const INLINE_DOT_HEADING_RE =
+  /^([A-Z][^\n]{2,150}?\.)\s+--\s+((?:\*{0,2}[Vv]\.\s*\d+|Chap\.\s*\d+|\*{0,2}[A-Z])[\s\S]*)$/;
+
+const INLINE_COLON_HEADING_RE = /^([A-Z][^:\n]{2,100}):\s+(\*\*[Vv]\.[\s\S]*)$/;
+
+function splitInlineHeadings(body: string): string {
+  return body
+    .split("\n")
+    .map((line) => {
+      const dotLabel = INLINE_DOT_HEADING_RE.exec(line);
+      if (dotLabel) {
+        return `#### ${cleanHeading(dotLabel[1])}\n\n${dotLabel[2]}`;
+      }
+
+      const colonLabel = INLINE_COLON_HEADING_RE.exec(line);
+      if (colonLabel) {
+        return `#### ${cleanHeading(colonLabel[1])}:\n\n${colonLabel[2]}`;
+      }
+
+      return line;
+    })
+    .join("\n");
 }
 
 function warnMissingNtSectionReferences(
@@ -1752,7 +1773,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
       join(folder, fileName),
       fm +
         bodyWithFootnotes(
-          normalizeBiblePassages(body, seg.book),
+          normalizeBiblePassages(splitInlineHeadings(body), seg.book),
           seg.footnotes,
         ),
     );
