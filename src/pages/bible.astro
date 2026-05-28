@@ -19,6 +19,10 @@ const introCodes = new Set(allIntros.map((i) => i.data.bookCode));
 
 const otBooks = books.filter((b) => b.bookId <= 39);
 const ntBooks = books.filter((b) => b.bookId >= 40);
+const testaments = [
+  { id: "ot", label: "Old Testament", shortLabel: "OT", list: otBooks },
+  { id: "nt", label: "New Testament", shortLabel: "NT", list: ntBooks },
+];
 ---
 
 <BaseLayout title="The Bible — Kretzmann Commentary">
@@ -30,48 +34,136 @@ const ntBooks = books.filter((b) => b.bookId >= 40);
       </p>
     </header>
 
-    {
-      [
-        { label: "Old Testament", list: otBooks },
-        { label: "New Testament", list: ntBooks },
-      ].map((testament) => (
-        <section class="mb-12">
-          <h2 class="mb-6 text-2xl font-semibold tracking-tight">
-            {testament.label}
-          </h2>
-          <div class="space-y-6">
-            {testament.list.map((book) => {
-              const chapters = chaptersByBook.get(book.bookCode) ?? [];
-              const hasIntro = introCodes.has(book.bookCode);
-              return (
-                <section>
-                  <h3 class="text-lg font-semibold">
-                    {hasIntro ? (
-                      <a href={bookHref(book.slug)} class="hover:underline">
-                        {book.book}
-                      </a>
-                    ) : (
-                      book.book
-                    )}
-                  </h3>
-                  <ul class="mt-2 flex flex-wrap gap-1.5">
-                    {chapters.map((n) => (
-                      <li>
-                        <a
-                          href={chapterHref(book.slug, n)}
-                          class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950"
-                        >
-                          {n}
+    <div class="mb-8 flex bg-white" role="tablist" aria-label="Bible testament">
+      {
+        testaments.map((testament) => {
+          const isSelected = testament.id === "nt";
+          return (
+            <button
+              id={`bible-tab-${testament.id}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected ? "true" : "false"}
+              aria-controls={`bible-panel-${testament.id}`}
+              tabindex={isSelected ? "0" : "-1"}
+              data-bible-tab={testament.id}
+              class:list={[
+                "bible-testament-tab flex-1 px-4 py-2.5 text-sm font-semibold transition",
+                isSelected
+                  ? "bg-stone-800 text-white"
+                  : "text-stone-600 hover:bg-stone-100 hover:text-stone-950",
+              ]}
+            >
+              <span class="sm:hidden">{testament.shortLabel}</span>
+              <span class="hidden sm:inline">{testament.label}</span>
+            </button>
+          );
+        })
+      }
+    </div>
+
+    <div>
+      {
+        testaments.map((testament) => (
+          <section
+            id={`bible-panel-${testament.id}`}
+            role="tabpanel"
+            aria-labelledby={`bible-tab-${testament.id}`}
+            data-bible-panel={testament.id}
+            hidden={testament.id !== "nt"}
+          >
+            <h2 class="mb-6 text-2xl font-semibold tracking-tight">
+              {testament.label}
+            </h2>
+            <div class="space-y-6">
+              {testament.list.map((book) => {
+                const chapters = chaptersByBook.get(book.bookCode) ?? [];
+                const hasIntro = introCodes.has(book.bookCode);
+                return (
+                  <section>
+                    <h3 class="text-lg font-semibold">
+                      {hasIntro ? (
+                        <a href={bookHref(book.slug)} class="hover:underline">
+                          {book.book}
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })}
-          </div>
-        </section>
-      ))
-    }
+                      ) : (
+                        book.book
+                      )}
+                    </h3>
+                    <ul class="mt-2 flex flex-wrap gap-1.5">
+                      {chapters.map((n) => (
+                        <li>
+                          <a
+                            href={chapterHref(book.slug, n)}
+                            class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950"
+                          >
+                            {n}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      }
+    </div>
   </main>
+
+  <script>
+    const inactiveClasses = [
+      "text-stone-600",
+      "hover:bg-stone-100",
+      "hover:text-stone-950",
+    ];
+
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLButtonElement>("[data-bible-tab]"),
+    );
+    const panels = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-bible-panel]"),
+    );
+
+    function selectTestament(id: string) {
+      for (const tab of tabs) {
+        const isSelected = tab.dataset.bibleTab === id;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        tab.classList.toggle("bg-stone-800", isSelected);
+        tab.classList.toggle("text-white", isSelected);
+        for (const className of inactiveClasses) {
+          tab.classList.toggle(className, !isSelected);
+        }
+      }
+
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.biblePanel !== id;
+      }
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const id = tab.dataset.bibleTab;
+        if (id) selectTestament(id);
+      });
+
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+
+        const currentIndex = tabs.indexOf(tab);
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex =
+          (currentIndex + direction + tabs.length) % tabs.length;
+        const nextTab = tabs[nextIndex];
+        const nextId = nextTab?.dataset.bibleTab;
+        if (!nextTab || !nextId) return;
+
+        selectTestament(nextId);
+        nextTab.focus();
+      });
+    }
+  </script>
 </BaseLayout>
