@@ -35,14 +35,59 @@ const prevChapter = prev?.data.chapter;
 const nextChapter = next?.data.chapter;
 
 const sectionHeadings = headings.filter((heading) => heading.depth === 3);
+const sectionHeadingSlugs = new Set(
+  sectionHeadings.map((heading) => heading.slug),
+);
+const nestedHeadingsBySection = new Map<
+  string,
+  { title: string; id: string; depth: number }[]
+>();
+let currentSectionId: string | undefined;
+
+function stripTrailingColon(value: string): string {
+  return value.replace(/:\s*$/, "");
+}
+
+for (const heading of headings) {
+  if (heading.depth === 3 && sectionHeadingSlugs.has(heading.slug)) {
+    currentSectionId = heading.slug;
+    nestedHeadingsBySection.set(currentSectionId, []);
+    continue;
+  }
+
+  if (currentSectionId && heading.depth > 3) {
+    nestedHeadingsBySection.get(currentSectionId)?.push({
+      title: heading.text,
+      id: heading.slug,
+      depth: heading.depth,
+    });
+  }
+}
+
 const outlineSections = (
   Array.isArray(entry.data.sections) ? entry.data.sections : []
 )
-  .map((section, index) => ({
-    title: typeof section?.title === "string" ? section.title : "",
-    reference: typeof section?.reference === "string" ? section.reference : "",
-    id: sectionHeadings[index]?.slug,
-  }))
+  .map((section, index) => {
+    const id = sectionHeadings[index]?.slug;
+    const childTitles = Array.isArray(section?.children)
+      ? section.children.filter(
+          (child: unknown): child is string => typeof child === "string",
+        )
+      : [];
+
+    return {
+      title: typeof section?.title === "string" ? section.title : "",
+      reference:
+        typeof section?.reference === "string" ? section.reference : "",
+      id,
+      children: id
+        ? (nestedHeadingsBySection.get(id) ?? []).map((child, childIndex) => ({
+            ...child,
+            title: stripTrailingColon(childTitles[childIndex] ?? child.title),
+          }))
+        : [],
+    };
+  })
   .filter((section) => section.title && section.id);
 ---
 
@@ -81,7 +126,7 @@ const outlineSections = (
         outlineSections.length > 0 && (
           <nav
             aria-label="Chapter sections"
-            class="sticky top-8 mt-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
+            class="sticky top-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
             data-section-outline
           >
             <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500">
@@ -89,7 +134,11 @@ const outlineSections = (
             </p>
             <ol class="space-y-1">
               {outlineSections.map((section, index) => (
-                <li>
+                <li
+                  data-section-outline-item
+                  data-section-id={section.id}
+                  class="rounded-sm"
+                >
                   <a
                     href={`#${section.id}`}
                     class:list={[
@@ -111,6 +160,35 @@ const outlineSections = (
                       </span>
                     )}
                   </a>
+                  {section.children.length > 0 && (
+                    <div
+                      class="section-outline-children overflow-hidden"
+                      data-section-outline-children
+                      aria-hidden="true"
+                      inert
+                    >
+                      <div class="min-h-0 overflow-hidden">
+                        <ol class="space-y-1 border-l border-stone-200 py-1 pl-4">
+                          {section.children.map((child) => (
+                            <li>
+                              <a
+                                href={`#${child.id}`}
+                                class:list={[
+                                  "block rounded-sm py-1 pr-2 text-xs leading-snug text-stone-500 transition-colors hover:text-stone-950",
+                                  child.depth > 4 && "pl-3",
+                                ]}
+                                data-section-outline-child-link
+                                data-section-id={child.id}
+                                data-parent-section-id={section.id}
+                              >
+                                {child.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
@@ -141,26 +219,82 @@ const outlineSections = (
     const links = Array.from(
       document.querySelectorAll("[data-section-outline-link]"),
     ) as HTMLAnchorElement[];
+    const childLinks = Array.from(
+      document.querySelectorAll("[data-section-outline-child-link]"),
+    ) as HTMLAnchorElement[];
 
     if (outline && links.length > 0) {
+      const outlineElement = outline;
       const activeClasses = ["border-stone-950", "bg-white", "text-stone-950"];
       const inactiveClasses = ["border-transparent", "text-stone-600"];
+      const childActiveClasses = [
+        "bg-stone-100",
+        "font-medium",
+        "text-stone-950",
+      ];
+      const childInactiveClasses = ["text-stone-500"];
       const headings = links
         .map((link) => {
           const sectionId = link.dataset.sectionId;
           return sectionId ? document.getElementById(sectionId) : null;
         })
         .filter((heading): heading is HTMLElement => Boolean(heading));
+      const nestedHeadings = childLinks
+        .map((link) => {
+          const sectionId = link.dataset.sectionId;
+          return sectionId ? document.getElementById(sectionId) : null;
+        })
+        .filter((heading): heading is HTMLElement => Boolean(heading));
 
-      function setActive(id: string) {
+      function setActive(
+        sectionId: string,
+        childId?: string,
+        expandChildren = true,
+      ) {
         for (const link of links) {
-          const isActive = link.dataset.sectionId === id;
+          const isActive = link.dataset.sectionId === sectionId;
           link.setAttribute("aria-current", isActive ? "true" : "false");
           link.classList.toggle(activeClasses[0], isActive);
           link.classList.toggle(activeClasses[1], isActive);
           link.classList.toggle(activeClasses[2], isActive);
           link.classList.toggle(inactiveClasses[0], !isActive);
           link.classList.toggle(inactiveClasses[1], !isActive);
+        }
+
+        const items = outlineElement.querySelectorAll(
+          "[data-section-outline-item]",
+        );
+        for (const item of items) {
+          const isActive =
+            (item as HTMLElement).dataset.sectionId === sectionId;
+          const shouldExpand = isActive && expandChildren;
+          const children = item.querySelector(
+            "[data-section-outline-children]",
+          );
+          children?.classList.toggle(
+            "section-outline-children-active",
+            shouldExpand,
+          );
+          children?.setAttribute(
+            "aria-hidden",
+            shouldExpand ? "false" : "true",
+          );
+          if (shouldExpand) {
+            children?.removeAttribute("inert");
+          } else {
+            children?.setAttribute("inert", "");
+          }
+        }
+
+        for (const link of childLinks) {
+          const isActive = link.dataset.sectionId === childId;
+          link.setAttribute("aria-current", isActive ? "true" : "false");
+          for (const className of childActiveClasses) {
+            link.classList.toggle(className, isActive);
+          }
+          for (const className of childInactiveClasses) {
+            link.classList.toggle(className, !isActive);
+          }
         }
       }
 
@@ -169,18 +303,42 @@ const outlineSections = (
       let lockedSectionId: string | undefined;
       let lockFallback: number | undefined;
 
-      function currentHeadingId() {
+      function currentHeadingState() {
         const lastHeading = headings[headings.length - 1];
         const isNearPageEnd =
           window.scrollY + window.innerHeight >=
           document.documentElement.scrollHeight - 2;
 
         if (isNearPageEnd && lastHeading) {
-          return lastHeading.id;
+          return { id: lastHeading.id, isPastHeading: true };
         }
 
         let current = headings[0];
+        let isPastHeading = false;
         for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= activeOffset) {
+            current = heading;
+            isPastHeading = true;
+          } else {
+            break;
+          }
+        }
+
+        return current
+          ? { id: current.id, isPastHeading }
+          : { id: undefined, isPastHeading: false };
+      }
+
+      function currentNestedHeadingId(sectionId: string) {
+        let current: HTMLElement | undefined;
+        for (const heading of nestedHeadings) {
+          const link = childLinks.find(
+            (childLink) => childLink.dataset.sectionId === heading.id,
+          );
+          if (link?.dataset.parentSectionId !== sectionId) {
+            continue;
+          }
+
           if (heading.getBoundingClientRect().top <= activeOffset) {
             current = heading;
           } else {
@@ -207,9 +365,15 @@ const outlineSections = (
           return;
         }
 
-        const sectionId = currentHeadingId();
-        if (sectionId) {
-          setActive(sectionId);
+        const section = currentHeadingState();
+        if (section.id) {
+          setActive(
+            section.id,
+            section.isPastHeading
+              ? currentNestedHeadingId(section.id)
+              : undefined,
+            section.isPastHeading,
+          );
         }
       }
 
@@ -225,41 +389,78 @@ const outlineSections = (
       window.addEventListener("resize", requestActiveSync);
       requestActiveSync();
 
-      for (const link of links) {
+      function scrollToHeading(link: HTMLAnchorElement) {
+        const sectionId = link.dataset.sectionId;
+        const heading = sectionId ? document.getElementById(sectionId) : null;
+        const parentSectionId = link.dataset.parentSectionId ?? sectionId;
+        if (!sectionId || !heading || !parentSectionId) {
+          return;
+        }
+
+        setActive(
+          parentSectionId,
+          parentSectionId === sectionId ? undefined : sectionId,
+        );
+        lockedSectionId = parentSectionId;
+        if (lockFallback !== undefined) {
+          window.clearTimeout(lockFallback);
+        }
+
+        window.addEventListener(
+          "scrollend",
+          () => {
+            lockedSectionId = undefined;
+            setActive(
+              parentSectionId,
+              parentSectionId === sectionId ? undefined : sectionId,
+            );
+            requestActiveSync();
+          },
+          { once: true },
+        );
+
+        lockFallback = window.setTimeout(() => {
+          lockedSectionId = undefined;
+          setActive(
+            parentSectionId,
+            parentSectionId === sectionId ? undefined : sectionId,
+          );
+          requestActiveSync();
+        }, 2000);
+
+        heading.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.pushState(null, "", `#${sectionId}`);
+      }
+
+      for (const link of [...links, ...childLinks]) {
         link.addEventListener("click", (event) => {
-          const sectionId = link.dataset.sectionId;
-          const heading = sectionId ? document.getElementById(sectionId) : null;
-          if (!sectionId || !heading) {
+          if (!link.dataset.sectionId) {
             return;
           }
 
           event.preventDefault();
-          setActive(sectionId);
-          lockedSectionId = sectionId;
-          if (lockFallback !== undefined) {
-            window.clearTimeout(lockFallback);
-          }
-
-          window.addEventListener(
-            "scrollend",
-            () => {
-              lockedSectionId = undefined;
-              setActive(sectionId);
-              requestActiveSync();
-            },
-            { once: true },
-          );
-
-          lockFallback = window.setTimeout(() => {
-            lockedSectionId = undefined;
-            setActive(sectionId);
-            requestActiveSync();
-          }, 2000);
-
-          heading.scrollIntoView({ behavior: "smooth", block: "start" });
-          history.pushState(null, "", `#${sectionId}`);
+          scrollToHeading(link);
         });
       }
     }
   </script>
+
+  <style>
+    .section-outline-children {
+      display: grid;
+      grid-template-rows: 0fr;
+      margin-top: 0;
+      opacity: 0;
+      transition:
+        grid-template-rows 180ms ease,
+        margin-top 180ms ease,
+        opacity 140ms ease;
+    }
+
+    .section-outline-children-active {
+      grid-template-rows: 1fr;
+      margin-top: 0.125rem;
+      opacity: 1;
+    }
+  </style>
 </BaseLayout>

@@ -1657,7 +1657,7 @@ function extractInlineHeading(line: string): string | null {
   const dotLabel = INLINE_DOT_HEADING_RE.exec(line);
   if (dotLabel) return cleanHeading(dotLabel[1]);
   const colonLabel = INLINE_COLON_HEADING_RE.exec(line);
-  if (colonLabel) return `${cleanHeading(colonLabel[1])}:`;
+  if (colonLabel) return cleanHeading(colonLabel[1]);
   return null;
 }
 
