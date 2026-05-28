@@ -5,7 +5,7 @@ book: Acts
 bookId: 44
 bookCode: ACT
 order: 4
-afterChapter: 23
+afterChapter: 28
 printed_pages:
   - 675
   - 676

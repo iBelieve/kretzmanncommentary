@@ -25,6 +25,75 @@ type Book = {
   patterns: RegExp[];
 };
 
+const EXPECTED_CHAPTER_COUNTS: Record<string, number> = {
+  GEN: 50,
+  EXO: 40,
+  LEV: 27,
+  NUM: 36,
+  DEU: 34,
+  JOS: 24,
+  JDG: 21,
+  RUT: 4,
+  "1SA": 31,
+  "2SA": 24,
+  "1KI": 22,
+  "2KI": 25,
+  "1CH": 29,
+  "2CH": 36,
+  EZR: 10,
+  NEH: 13,
+  EST: 10,
+  JOB: 42,
+  PSA: 150,
+  PRO: 31,
+  ECC: 12,
+  SNG: 8,
+  ISA: 66,
+  JER: 52,
+  LAM: 5,
+  EZK: 48,
+  DAN: 12,
+  HOS: 14,
+  JOL: 3,
+  AMO: 9,
+  OBA: 1,
+  JON: 4,
+  MIC: 7,
+  NAM: 3,
+  HAB: 3,
+  ZEP: 3,
+  HAG: 2,
+  ZEC: 14,
+  MAL: 4,
+  MAT: 28,
+  MRK: 16,
+  LUK: 24,
+  JHN: 21,
+  ACT: 28,
+  ROM: 16,
+  "1CO": 16,
+  "2CO": 13,
+  GAL: 6,
+  EPH: 6,
+  PHP: 4,
+  COL: 4,
+  "1TH": 5,
+  "2TH": 3,
+  "1TI": 6,
+  "2TI": 4,
+  TIT: 3,
+  PHM: 1,
+  HEB: 13,
+  JAS: 5,
+  "1PE": 5,
+  "2PE": 3,
+  "1JN": 5,
+  "2JN": 1,
+  "3JN": 1,
+  JUD: 1,
+  REV: 22,
+};
+
 const BOOKS: Book[] = [
   { ord: 1, code: "GEN", name: "Genesis", patterns: [/\bGENESIS\b/] },
   { ord: 2, code: "EXO", name: "Exodus", patterns: [/\bEXODUS\b/] },
@@ -445,6 +514,11 @@ const HYPHEN_JOIN_OVERRIDES: Record<string, HyphenJoinMode> = {
   "2-ot-vol2-job-malachi-1924/142.md": "keep", // sycomore-trees
   "2-ot-vol2-job-malachi-1924/299.md": "keep", // teil-tree
   "2-ot-vol2-job-malachi-1924/598.md": "keep", // peace-offerings
+  "3-nt-vol1-matthew-acts-1921/658.md": "remove", // unscrupulous
+  "3-nt-vol1-matthew-acts-1921/661.md": "remove", // specially
+  "3-nt-vol1-matthew-acts-1921/662.md": "remove", // Herewith
+  "3-nt-vol1-matthew-acts-1921/665.md": "remove", // sentences
+  "3-nt-vol1-matthew-acts-1921/676.md": "remove", // Psalter
   "4-nt-vol2-romans-revelation-1922/062.md": "keep", // self-complacency
   "4-nt-vol2-romans-revelation-1922/096.md": "keep", // Gospel-truth
   "4-nt-vol2-romans-revelation-1922/167.md": "keep", // God-man
@@ -651,6 +725,24 @@ function formatNumberRange(start: number, end: number): string {
   return start === end ? String(start) : `${start}-${end}`;
 }
 
+function formatNumberRanges(numbers: number[]): string {
+  if (numbers.length === 0) return "";
+  const ranges: string[] = [];
+  let start = numbers[0];
+  let end = numbers[0];
+  for (const n of numbers.slice(1)) {
+    if (n === end + 1) {
+      end = n;
+      continue;
+    }
+    ranges.push(formatNumberRange(start, end));
+    start = n;
+    end = n;
+  }
+  ranges.push(formatNumberRange(start, end));
+  return ranges.join(", ");
+}
+
 function warnPrintedPageGaps(pages: PageFile[], warnings: Warning[]): void {
   let previous: PageFile | null = null;
   for (const page of pages) {
@@ -675,7 +767,7 @@ function warnPrintedPageGaps(pages: PageFile[], warnings: Warning[]): void {
 function classifyBookHeading(heading: string): Book | null {
   const cleaned = cleanHeading(heading);
   const upper = cleaned.toUpperCase();
-  for (const book of BOOKS) {
+  for (const book of [...BOOKS].sort((a, b) => a.ord - b.ord)) {
     if (book.patterns.some((re) => re.test(upper))) {
       return book;
     }
@@ -732,6 +824,54 @@ type ArticleSegment = {
 };
 
 type Segment = ChapterSegment | BookIntroSegment | ArticleSegment;
+
+function warnChapterCountMismatches(
+  segments: Segment[],
+  warnings: Warning[],
+): void {
+  const chaptersByBook = new Map<string, Set<number>>();
+  for (const seg of segments) {
+    if (seg.kind !== "chapter") continue;
+    const chapters = chaptersByBook.get(seg.book.code) ?? new Set<number>();
+    chapters.add(seg.number);
+    chaptersByBook.set(seg.book.code, chapters);
+  }
+
+  for (const book of BOOKS) {
+    const expected = EXPECTED_CHAPTER_COUNTS[book.code];
+    if (expected === undefined) {
+      warnings.push({
+        source: book.name,
+        message: `no expected chapter count configured`,
+      });
+      continue;
+    }
+
+    const chapters = chaptersByBook.get(book.code) ?? new Set<number>();
+    const missing: number[] = [];
+    for (let n = 1; n <= expected; n++) {
+      if (!chapters.has(n)) missing.push(n);
+    }
+    if (missing.length > 0) {
+      warnings.push({
+        source: book.name,
+        message: `missing chapter(s) ${formatNumberRanges(missing)} (found ${
+          expected - missing.length
+        }/${expected})`,
+      });
+    }
+
+    const unexpected = [...chapters]
+      .filter((n) => n < 1 || n > expected)
+      .sort((a, b) => a - b);
+    if (unexpected.length > 0) {
+      warnings.push({
+        source: book.name,
+        message: `unexpected chapter(s) ${formatNumberRanges(unexpected)} (expected 1-${expected})`,
+      });
+    }
+  }
+}
 
 type HeadingBlock = {
   level: 1 | 2;
@@ -1838,6 +1978,7 @@ async function main(): Promise<void> {
     segments.push(...result.segments);
     for (const tag of result.consumedHeadingDefs) consumedHeadingDefs.add(tag);
   }
+  warnChapterCountMismatches(segments, warnings);
   warnOrphanFootnoteDefs(allPages, segments, consumedHeadingDefs, warnings);
 
   // Detect duplicate output paths (e.g. two articles slugifying to the same
