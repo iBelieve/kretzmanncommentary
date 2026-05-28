@@ -1,24 +1,25 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @source inline("sr-only");
 
-.prose-commentary .bible {
-  @apply my-5 border-y-2 border-stone-300 bg-stone-100 p-3 text-left font-normal font-serif;
+.prose .bible {
+  @apply border-y-2 border-stone-300 bg-stone-100 p-3 text-left font-normal font-serif;
 }
 
-.prose-commentary .bible sup,
-.prose-commentary strong sup {
+.prose .bible sup,
+.prose strong sup {
   @apply text-xs leading-0 font-bold align-[4px] top-0 mr-0.5 font-sans;
 }
 
-.prose-commentary blockquote {
-  @apply my-4 border-l-4 border-[#b8652d] rounded-r-2xl bg-[#f8efe3]/80 px-4 py-3 font-sans italic;
+.prose blockquote {
+  @apply my-4 border-l-4 border-[#b8652d] rounded-r-2xl bg-[#f8efe3]/80 px-4 py-3 font-sans font-normal italic;
 }
 
-.prose-commentary blockquote p {
+.prose blockquote p {
   @apply m-0;
 }
 
-.prose-commentary blockquote cite {
+.prose blockquote cite {
   @apply mt-3 block text-right font-sans text-sm not-italic opacity-80;
 }
