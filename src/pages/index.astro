@@ -1,66 +1,174 @@
 ---
-import "../styles/global.css";
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import LutherRose from "../assets/Lutherrose.svg";
+import {
+  articleHref,
+  articleSlug,
+  chapterHref,
+  getAllArticleEntries,
+  getBooks,
+} from "../lib/commentary";
+
+const books = await getBooks();
+const allChapters = await getCollection("chapters");
+
+const firstChapter = new Map<string, number>();
+for (const ch of allChapters) {
+  const current = firstChapter.get(ch.data.bookCode);
+  if (current === undefined || ch.data.chapter < current) {
+    firstChapter.set(ch.data.bookCode, ch.data.chapter);
+  }
+}
+
+const testaments = [
+  { label: "Old Testament", list: books.filter((b) => b.bookId <= 39) },
+  { label: "New Testament", list: books.filter((b) => b.bookId >= 40) },
+];
+
+// A broad-spectrum sampler: core doctrine, apologetics, and history.
+const FEATURED_SLUGS = [
+  "justification",
+  "the-virgin-birth",
+  "a-brief-history-of-english-bible-translations",
+];
+const allArticles = await getAllArticleEntries();
+const featuredArticles = FEATURED_SLUGS.map((slug) =>
+  allArticles.find((a) => articleSlug(a) === slug),
+).filter((a) => a !== undefined);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="description"
-      content="Kretzmann's Popular Commentary of the Bible — a digital edition of the classic 1921 Lutheran Bible commentary by Paul E. Kretzmann, free to read online."
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Kretzmann's Popular Commentary of the Bible — Read Online</title>
-  </head>
-  <body
-    class="bg-cloth-green text-white h-dvh flex flex-col items-center justify-center"
-  >
-    <LutherRose class="size-36 mb-8" />
-    <h1 class="text-5xl font-medium font-gotisch text-foil-gold-light">
-      Popular Commentary of the Bible
-    </h1>
-    <h2 class="text-2xl font-medium font-serif mt-2">By Paul E. Kretzmann</h2>
-
-    <input
-      class="bg-white text-stone-950 rounded-full px-4 py-2 mt-8 w-full max-w-sm"
-      type="search"
-      placeholder="Search..."
-    />
-
-    <nav class="mt-8">
-      <ul
-        class="flex items-center gap-6 font-semibold [&>li>a]:hover:underline [&>li>a]:decoration-2 [&>li>a]:underline-offset-4"
+<BaseLayout
+  title="Kretzmann's Popular Commentary of the Bible — Read Online"
+  showBrand={false}
+>
+  <section slot="hero">
+    <div
+      class="mx-auto flex max-w-6xl flex-col items-center px-6 pt-16 pb-20 text-center md:pt-20 md:pb-24"
+    >
+      <LutherRose class="mb-8 size-32" />
+      <h1
+        class="font-gotisch text-5xl font-medium text-foil-gold-light md:text-6xl"
       >
-        <li><a href="/about">About</a></li>
-        <li><a href="/bible">Bible Commentary</a></li>
-        <li><a href="/articles">Articles</a></li>
-      </ul>
-    </nav>
+        Popular Commentary of the Bible
+      </h1>
+      <p class="mt-3 font-serif text-2xl">By Paul E. Kretzmann</p>
 
-    <p class="max-w-xl text-center mt-8">
-      Kretzmann's Commentary, originally published by Concordia Publishing House
-      in 1921, is a Bible commentary beloved by confessional Lutherans for over
-      a century for its faithful exposition of Scripture, its spirit of faith
-      and piety, and its commitment to Lutheran orthodoxy.
-    </p>
+      <input
+        class="mt-10 w-full max-w-sm rounded-full bg-white px-4 py-2 text-stone-950"
+        type="search"
+        placeholder="Search..."
+      />
 
-    <!-- <div>
-      <blockquote class="max-w-3xl px-8 mt-8">
-        The <strong>POPULAR COMMENTARY</strong> is a Lutheran commentary composed
-        in the spirit of Luther, whose one paramount desire was to have all people
-        read and understand, believe and live the Bible. It is a commentary such as
-        Luther would have written, had he lived in America to-day, a commentary of
-        the Bible and for the Bible. ... Dr. Kretzmann's commentary reproduces Luther,
-        his theology and religion, his faith and piety. ... It is a popular commentary
-        in the truest sense of the term; a commentary for the people, and offering
-        to the people nothing but unalloyed exposition of the Bible.
-        <footer class="text-right mt-4">
-          <cite>John Theodore Mueller, 1921</cite>
-        </footer>
+      <p class="mt-10 max-w-xl text-white/90">
+        Kretzmann's Commentary, originally published by Concordia Publishing
+        House in 1921, is a Bible commentary beloved by confessional Lutherans
+        for over a century for its faithful exposition of Scripture, its spirit
+        of faith and piety, and its commitment to Lutheran orthodoxy.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-b border-stone-200 bg-stone-50">
+    <figure class="mx-auto max-w-3xl px-6 py-16 text-center">
+      <blockquote class="font-serif text-xl italic text-stone-800">
+        "It is a commentary such as Luther would have written, had he lived in
+        America to-day, a commentary of the Bible and for the Bible. … It is a
+        popular commentary in the truest sense of the term; a commentary for
+        the people, and offering to the people nothing but unalloyed
+        exposition of the Bible."
       </blockquote>
-    </div> -->
-  </body>
-</html>
+      <figcaption class="mt-4 text-sm text-stone-500">
+        John Theodore Mueller, 1921
+      </figcaption>
+    </figure>
+  </section>
+
+  <main class="mx-auto max-w-6xl px-6">
+    <section class="border-b border-stone-200 py-16">
+      <h2 class="text-2xl font-semibold tracking-tight">Read the commentary</h2>
+      <p class="mt-2 text-stone-600">
+        All 66 books, chapter by chapter.{' '}
+        <a href="/bible" class="text-cloth-green underline underline-offset-4">
+          Browse the full table of contents →
+        </a>
+      </p>
+      <div class="mt-8 grid gap-10 md:grid-cols-2">
+        {
+          testaments.map((testament) => (
+            <div>
+              <h3 class="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+                {testament.label}
+              </h3>
+              <ul class="mt-3 columns-2 gap-6 text-sm sm:columns-3">
+                {testament.list.map((book) => (
+                  <li class="mb-1.5">
+                    <a
+                      href={chapterHref(
+                        book.slug,
+                        firstChapter.get(book.bookCode) ?? 1,
+                      )}
+                      class="text-stone-700 hover:text-stone-950 hover:underline"
+                    >
+                      {book.book}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <div class="grid gap-x-16 md:grid-cols-2">
+      <section class="py-16">
+        <h2 class="text-2xl font-semibold tracking-tight">About the work</h2>
+        <div class="mt-4 space-y-4 text-stone-700">
+          <p>
+            Paul E. Kretzmann wrote the Popular Commentary of the Bible to put
+            sound, readable exposition of every chapter of Scripture into the
+            hands of everyday Christians. Concordia Publishing House released
+            it in four volumes between 1921 and 1924 — two on the New
+            Testament, two on the Old — nearly three thousand pages in all.
+          </p>
+          <p>
+            This site is a new digital edition of the complete work: the full
+            text, chapter by chapter alongside the Scripture it explains, free
+            to read online.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-16">
+        <h2 class="text-2xl font-semibold tracking-tight">Articles</h2>
+        <p class="mt-2 text-stone-600">
+          Topical essays from the commentary.{' '}
+          <a
+            href="/articles"
+            class="text-cloth-green underline underline-offset-4"
+          >
+            All articles →
+          </a>
+        </p>
+        <ul class="mt-4 space-y-3">
+          {
+            featuredArticles.map((article) => (
+              <li>
+                <a
+                  href={articleHref(articleSlug(article))}
+                  class="text-stone-800 hover:text-stone-950 hover:underline"
+                >
+                  {article.data.title}
+                </a>
+                <span class="block text-sm text-stone-500">
+                  {article.data.book}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

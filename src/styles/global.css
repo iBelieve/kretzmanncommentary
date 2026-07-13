@@ -7,9 +7,18 @@
 @theme {
   --color-cloth-green: #254638;
   --color-cloth-green-light: #336350;
+  --color-cloth-green-dark: #1c382b;
   --color-foil-gold: #c89b3c;
   --color-foil-gold-light: #ddb765;
   --font-gotisch: "Grenze Gotisch Variable", ui-serif, serif;
+}
+
+@utility bg-cloth-radial {
+  background-image: radial-gradient(
+    at 100% 100%,
+    var(--color-cloth-green-light) 0%,
+    var(--color-cloth-green-dark) 150%
+  );
 }
 
 .bible-testament-tab[aria-selected="false"] {

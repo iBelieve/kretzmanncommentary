@@ -3,9 +3,15 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  description?: string;
+  showBrand?: boolean;
 }
 
-const { title = "Kretzmann's Popular Commentary" } = Astro.props;
+const {
+  title = "Kretzmann's Popular Commentary",
+  description = "Kretzmann's Popular Commentary of the Bible — a digital edition of the classic 1921 Lutheran Bible commentary by Paul E. Kretzmann, free to read online.",
+  showBrand = true,
+} = Astro.props;
 
 const navItems = [
   { href: "/foreword", label: "Foreword", match: "exact" as const },
@@ -30,22 +36,24 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="description" content="Kretzmann Commentary" />
+    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="bg-white text-stone-950 antialiased">
-    <header
-      class="bg-linear-to-b from-cloth-green-light to-cloth-green text-white"
-    >
+  <body class="flex min-h-dvh flex-col bg-white text-stone-950 antialiased">
+    <header class="bg-cloth-radial text-white">
       <nav class="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4 text-sm">
-        <a
-          href="/"
-          class="font-gotisch text-2xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80"
-        >
-          Kretzmann's Popular Commentary
-        </a>
+        {
+          showBrand && (
+            <a
+              href="/"
+              class="font-gotisch text-2xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80"
+            >
+              Kretzmann's Popular Commentary
+            </a>
+          )
+        }
         <ul class="ml-auto flex items-center gap-5">
           {
             navItems.map((item) => (
@@ -64,7 +72,19 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
           }
         </ul>
       </nav>
+      <slot name="hero" />
     </header>
     <slot />
+    <footer class="mt-auto bg-cloth-radial text-white">
+      <div class="mx-auto max-w-6xl px-6 py-10 text-center">
+        <p class="text-sm text-white/80">
+          Originally published by Concordia Publishing House, 1921–1924. This
+          work is now in the public domain.
+        </p>
+        <p class="mt-2 font-gotisch text-lg text-foil-gold-light">
+          Made freely available online for the good of the Church and the proclamation of the Gospel.
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
