@@ -28,5 +28,8 @@
     "typescript": "^6.0.3",
     "wrangler": "^4.105.0",
     "yaml": "^2.9.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/grenze-gotisch": "^5.2.8"
   }
 }

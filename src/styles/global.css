@@ -1,7 +1,16 @@
 @import "tailwindcss";
+@import "@fontsource-variable/grenze-gotisch";
 @plugin "@tailwindcss/typography";
 
 @source inline("sr-only");
+
+@theme {
+  --color-cloth-green: #254638;
+  --color-cloth-green-light: #336350;
+  --color-foil-gold: #c89b3c;
+  --color-foil-gold-light: #ddb765;
+  --font-gotisch: "Grenze Gotisch Variable", ui-serif, serif;
+}
 
 .bible-testament-tab[aria-selected="false"] {
   box-shadow:

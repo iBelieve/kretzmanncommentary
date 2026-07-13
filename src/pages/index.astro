@@ -1,12 +1,66 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/global.css";
+import LutherRose from "../assets/Lutherrose.svg";
 ---
 
-<BaseLayout title="Kretzmann Commentary">
-  <main class="mx-auto max-w-2xl px-6 py-16">
-    <h1 class="text-4xl font-semibold tracking-tight">Kretzmann Commentary</h1>
-    <p class="mt-4 text-stone-600">
-      A digital edition of the Kretzmann Popular Commentary of the Bible.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Kretzmann's Popular Commentary of the Bible — a digital edition of the classic 1921 Lutheran Bible commentary by Paul E. Kretzmann, free to read online."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Kretzmann's Popular Commentary of the Bible — Read Online</title>
+  </head>
+  <body
+    class="bg-cloth-green text-white h-dvh flex flex-col items-center justify-center"
+  >
+    <LutherRose class="size-36 mb-8" />
+    <h1 class="text-5xl font-medium font-gotisch text-foil-gold-light">
+      Popular Commentary of the Bible
+    </h1>
+    <h2 class="text-2xl font-medium font-serif mt-2">By Paul E. Kretzmann</h2>
+
+    <input
+      class="bg-white text-stone-950 rounded-full px-4 py-2 mt-8 w-full max-w-sm"
+      type="search"
+      placeholder="Search..."
+    />
+
+    <nav class="mt-8">
+      <ul
+        class="flex items-center gap-6 font-semibold [&>li>a]:hover:underline [&>li>a]:decoration-2 [&>li>a]:underline-offset-4"
+      >
+        <li><a href="/about">About</a></li>
+        <li><a href="/bible">Bible Commentary</a></li>
+        <li><a href="/articles">Articles</a></li>
+      </ul>
+    </nav>
+
+    <p class="max-w-xl text-center mt-8">
+      Kretzmann's Commentary, originally published by Concordia Publishing House
+      in 1921, is a Bible commentary beloved by confessional Lutherans for over
+      a century for its faithful exposition of Scripture, its spirit of faith
+      and piety, and its commitment to Lutheran orthodoxy.
     </p>
-  </main>
-</BaseLayout>
+
+    <!-- <div>
+      <blockquote class="max-w-3xl px-8 mt-8">
+        The <strong>POPULAR COMMENTARY</strong> is a Lutheran commentary composed
+        in the spirit of Luther, whose one paramount desire was to have all people
+        read and understand, believe and live the Bible. It is a commentary such as
+        Luther would have written, had he lived in America to-day, a commentary of
+        the Bible and for the Bible. ... Dr. Kretzmann's commentary reproduces Luther,
+        his theology and religion, his faith and piety. ... It is a popular commentary
+        in the truest sense of the term; a commentary for the people, and offering
+        to the people nothing but unalloyed exposition of the Bible.
+        <footer class="text-right mt-4">
+          <cite>John Theodore Mueller, 1921</cite>
+        </footer>
+      </blockquote>
+    </div> -->
+  </body>
+</html>

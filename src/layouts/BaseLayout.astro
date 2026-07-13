@@ -5,7 +5,7 @@ interface Props {
   title?: string;
 }
 
-const { title = "Kretzmann Commentary" } = Astro.props;
+const { title = "Kretzmann's Popular Commentary" } = Astro.props;
 
 const navItems = [
   { href: "/foreword", label: "Foreword", match: "exact" as const },
@@ -35,11 +35,16 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="bg-stone-50 text-stone-950 antialiased">
-    <header class="border-b border-stone-200 bg-white">
-      <nav class="mx-auto flex max-w-5xl items-center gap-6 px-6 py-4 text-sm">
-        <a href="/" class="font-semibold tracking-tight hover:text-stone-700">
-          Kretzmann Commentary
+  <body class="bg-white text-stone-950 antialiased">
+    <header
+      class="bg-linear-to-b from-cloth-green-light to-cloth-green text-white"
+    >
+      <nav class="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4 text-sm">
+        <a
+          href="/"
+          class="font-gotisch text-2xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80"
+        >
+          Kretzmann's Popular Commentary
         </a>
         <ul class="ml-auto flex items-center gap-5">
           {
@@ -48,10 +53,8 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
                 <a
                   href={item.href}
                   class:list={[
-                    "hover:text-stone-950",
-                    isActive(item.href, item.match)
-                      ? "font-semibold text-stone-950"
-                      : "text-stone-600",
+                    "text-white decoration-2 underline-offset-6 hover:underline",
+                    isActive(item.href, item.match) && "underline",
                   ]}
                 >
                   {item.label}
