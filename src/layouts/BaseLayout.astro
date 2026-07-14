@@ -41,6 +41,25 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script
+      is:inline
+      async
+      src="https://analytics.sonrise.io/js/pa-Gfjzcx0Ke29L1upAWitww.js"
+    ></script>
+    <script is:inline>
+      window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        };
+      plausible.init =
+        plausible.init ||
+        function (i) {
+          plausible.o = i || {};
+        };
+      plausible.init();
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col bg-white text-stone-950 antialiased">
     <header class="bg-cloth-radial text-white">
