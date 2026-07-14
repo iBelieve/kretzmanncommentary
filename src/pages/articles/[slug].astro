@@ -38,7 +38,11 @@ const bookHrefValue = bookHref(makeBookSlug(bookName));
       </h1>
     </header>
 
-    <article class="prose prose-stone max-w-none">
+    <article
+      data-pagefind-body
+      data-pagefind-meta={`title:${entry.data.title}`}
+      class="prose prose-stone max-w-none"
+    >
       <Content />
     </article>
 

@@ -50,6 +50,14 @@
   @apply text-xs leading-0 font-bold align-[4px] top-0 mr-0.5 font-sans;
 }
 
+.prose .bible sup[id] {
+  @apply scroll-mt-24;
+}
+
+.prose .bible sup:target {
+  @apply -mx-1 rounded-sm bg-foil-gold px-1 text-white;
+}
+
 .prose blockquote {
   @apply my-4 border-l-4 border-[#b8652d] rounded-r-2xl bg-[#f8efe3]/80 px-4 py-3 font-sans font-normal italic;
 }

@@ -54,11 +54,25 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
       </h1>
       <p class="mt-3 font-serif text-2xl">By Paul E. Kretzmann</p>
 
-      <input
-        class="mt-10 w-full max-w-sm rounded-full bg-white px-4 py-2 text-stone-950"
-        type="search"
-        placeholder="Search..."
-      />
+      <button
+        type="button"
+        data-search-open
+        class="mt-10 flex w-full max-w-sm cursor-text items-center gap-3 rounded-full bg-white px-5 py-2.5 text-left text-stone-400 shadow-md hover:bg-stone-50"
+      >
+        <svg
+          class="size-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span>Search — or a reference like “Matt 5:9”</span>
+      </button>
 
       <p class="mt-10 max-w-xl text-white/90">
         Kretzmann's Commentary, originally published by Concordia Publishing
@@ -74,9 +88,9 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
       <blockquote class="font-serif text-xl italic text-stone-800">
         "It is a commentary such as Luther would have written, had he lived in
         America to-day, a commentary of the Bible and for the Bible. … It is a
-        popular commentary in the truest sense of the term; a commentary for
-        the people, and offering to the people nothing but unalloyed
-        exposition of the Bible."
+        popular commentary in the truest sense of the term; a commentary for the
+        people, and offering to the people nothing but unalloyed exposition of
+        the Bible."
       </blockquote>
       <figcaption class="mt-4 text-sm text-stone-500">
         John Theodore Mueller, 1921
@@ -88,7 +102,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
     <section class="border-b border-stone-200 py-16">
       <h2 class="text-2xl font-semibold tracking-tight">Read the commentary</h2>
       <p class="mt-2 text-stone-600">
-        All 66 books, chapter by chapter.{' '}
+        All 66 books, chapter by chapter.{" "}
         <a href="/bible" class="text-cloth-green underline underline-offset-4">
           Browse the full table of contents →
         </a>
@@ -128,9 +142,9 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
           <p>
             Paul E. Kretzmann wrote the Popular Commentary of the Bible to put
             sound, readable exposition of every chapter of Scripture into the
-            hands of everyday Christians. Concordia Publishing House released
-            it in four volumes between 1921 and 1924 — two on the New
-            Testament, two on the Old — nearly three thousand pages in all.
+            hands of everyday Christians. Concordia Publishing House released it
+            in four volumes between 1921 and 1924 — two on the New Testament,
+            two on the Old — nearly three thousand pages in all.
           </p>
           <p>
             This site is a new digital edition of the complete work: the full
@@ -143,7 +157,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
       <section class="py-16">
         <h2 class="text-2xl font-semibold tracking-tight">Articles</h2>
         <p class="mt-2 text-stone-600">
-          Topical essays from the commentary.{' '}
+          Topical essays from the commentary.{" "}
           <a
             href="/articles"
             class="text-cloth-green underline underline-offset-4"

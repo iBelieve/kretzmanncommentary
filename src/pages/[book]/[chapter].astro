@@ -201,6 +201,9 @@ const outlineSections = (
 
     <div>
       <article
+        data-pagefind-body
+        data-search-split
+        data-pagefind-meta={`title:${bookName} ${entry.data.chapter}`}
         class="prose prose-stone max-w-none prose-h3:scroll-mt-8 prose-p:text-justify [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2"
       >
         <Content />

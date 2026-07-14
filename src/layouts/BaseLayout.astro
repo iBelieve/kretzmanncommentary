@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SearchModal from "../components/SearchModal.astro";
 
 interface Props {
   title?: string;
@@ -70,6 +71,33 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
               </li>
             ))
           }
+          <li>
+            <button
+              type="button"
+              data-search-open
+              class="flex cursor-pointer items-center gap-2 rounded-full border border-white/30 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white"
+            >
+              <svg
+                class="size-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <span>Search</span>
+              <kbd
+                data-search-kbd
+                class="hidden rounded border border-white/25 px-1 py-0.5 font-sans text-[10px] leading-none text-white/70 md:inline"
+              >
+                ⌘K
+              </kbd>
+            </button>
+          </li>
         </ul>
       </nav>
       <slot name="hero" />
@@ -96,5 +124,6 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
         </p>
       </div>
     </footer>
+    <SearchModal />
   </body>
 </html>

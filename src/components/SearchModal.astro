@@ -1,0 +1,361 @@
+---
+/**
+ * Site-wide search dialog: jump to a Bible reference ("Matt 5:9") or
+ * full-text search the commentary via Pagefind. Opened by any element
+ * carrying `data-search-open`, or with the `/` and Cmd/Ctrl+K shortcuts.
+ */
+---
+
+<dialog
+  id="search-dialog"
+  aria-label="Search"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-stone-950 backdrop:bg-stone-950/40 sm:mx-auto sm:mt-[10vh] sm:h-auto sm:w-[min(36rem,calc(100vw-2rem))] sm:rounded-2xl sm:border sm:border-stone-200 sm:shadow-2xl"
+>
+  <div class="flex h-full flex-col sm:h-auto sm:max-h-[min(32rem,80dvh)]">
+    <form
+      id="search-form"
+      class="flex shrink-0 items-center gap-3 border-b border-stone-200 px-4 py-3"
+      novalidate
+    >
+      <svg
+        class="size-5 shrink-0 text-stone-400"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search — or a reference like “Matt 5:9”"
+        class="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-stone-400"
+      />
+      <button
+        type="button"
+        id="search-close"
+        class="rounded-md p-1 text-stone-400 hover:text-stone-700"
+        aria-label="Close search"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </form>
+
+    <div
+      id="search-results"
+      class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"
+    >
+      <p class="px-3 py-2 text-sm text-stone-400">
+        Try a reference like “John 3:16” or a phrase like “means of grace”.
+      </p>
+    </div>
+
+    <div
+      class="hidden shrink-0 items-center gap-4 border-t border-stone-200 px-4 py-2 text-xs text-stone-400 sm:flex"
+    >
+      <span><kbd class="font-sans">↑↓</kbd> navigate</span>
+      <span><kbd class="font-sans">↵</kbd> open</span>
+      <span><kbd class="font-sans">esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  html:has(#search-dialog[open]) {
+    overflow: hidden;
+  }
+
+  #search-results :global(mark) {
+    background-color: var(--color-foil-gold-light);
+    border-radius: 0.125rem;
+    padding-inline: 0.0625rem;
+  }
+
+  /* Hide the native WebKit clear button; we have our own close affordance. */
+  #search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+</style>
+
+<script>
+  import { parseReference } from "../lib/bible-reference";
+
+  const dialog = document.getElementById("search-dialog") as HTMLDialogElement;
+  const form = document.getElementById("search-form") as HTMLFormElement;
+  const input = document.getElementById("search-input") as HTMLInputElement;
+  const closeButton = document.getElementById("search-close")!;
+  const resultsEl = document.getElementById("search-results")!;
+
+  const HINT_HTML = `<p class="px-3 py-2 text-sm text-stone-400">Try a reference like “John 3:16” or a phrase like “means of grace”.</p>`;
+
+  type PagefindModule = {
+    init: () => void;
+    options: (options: object) => Promise<void>;
+    debouncedSearch: (
+      query: string,
+      options: object,
+      delay: number,
+    ) => Promise<{ results: { data: () => Promise<PagefindResult> }[] } | null>;
+  };
+
+  type PagefindResult = {
+    url: string;
+    excerpt: string;
+    meta: { title?: string; section?: string };
+  };
+
+  let pagefindPromise: Promise<PagefindModule | null> | null = null;
+  function loadPagefind(): Promise<PagefindModule | null> {
+    // A non-literal specifier keeps Vite's dev-time import analysis from
+    // trying to resolve the index, which only exists after `pnpm build`.
+    const pagefindPath = "/pagefind/pagefind.js";
+    pagefindPromise ??= import(/* @vite-ignore */ pagefindPath).then(
+      async (pf: PagefindModule) => {
+        // With every section indexed as its own short record, default BM25
+        // lets sections that repeat a common word ("blessed…") outrank the
+        // section that matches all terms exactly. Rank by term rarity and
+        // exact form instead of repetition.
+        await pf.options({
+          ranking: {
+            termFrequency: 0.0,
+            termSaturation: 1.2,
+            termSimilarity: 3.0,
+          },
+        });
+        pf.init();
+        return pf;
+      },
+      () => null,
+    );
+    return pagefindPromise;
+  }
+
+  function open() {
+    if (!dialog.open) dialog.showModal();
+    input.select();
+  }
+
+  document.querySelectorAll("[data-search-open]").forEach((el) => {
+    el.addEventListener("click", open);
+  });
+
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+  document.querySelectorAll("[data-search-kbd]").forEach((el) => {
+    el.textContent = isMac ? "⌘K" : "Ctrl K";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      if (dialog.open) dialog.close();
+      else open();
+      return;
+    }
+    if (dialog.open) return;
+    const target = event.target as HTMLElement | null;
+    const typing = target?.closest(
+      "input, textarea, select, [contenteditable]",
+    );
+    if (
+      event.key === "/" &&
+      !typing &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      open();
+    }
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+
+  // Click on the backdrop (the dialog element itself, outside the panel).
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // --- Rendering ---------------------------------------------------------
+
+  let items: HTMLAnchorElement[] = [];
+  let activeIndex = 0;
+
+  function escapeHtml(text: string): string {
+    return text
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  // Pagefind reports directory-style URLs ("/matthew/5/#v9"); the site's
+  // convention (and Cloudflare's html_handling) is no trailing slash.
+  function cleanUrl(url: string): string {
+    return url.replace(/\/index\.html(?=#|$)/, "").replace(/\/(?=#|$)/, "");
+  }
+
+  function refreshItems() {
+    items = Array.from(
+      resultsEl.querySelectorAll<HTMLAnchorElement>("[data-search-item]"),
+    );
+    setActive(0);
+  }
+
+  function setActive(index: number) {
+    activeIndex = index;
+    items.forEach((item, i) => {
+      item.classList.toggle("bg-stone-100", i === index);
+      if (i === index) item.setAttribute("aria-current", "true");
+      else item.removeAttribute("aria-current");
+    });
+  }
+
+  const state: {
+    query: string;
+    refHtml: string;
+    hitsHtml: string;
+    statusHtml: string;
+  } = { query: "", refHtml: "", hitsHtml: "", statusHtml: "" };
+
+  function render() {
+    if (!state.query) {
+      resultsEl.innerHTML = HINT_HTML;
+      refreshItems();
+      return;
+    }
+    resultsEl.innerHTML = state.refHtml + state.hitsHtml + state.statusHtml;
+    refreshItems();
+    resultsEl
+      .querySelectorAll<HTMLAnchorElement>("[data-search-item]")
+      .forEach((item, i) => {
+        item.addEventListener("mousemove", () => {
+          if (activeIndex !== i) setActive(i);
+        });
+      });
+  }
+
+  function referenceHtml(query: string): string {
+    const match = parseReference(query);
+    if (!match) return "";
+    if (!match.ok) {
+      return `<div class="flex items-center gap-3 px-3 py-2.5 text-sm text-amber-700">
+        <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5m0 3v.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        ${escapeHtml(match.error)}
+      </div>`;
+    }
+    return `<a data-search-item href="${match.href}" class="flex items-center gap-3 rounded-lg px-3 py-2.5">
+      <svg class="size-4 shrink-0 text-cloth-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-3"/></svg>
+      <span class="text-sm text-stone-700">Go to <strong class="font-semibold text-stone-950">${escapeHtml(match.label)}</strong></span>
+      <span class="ml-auto text-xs text-stone-400">↵</span>
+    </a>`;
+  }
+
+  function hitHtml(result: PagefindResult): string {
+    const url = cleanUrl(result.url);
+    const title = result.meta.title ?? url;
+    const section = result.meta.section
+      ? `<span class="font-normal text-stone-400"> — </span><span class="font-medium text-stone-700">${escapeHtml(result.meta.section)}</span>`
+      : "";
+    return `<li class="mt-1 first:mt-0">
+      <a data-search-item href="${url}" class="block rounded-lg px-3 py-2.5">
+        <span class="block text-sm font-semibold">${escapeHtml(title)}${section}</span>
+        <span class="search-excerpt mt-0.5 block text-sm leading-snug text-stone-500">${result.excerpt}</span>
+      </a>
+    </li>`;
+  }
+
+  // --- Search ------------------------------------------------------------
+
+  let searchId = 0;
+
+  async function runSearch(query: string) {
+    const id = ++searchId;
+    const pagefind = await loadPagefind();
+    if (id !== searchId) return;
+
+    if (!pagefind) {
+      state.hitsHtml = "";
+      state.statusHtml = `<p class="px-3 py-2 text-sm text-stone-400">Full-text search needs a built index — run <code>pnpm build</code> once. Reference jump still works.</p>`;
+      render();
+      return;
+    }
+
+    const search = await pagefind.debouncedSearch(query, {}, 250);
+    if (search === null || id !== searchId) return; // superseded
+
+    const results = await Promise.all(
+      search.results.slice(0, 10).map((r) => r.data()),
+    );
+    if (id !== searchId) return;
+
+    state.hitsHtml = results.length
+      ? `<ul>${results.map(hitHtml).join("")}</ul>`
+      : "";
+    state.statusHtml =
+      results.length === 0 && !state.refHtml
+        ? `<p class="px-3 py-2 text-sm text-stone-400">No results for “${escapeHtml(query)}”.</p>`
+        : "";
+    render();
+  }
+
+  input.addEventListener("input", () => {
+    const query = input.value.trim();
+    state.query = query;
+    state.refHtml = query ? referenceHtml(query) : "";
+    if (!query) {
+      state.hitsHtml = "";
+      state.statusHtml = "";
+      searchId++;
+      render();
+      return;
+    }
+    render();
+    runSearch(query);
+  });
+
+  // --- Keyboard navigation ------------------------------------------------
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    items[activeIndex]?.click();
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (items.length === 0) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      const next = (activeIndex + delta + items.length) % items.length;
+      setActive(next);
+      items[next].scrollIntoView({ block: "nearest" });
+    } else if (event.key === "Enter") {
+      // The form has no submit button, so implicit submission doesn't fire.
+      event.preventDefault();
+      items[activeIndex]?.click();
+    }
+  });
+
+  // Navigating to an anchor on the same page won't reload; close the dialog
+  // so the jump is visible.
+  resultsEl.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("[data-search-item]")) {
+      dialog.close();
+    }
+  });
+</script>
