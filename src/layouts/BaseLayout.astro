@@ -15,6 +15,7 @@ const {
 } = Astro.props;
 
 const navItems = [
+  { href: "/about", label: "About", match: "exact" as const },
   { href: "/foreword", label: "Foreword", match: "exact" as const },
   {
     href: "/publishers-note",
@@ -133,7 +134,16 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
           proclamation of the Gospel.
         </p>
         <p class="mt-4 text-sm text-white/60">
-          Maintained by Michael Spencer ·{" "}
+          Maintained by{" "}
+          <a
+            href="https://mspencer.io"
+            target="_blank"
+            rel="noopener"
+            class="transition-colors hover:text-white hover:underline"
+          >
+            Michael Spencer
+          </a>{" "}
+          ·{" "}
           <a
             href="mailto:contact@kretzmanncommentary.org"
             class="transition-colors hover:text-white hover:underline"
