@@ -32,12 +32,16 @@ const testaments = [
   <main class="mx-auto max-w-3xl px-6 py-12">
     <header class="mb-10">
       <h1 class="text-3xl font-semibold tracking-tight">The Bible</h1>
-      <p class="mt-2 text-stone-600">
+      <p class="mt-2 text-stone-600 dark:text-stone-400">
         All 66 books, with chapter-by-chapter commentary.
       </p>
     </header>
 
-    <div class="mb-8 flex bg-white" role="tablist" aria-label="Bible testament">
+    <div
+      class="mb-8 flex bg-white dark:bg-stone-900"
+      role="tablist"
+      aria-label="Bible testament"
+    >
       {
         testaments.map((testament) => {
           const isSelected = testament.id === "nt";
@@ -50,12 +54,7 @@ const testaments = [
               aria-controls={`bible-panel-${testament.id}`}
               tabindex={isSelected ? "0" : "-1"}
               data-bible-tab={testament.id}
-              class:list={[
-                "bible-testament-tab flex-1 px-4 py-2.5 text-sm font-semibold transition",
-                isSelected
-                  ? "bg-stone-800 text-white"
-                  : "text-stone-600 hover:bg-stone-100 hover:text-stone-950",
-              ]}
+              class="bible-testament-tab flex-1 px-4 py-2.5 text-sm font-semibold transition"
             >
               <span class="sm:hidden">{testament.shortLabel}</span>
               <span class="hidden sm:inline">{testament.label}</span>
@@ -98,7 +97,7 @@ const testaments = [
                         <li>
                           <a
                             href={chapterHref(book.slug, n)}
-                            class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950"
+                            class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:text-stone-50"
                           >
                             {n}
                           </a>
@@ -116,12 +115,6 @@ const testaments = [
   </main>
 
   <script>
-    const inactiveClasses = [
-      "text-stone-600",
-      "hover:bg-stone-100",
-      "hover:text-stone-950",
-    ];
-
     const tabs = Array.from(
       document.querySelectorAll<HTMLButtonElement>("[data-bible-tab]"),
     );
@@ -134,11 +127,6 @@ const testaments = [
         const isSelected = tab.dataset.bibleTab === id;
         tab.setAttribute("aria-selected", String(isSelected));
         tab.tabIndex = isSelected ? 0 : -1;
-        tab.classList.toggle("bg-stone-800", isSelected);
-        tab.classList.toggle("text-white", isSelected);
-        for (const className of inactiveClasses) {
-          tab.classList.toggle(className, !isSelected);
-        }
       }
 
       for (const panel of panels) {

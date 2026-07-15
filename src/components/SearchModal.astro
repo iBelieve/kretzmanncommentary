@@ -9,12 +9,12 @@
 <dialog
   id="search-dialog"
   aria-label="Search"
-  class="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-stone-950 backdrop:bg-stone-950/40 sm:mx-auto sm:mt-[10vh] sm:mb-auto sm:h-fit sm:w-[min(36rem,calc(100vw-2rem))] sm:rounded-2xl sm:border sm:border-stone-200 sm:shadow-2xl"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-white p-0 text-stone-950 backdrop:bg-stone-950/40 sm:mx-auto sm:mt-[10vh] sm:mb-auto sm:h-fit sm:w-[min(36rem,calc(100vw-2rem))] sm:rounded-2xl sm:border sm:border-stone-200 sm:shadow-2xl dark:bg-stone-900 dark:text-stone-100 dark:backdrop:bg-stone-950/60 dark:sm:border-stone-700"
 >
   <div class="flex h-full flex-col sm:h-auto sm:max-h-[min(32rem,80dvh)]">
     <form
       id="search-form"
-      class="flex shrink-0 items-center gap-3 border-b border-stone-200 px-4 py-3"
+      class="flex shrink-0 items-center gap-3 border-b border-stone-200 px-4 py-3 dark:border-stone-800"
       novalidate
     >
       <svg
@@ -40,7 +40,7 @@
       <button
         type="button"
         id="search-close"
-        class="rounded-md p-1 text-stone-400 hover:text-stone-700"
+        class="rounded-md p-1 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200"
         aria-label="Close search"
       >
         <svg
@@ -67,7 +67,7 @@
     </div>
 
     <div
-      class="hidden shrink-0 items-center gap-4 border-t border-stone-200 px-4 py-2 text-xs text-stone-400 sm:flex"
+      class="hidden shrink-0 items-center gap-4 border-t border-stone-200 px-4 py-2 text-xs text-stone-400 sm:flex dark:border-stone-800"
     >
       <span><kbd class="font-sans">↑↓</kbd> navigate</span>
       <span><kbd class="font-sans">↵</kbd> open</span>
@@ -81,7 +81,18 @@
     overflow: hidden;
   }
 
+  #search-results :global([data-search-item][aria-current="true"]) {
+    background-color: var(--color-stone-100);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #search-results :global([data-search-item][aria-current="true"]) {
+      background-color: var(--color-stone-800);
+    }
+  }
+
   #search-results :global(mark) {
+    color: var(--color-stone-950);
     background-color: var(--color-foil-gold-light);
     border-radius: 0.125rem;
     padding-inline: 0.0625rem;
@@ -220,7 +231,6 @@
   function setActive(index: number) {
     activeIndex = index;
     items.forEach((item, i) => {
-      item.classList.toggle("bg-stone-100", i === index);
       if (i === index) item.setAttribute("aria-current", "true");
       else item.removeAttribute("aria-current");
     });
@@ -254,14 +264,14 @@
     const match = parseReference(query);
     if (!match) return "";
     if (!match.ok) {
-      return `<div class="flex items-center gap-3 px-3 py-2.5 text-sm text-amber-700">
+      return `<div class="flex items-center gap-3 px-3 py-2.5 text-sm text-amber-700 dark:text-amber-400">
         <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5m0 3v.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
         ${escapeHtml(match.error)}
       </div>`;
     }
     return `<a data-search-item href="${match.href}" class="flex items-center gap-3 rounded-lg px-3 py-2.5">
-      <svg class="size-4 shrink-0 text-cloth-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-3"/></svg>
-      <span class="text-sm text-stone-700">Go to <strong class="font-semibold text-stone-950">${escapeHtml(match.label)}</strong></span>
+      <svg class="size-4 shrink-0 text-cloth-green dark:text-cloth-green-pale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15A2.5 2.5 0 0 0 6.5 22H20v-3"/></svg>
+      <span class="text-sm text-stone-700 dark:text-stone-300">Go to <strong class="font-semibold text-stone-950 dark:text-stone-50">${escapeHtml(match.label)}</strong></span>
       <span class="ml-auto text-xs text-stone-400">↵</span>
     </a>`;
   }
@@ -270,12 +280,12 @@
     const url = cleanUrl(result.url);
     const title = result.meta.title ?? url;
     const section = result.meta.section
-      ? `<span class="font-normal text-stone-400"> — </span><span class="font-medium text-stone-700">${escapeHtml(result.meta.section)}</span>`
+      ? `<span class="font-normal text-stone-400"> — </span><span class="font-medium text-stone-700 dark:text-stone-300">${escapeHtml(result.meta.section)}</span>`
       : "";
     return `<li class="mt-1 first:mt-0">
       <a data-search-item href="${url}" class="block rounded-lg px-3 py-2.5">
         <span class="block text-sm font-semibold">${escapeHtml(title)}${section}</span>
-        <span class="search-excerpt mt-0.5 block text-sm leading-snug text-stone-500">${result.excerpt}</span>
+        <span class="search-excerpt mt-0.5 block text-sm leading-snug text-stone-500 dark:text-stone-400">${result.excerpt}</span>
       </a>
     </li>`;
   }

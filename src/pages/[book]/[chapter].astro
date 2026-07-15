@@ -108,7 +108,11 @@ const outlineSections = (
     <div class="hidden lg:block"></div>
     <div>
       <header class="mb-6">
-        <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>
+        <p
+          class="text-sm uppercase tracking-wide text-stone-500 dark:text-stone-400"
+        >
+          {bookName}
+        </p>
         <h1 class="mt-1 text-3xl font-semibold tracking-tight">
           {entry.data.title}
         </h1>
@@ -116,7 +120,7 @@ const outlineSections = (
 
       {
         entry.data.summary && (
-          <p class="mt-6 text-justify text-base leading-7 text-stone-700 italic">
+          <p class="mt-6 text-justify text-base leading-7 text-stone-700 italic dark:text-stone-300">
             {entry.data.summary}
           </p>
         )
@@ -141,7 +145,7 @@ const outlineSections = (
             class="sticky top-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
             data-section-outline
           >
-            <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
               Outline
             </p>
             <ol class="space-y-1">
@@ -153,21 +157,16 @@ const outlineSections = (
                 >
                   <a
                     href={`#${section.id}`}
-                    class:list={[
-                      "block border-l-2 py-2 pl-3 text-sm transition-colors hover:border-stone-300 hover:text-stone-950",
-                      index === 0
-                        ? "border-stone-950 bg-white text-stone-950"
-                        : "border-transparent text-stone-600",
-                    ]}
+                    class="block border-l-2 border-transparent py-2 pl-3 text-sm text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-950 dark:text-stone-400 dark:hover:border-stone-600 dark:hover:text-stone-50"
                     data-section-outline-link
                     data-section-id={section.id}
-                    aria-current={index === 0 ? "true" : undefined}
+                    aria-current={index === 0 ? "true" : "false"}
                   >
                     <span class="block font-medium leading-snug">
                       {section.title}
                     </span>
                     {section.reference && (
-                      <span class="mt-1 block text-xs leading-snug text-stone-500">
+                      <span class="mt-1 block text-xs leading-snug text-stone-500 dark:text-stone-400">
                         {section.reference}
                       </span>
                     )}
@@ -180,13 +179,13 @@ const outlineSections = (
                       inert
                     >
                       <div class="min-h-0 overflow-hidden">
-                        <ol class="space-y-1 border-l border-stone-200 py-1 pl-4">
+                        <ol class="space-y-1 border-l border-stone-200 py-1 pl-4 dark:border-stone-700">
                           {section.children.map((child) => (
                             <li>
                               <a
                                 href={`#${child.id}`}
                                 class:list={[
-                                  "block rounded-sm py-1 pr-2 text-xs leading-snug text-stone-500 transition-colors hover:text-stone-950",
+                                  "block rounded-sm py-1 pr-2 text-xs leading-snug text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-50",
                                   child.depth > 4 && "pl-3",
                                 ]}
                                 data-section-outline-child-link
@@ -214,7 +213,7 @@ const outlineSections = (
         data-pagefind-body
         data-search-split
         data-pagefind-meta={`title:${bookName} ${entry.data.chapter}`}
-        class="prose prose-stone max-w-none prose-h3:scroll-mt-8 prose-p:text-justify [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2"
+        class="prose prose-stone max-w-none prose-h3:scroll-mt-8 prose-p:text-justify dark:prose-invert [&_sup_a]:no-underline [&_section.footnotes]:mt-12 [&_section.footnotes]:border-t [&_section.footnotes]:border-stone-200 [&_section.footnotes]:pt-6 [&_section.footnotes]:text-sm [&_section.footnotes_p]:mt-2 dark:[&_section.footnotes]:border-stone-800"
       >
         <Content />
       </article>
@@ -237,7 +236,9 @@ const outlineSections = (
     const LINK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
     const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
-    const chapterArticle = document.querySelector("article[data-pagefind-body]");
+    const chapterArticle = document.querySelector(
+      "article[data-pagefind-body]",
+    );
     const anchorHeadings =
       chapterArticle?.querySelectorAll("h2[id], h3[id], h4[id], h5[id]") ?? [];
     for (const heading of anchorHeadings) {
@@ -274,14 +275,6 @@ const outlineSections = (
 
     if (outline && links.length > 0) {
       const outlineElement = outline;
-      const activeClasses = ["border-stone-950", "bg-white", "text-stone-950"];
-      const inactiveClasses = ["border-transparent", "text-stone-600"];
-      const childActiveClasses = [
-        "bg-stone-100",
-        "font-medium",
-        "text-stone-950",
-      ];
-      const childInactiveClasses = ["text-stone-500"];
       const headings = links
         .map((link) => {
           const sectionId = link.dataset.sectionId;
@@ -303,11 +296,6 @@ const outlineSections = (
         for (const link of links) {
           const isActive = link.dataset.sectionId === sectionId;
           link.setAttribute("aria-current", isActive ? "true" : "false");
-          link.classList.toggle(activeClasses[0], isActive);
-          link.classList.toggle(activeClasses[1], isActive);
-          link.classList.toggle(activeClasses[2], isActive);
-          link.classList.toggle(inactiveClasses[0], !isActive);
-          link.classList.toggle(inactiveClasses[1], !isActive);
         }
 
         const items = outlineElement.querySelectorAll(
@@ -338,12 +326,6 @@ const outlineSections = (
         for (const link of childLinks) {
           const isActive = link.dataset.sectionId === childId;
           link.setAttribute("aria-current", isActive ? "true" : "false");
-          for (const className of childActiveClasses) {
-            link.classList.toggle(className, isActive);
-          }
-          for (const className of childInactiveClasses) {
-            link.classList.toggle(className, !isActive);
-          }
         }
       }
 

@@ -83,27 +83,34 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
     </div>
   </section>
 
-  <section class="border-b border-stone-200 bg-stone-50">
+  <section
+    class="border-b border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-950"
+  >
     <figure class="mx-auto max-w-3xl px-6 py-16 text-center">
-      <blockquote class="font-serif text-xl italic text-stone-800">
+      <blockquote
+        class="font-serif text-xl italic text-stone-800 dark:text-stone-200"
+      >
         "It is a commentary such as Luther would have written, had he lived in
         America to-day, a commentary of the Bible and for the Bible. … It is a
         popular commentary in the truest sense of the term; a commentary for the
         people, and offering to the people nothing but unalloyed exposition of
         the Bible."
       </blockquote>
-      <figcaption class="mt-4 text-sm text-stone-500">
+      <figcaption class="mt-4 text-sm text-stone-500 dark:text-stone-400">
         John Theodore Mueller, 1921
       </figcaption>
     </figure>
   </section>
 
   <main class="mx-auto max-w-6xl px-6">
-    <section class="border-b border-stone-200 py-16">
+    <section class="border-b border-stone-200 py-16 dark:border-stone-800">
       <h2 class="text-2xl font-semibold tracking-tight">Read the commentary</h2>
-      <p class="mt-2 text-stone-600">
+      <p class="mt-2 text-stone-600 dark:text-stone-400">
         All 66 books, chapter by chapter.{" "}
-        <a href="/bible" class="text-cloth-green underline underline-offset-4">
+        <a
+          href="/bible"
+          class="text-cloth-green underline underline-offset-4 dark:text-cloth-green-pale"
+        >
           Browse the full table of contents →
         </a>
       </p>
@@ -111,7 +118,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
         {
           testaments.map((testament) => (
             <div>
-              <h3 class="text-sm font-semibold tracking-wide text-stone-500 uppercase">
+              <h3 class="text-sm font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400">
                 {testament.label}
               </h3>
               <ul class="mt-3 columns-2 gap-6 text-sm sm:columns-3">
@@ -122,7 +129,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
                         book.slug,
                         firstChapter.get(book.bookCode) ?? 1,
                       )}
-                      class="text-stone-700 hover:text-stone-950 hover:underline"
+                      class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
                     >
                       {book.book}
                     </a>
@@ -138,7 +145,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
     <div class="grid gap-x-16 md:grid-cols-2">
       <section class="py-16">
         <h2 class="text-2xl font-semibold tracking-tight">About the work</h2>
-        <div class="mt-4 space-y-4 text-stone-700">
+        <div class="mt-4 space-y-4 text-stone-700 dark:text-stone-300">
           <p>
             Paul E. Kretzmann wrote the Popular Commentary of the Bible to put
             sound, readable exposition of every chapter of Scripture into the
@@ -156,11 +163,11 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
 
       <section class="py-16">
         <h2 class="text-2xl font-semibold tracking-tight">Articles</h2>
-        <p class="mt-2 text-stone-600">
+        <p class="mt-2 text-stone-600 dark:text-stone-400">
           Topical essays from the commentary.{" "}
           <a
             href="/articles"
-            class="text-cloth-green underline underline-offset-4"
+            class="text-cloth-green underline underline-offset-4 dark:text-cloth-green-pale"
           >
             All articles →
           </a>
@@ -171,11 +178,11 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
               <li>
                 <a
                   href={articleHref(articleSlug(article))}
-                  class="text-stone-800 hover:text-stone-950 hover:underline"
+                  class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
                 >
                   {article.data.title}
                 </a>
-                <span class="block text-sm text-stone-500">
+                <span class="block text-sm text-stone-500 dark:text-stone-400">
                   {article.data.book}
                 </span>
               </li>

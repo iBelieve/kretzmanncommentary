@@ -17,33 +17,33 @@ const { bookSlug, prevChapter, nextChapter, prevBook, nextBook } = Astro.props;
 ---
 
 <nav
-  class="flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm"
+  class="flex items-center justify-between gap-4 border-y border-stone-200 py-3 text-sm dark:border-stone-800"
 >
   <div class="min-w-0 flex-1 text-left">
     {
       prevChapter !== undefined ? (
         <a
           href={chapterHref(bookSlug, prevChapter)}
-          class="text-stone-700 hover:text-stone-950 hover:underline"
+          class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
         >
           ← Chapter {prevChapter}
         </a>
       ) : prevBook ? (
         <a
           href={chapterHref(prevBook.book.slug, prevBook.chapter)}
-          class="text-stone-700 hover:text-stone-950 hover:underline"
+          class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
         >
           ← {prevBook.book.book} {prevBook.chapter}
         </a>
       ) : (
-        <span class="text-stone-400">← Chapter</span>
+        <span class="text-stone-400 dark:text-stone-600">← Chapter</span>
       )
     }
   </div>
   <div class="flex-shrink-0 text-center">
     <a
       href={bookHref(bookSlug)}
-      class="text-stone-700 hover:text-stone-950 hover:underline"
+      class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
     >
       Introduction
     </a>
@@ -53,19 +53,19 @@ const { bookSlug, prevChapter, nextChapter, prevBook, nextBook } = Astro.props;
       nextChapter !== undefined ? (
         <a
           href={chapterHref(bookSlug, nextChapter)}
-          class="text-stone-700 hover:text-stone-950 hover:underline"
+          class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
         >
           Chapter {nextChapter} →
         </a>
       ) : nextBook ? (
         <a
           href={chapterHref(nextBook.book.slug, nextBook.chapter)}
-          class="text-stone-700 hover:text-stone-950 hover:underline"
+          class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
         >
           {nextBook.book.book} {nextBook.chapter} →
         </a>
       ) : (
-        <span class="text-stone-400">Chapter →</span>
+        <span class="text-stone-400 dark:text-stone-600">Chapter →</span>
       )
     }
   </div>
