@@ -30,7 +30,10 @@ const firstChapter = chapters[0]?.data.chapter;
 const { Content } = await render(intro);
 ---
 
-<BaseLayout title={`${bookName} Introduction — Kretzmann's Popular Commentary`}>
+<BaseLayout
+  title={`${bookName} Introduction — Kretzmann's Popular Commentary`}
+  description={`Introduction to ${bookName} from Kretzmann's Popular Commentary of the Bible — the classic 1921 Lutheran commentary, free to read online.`}
+>
   <main class="mx-auto max-w-3xl px-6 py-12">
     <header class="mb-8">
       <p class="text-sm uppercase tracking-wide text-stone-500">{bookName}</p>

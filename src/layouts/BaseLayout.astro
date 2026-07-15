@@ -27,6 +27,10 @@ const navItems = [
 ];
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+const ogImage = Astro.site
+  ? new URL("/og-image.png", Astro.site).href
+  : undefined;
 
 function isActive(href: string, match: "exact" | "prefix"): boolean {
   if (match === "exact") return path === href;
@@ -44,6 +48,14 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content="Kretzmann's Popular Commentary" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
     <!-- Privacy-friendly analytics by Plausible -->
     <script

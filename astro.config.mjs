@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
 import satteriBibleVerses from "./src/lib/satteri-bible-verses.mjs";
@@ -51,8 +52,9 @@ function pagefind() {
 }
 
 export default defineConfig({
+  site: "https://kretzmanncommentary.org",
   trailingSlash: "never",
-  integrations: [pagefind()],
+  integrations: [pagefind(), sitemap()],
   markdown: {
     processor: satteri({
       mdastPlugins: [satteriBibleVerses()],

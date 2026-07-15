@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kretzmanncommentary.org/sitemap-index.xml
