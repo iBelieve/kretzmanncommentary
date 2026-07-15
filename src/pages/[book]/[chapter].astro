@@ -2,7 +2,12 @@
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ChapterNav from "../../components/ChapterNav.astro";
-import { getBooks, getChapters, getChapter } from "../../lib/commentary";
+import {
+  getAdjacentBookChapter,
+  getBooks,
+  getChapters,
+  getChapter,
+} from "../../lib/commentary";
 
 export async function getStaticPaths() {
   const books = await getBooks();
@@ -33,6 +38,8 @@ const { Content, headings } = await render(entry);
 
 const prevChapter = prev?.data.chapter;
 const nextChapter = next?.data.chapter;
+const prevBook = prev ? undefined : await getAdjacentBookChapter(slug!, -1);
+const nextBook = next ? undefined : await getAdjacentBookChapter(slug!, 1);
 
 const sectionHeadings = headings.filter((heading) => heading.depth === 3);
 const sectionHeadingSlugs = new Set(
@@ -120,6 +127,8 @@ const outlineSections = (
           bookSlug={slug!}
           prevChapter={prevChapter}
           nextChapter={nextChapter}
+          prevBook={prevBook}
+          nextBook={nextBook}
         />
       </div>
     </div>
@@ -215,6 +224,8 @@ const outlineSections = (
           bookSlug={slug!}
           prevChapter={prevChapter}
           nextChapter={nextChapter}
+          prevBook={prevBook}
+          nextBook={nextBook}
         />
       </div>
     </div>

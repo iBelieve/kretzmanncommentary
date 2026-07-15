@@ -88,6 +88,30 @@ export async function getChapter(
   };
 }
 
+export type AdjacentBookChapter = {
+  book: BookRecord;
+  chapter: number;
+};
+
+/**
+ * The chapter a reader lands on when crossing a book boundary: the first
+ * chapter of the following book, or the last chapter of the preceding one.
+ */
+export async function getAdjacentBookChapter(
+  slug: string,
+  direction: -1 | 1,
+): Promise<AdjacentBookChapter | undefined> {
+  const books = await getBooks();
+  const idx = books.findIndex((b) => b.slug === slug.toLowerCase());
+  if (idx === -1) return undefined;
+  const neighbor = books[idx + direction];
+  if (!neighbor) return undefined;
+  const chapters = await getChapters(neighbor.slug);
+  const entry = direction === 1 ? chapters[0] : chapters[chapters.length - 1];
+  if (!entry) return undefined;
+  return { book: neighbor, chapter: entry.data.chapter };
+}
+
 export async function getArticles(): Promise<ArticleGroup[]> {
   const articles = await getCollection("articles");
   const books = await getBooks();
