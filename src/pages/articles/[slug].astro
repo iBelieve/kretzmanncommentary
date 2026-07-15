@@ -25,13 +25,23 @@ if (!entry) {
 const { Content } = await render(entry);
 const bookName = entry.data.book;
 const bookHrefValue = bookHref(makeBookSlug(bookName));
+
+// The tabellary harmony renders as a wide table (see
+// satteri-gospel-harmony.mjs), so its whole page — title, table,
+// footnotes — gets the navbar's max-w-6xl instead of the reading column.
+const wide = slug === "a-tabellary-harmony-of-the-gospel-story";
 ---
 
 <BaseLayout
   title={`${entry.data.title} — Kretzmann's Popular Commentary`}
   description={`${entry.data.title} — a topical article from Kretzmann's Popular Commentary of the Bible (${bookName}).`}
 >
-  <main class="mx-auto max-w-3xl px-6 py-12">
+  <main
+    class:list={[
+      "mx-auto w-full px-6 py-12",
+      wide ? "max-w-6xl" : "max-w-3xl",
+    ]}
+  >
     <header class="mb-8">
       <p
         class="text-sm uppercase tracking-wide text-stone-500 dark:text-stone-400"

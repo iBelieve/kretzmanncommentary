@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
 import satteriBibleVerses from "./src/lib/satteri-bible-verses.mjs";
+import satteriGospelHarmony from "./src/lib/satteri-gospel-harmony.mjs";
 import { buildSearchIndex } from "./scripts/build-search-index.mjs";
 
 const PAGEFIND_CONTENT_TYPES = {
@@ -57,7 +58,7 @@ export default defineConfig({
   integrations: [pagefind(), sitemap()],
   markdown: {
     processor: satteri({
-      mdastPlugins: [satteriBibleVerses()],
+      mdastPlugins: [satteriBibleVerses(), satteriGospelHarmony()],
     }),
   },
   vite: {

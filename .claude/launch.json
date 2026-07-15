@@ -4,8 +4,11 @@
     {
       "name": "dev",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev"],
-      "port": 4321
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 4321,
+      "autoPort": true
     }
   ]
 }
