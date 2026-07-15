@@ -232,6 +232,38 @@ const outlineSections = (
   </main>
 
   <script>
+    // Hover affordance for deep links: a small anchor on every section
+    // heading that copies the heading's URL to the clipboard.
+    const LINK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+    const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+
+    const chapterArticle = document.querySelector("article[data-pagefind-body]");
+    const anchorHeadings =
+      chapterArticle?.querySelectorAll("h2[id], h3[id], h4[id], h5[id]") ?? [];
+    for (const heading of anchorHeadings) {
+      const anchor = document.createElement("a");
+      anchor.href = `#${heading.id}`;
+      anchor.className = "heading-anchor";
+      anchor.setAttribute("aria-label", "Copy link to this section");
+      anchor.innerHTML = LINK_ICON;
+      let resetTimer: number | undefined;
+      anchor.addEventListener("click", (event) => {
+        event.preventDefault();
+        const url = new URL(anchor.getAttribute("href")!, location.href).href;
+        navigator.clipboard.writeText(url).then(() => {
+          history.replaceState(null, "", `#${heading.id}`);
+          anchor.innerHTML = CHECK_ICON;
+          anchor.classList.add("heading-anchor-copied");
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            anchor.innerHTML = LINK_ICON;
+            anchor.classList.remove("heading-anchor-copied");
+          }, 1500);
+        });
+      });
+      heading.appendChild(anchor);
+    }
+
     const outline = document.querySelector("[data-section-outline]");
     const links = Array.from(
       document.querySelectorAll("[data-section-outline-link]"),

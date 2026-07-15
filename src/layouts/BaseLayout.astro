@@ -228,7 +228,7 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
       const navPanel = document.getElementById("mobile-nav");
       if (navToggle && navPanel) {
         navToggle.addEventListener("click", () => {
-          const open = navPanel.hidden;
+          const open = Boolean(navPanel.hidden);
           navPanel.hidden = !open;
           navToggle.setAttribute("aria-expanded", String(open));
           navToggle

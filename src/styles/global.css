@@ -58,6 +58,32 @@
   @apply -mx-1 rounded-sm bg-foil-gold px-1 text-white;
 }
 
+.prose .heading-anchor {
+  @apply ml-2 inline-flex align-baseline text-stone-400 no-underline transition-opacity hover:text-stone-700;
+}
+
+.prose .heading-anchor svg {
+  @apply size-[0.8em];
+}
+
+.prose .heading-anchor-copied {
+  @apply text-cloth-green hover:text-cloth-green;
+}
+
+/* Only hide the anchor behind hover where hovering exists; on touch
+   screens keep it visible so the affordance is reachable at all. */
+@media (hover: hover) {
+  .prose .heading-anchor {
+    @apply opacity-0;
+  }
+
+  .prose :where(h2, h3, h4, h5):hover .heading-anchor,
+  .prose .heading-anchor:focus-visible,
+  .prose .heading-anchor-copied {
+    @apply opacity-100;
+  }
+}
+
 .prose blockquote {
   @apply my-4 border-l-4 border-[#b8652d] rounded-r-2xl bg-[#f8efe3]/80 px-4 py-3 font-sans font-normal italic;
 }
