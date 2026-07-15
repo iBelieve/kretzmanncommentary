@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LutherRose from "../assets/Lutherrose.svg";
+---
+
+<BaseLayout title="Page Not Found — Kretzmann's Popular Commentary">
+  <main
+    class="mx-auto flex max-w-3xl flex-col items-center px-6 py-20 text-center"
+  >
+    <LutherRose class="size-20 opacity-90" />
+    <h1 class="mt-8 text-3xl font-semibold tracking-tight">Page not found</h1>
+    <p class="mt-3 max-w-md text-stone-600">
+      There is no page at this address. Try searching for the passage or topic
+      you are looking for.
+    </p>
+    <button
+      type="button"
+      data-search-open
+      class="mt-8 flex w-full max-w-sm cursor-text items-center gap-3 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-left text-stone-400 shadow-sm hover:bg-stone-50"
+    >
+      <svg
+        class="size-4 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <span>Search — or a reference like “Matt 5:9”</span>
+    </button>
+    <p class="mt-8 text-sm text-stone-600">
+      Or browse the{" "}
+      <a href="/bible" class="text-cloth-green underline underline-offset-4"
+        >table of contents</a
+      >{" "}
+      or return to the{" "}
+      <a href="/" class="text-cloth-green underline underline-offset-4"
+        >home page</a
+      >.
+    </p>
+  </main>
+</BaseLayout>
