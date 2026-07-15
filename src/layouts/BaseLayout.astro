@@ -64,38 +64,40 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
   </head>
   <body class="flex min-h-dvh flex-col bg-white text-stone-950 antialiased">
     <header class="bg-cloth-radial text-white">
-      <nav class="mx-auto flex max-w-6xl items-center gap-6 px-6 py-4 text-sm">
-        {
-          showBrand && (
-            <a
-              href="/"
-              class="font-gotisch text-2xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80"
-            >
-              Kretzmann's Popular Commentary
-            </a>
-          )
-        }
-        <ul class="ml-auto flex items-center gap-5">
+      <nav class="mx-auto max-w-6xl px-6 text-sm">
+        <div class="flex items-center gap-4 py-4 lg:gap-6">
           {
-            navItems.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class:list={[
-                    "text-white decoration-2 underline-offset-6 hover:underline",
-                    isActive(item.href, item.match) && "underline",
-                  ]}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
+            showBrand && (
+              <a
+                href="/"
+                class="font-gotisch text-xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80 sm:text-2xl"
+              >
+                Kretzmann's Popular Commentary
+              </a>
+            )
           }
-          <li>
+          <div class="ml-auto flex items-center gap-3 lg:gap-5">
+            <ul class="hidden items-center gap-5 lg:flex">
+              {
+                navItems.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class:list={[
+                        "text-white decoration-2 underline-offset-6 hover:underline",
+                        isActive(item.href, item.match) && "underline",
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
             <button
               type="button"
               data-search-open
-              class="flex cursor-pointer items-center gap-2 rounded-full border border-white/30 px-3 py-1.5 text-white/90 hover:bg-white/10 hover:text-white"
+              class="flex cursor-pointer items-center gap-2 rounded-full border border-white/30 p-2 text-white/90 hover:bg-white/10 hover:text-white sm:px-3 sm:py-1.5"
             >
               <svg
                 class="size-3.5"
@@ -109,7 +111,8 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="m20 20-3.5-3.5"></path>
               </svg>
-              <span>Search</span>
+              <span class="hidden sm:inline">Search</span>
+              <span class="sr-only sm:hidden">Search</span>
               <kbd
                 data-search-kbd
                 class="hidden rounded border border-white/25 px-1 py-0.5 font-sans text-[10px] leading-none text-white/70 md:inline"
@@ -117,8 +120,60 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
                 ⌘K
               </kbd>
             </button>
-          </li>
-        </ul>
+            <button
+              type="button"
+              data-nav-toggle
+              aria-expanded="false"
+              aria-controls="mobile-nav"
+              class="-mr-2 cursor-pointer rounded-md p-2 text-white/90 hover:bg-white/10 hover:text-white lg:hidden"
+            >
+              <span class="sr-only">Menu</span>
+              <svg
+                data-nav-icon-open
+                class="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+              <svg
+                data-nav-icon-close
+                class="hidden size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="mobile-nav" hidden class="lg:hidden">
+          <ul class="flex flex-col border-t border-white/15 py-3">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={[
+                      "block rounded-md px-2 py-2.5 text-base text-white decoration-2 underline-offset-6 hover:bg-white/10",
+                      isActive(item.href, item.match) && "underline",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </nav>
       <slot name="hero" />
     </header>
@@ -153,5 +208,22 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
       </div>
     </footer>
     <SearchModal />
+    <script>
+      const navToggle = document.querySelector("[data-nav-toggle]");
+      const navPanel = document.getElementById("mobile-nav");
+      if (navToggle && navPanel) {
+        navToggle.addEventListener("click", () => {
+          const open = navPanel.hidden;
+          navPanel.hidden = !open;
+          navToggle.setAttribute("aria-expanded", String(open));
+          navToggle
+            .querySelector("[data-nav-icon-open]")
+            ?.classList.toggle("hidden", open);
+          navToggle
+            .querySelector("[data-nav-icon-close]")
+            ?.classList.toggle("hidden", !open);
+        });
+      }
+    </script>
   </body>
 </html>
