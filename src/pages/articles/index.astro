@@ -25,50 +25,44 @@ const groups = await getArticles();
 
     <div class="space-y-10">
       <section>
-        <h2
-          class="border-b border-stone-200 pb-2 text-xl font-semibold dark:border-stone-800"
-        >
+        <h2 class="border-b border-stone-200 pb-2 text-xl font-semibold dark:border-stone-800">
           Front matter
         </h2>
         <ul class="mt-4 space-y-2">
-          {
-            FRONT_PAGES.map((page) => (
-              <li>
-                <a
-                  href={page.href}
-                  class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
-                >
-                  {page.title}
-                </a>
-              </li>
-            ))
-          }
+          {FRONT_PAGES.map((page) => (
+            <li>
+              <a
+                href={page.href}
+                class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
+              >
+                {page.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
 
-      {
-        groups.map((group) => (
-          <section>
-            <h2 class="border-b border-stone-200 pb-2 text-xl font-semibold dark:border-stone-800">
-              <a href={bookHref(group.bookSlug)} class="hover:underline">
-                {group.label}
-              </a>
-            </h2>
-            <ul class="mt-4 space-y-2">
-              {group.articles.map((article) => (
-                <li>
-                  <a
-                    href={articleHref(articleSlug(article))}
-                    class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
-                  >
-                    {article.data.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
+      {groups.map((group) => (
+        <section>
+          <h2 class="border-b border-stone-200 pb-2 text-xl font-semibold dark:border-stone-800">
+            <a href={bookHref(group.bookSlug)} class="hover:underline">
+              {group.label}
+            </a>
+          </h2>
+          <ul class="mt-4 space-y-2">
+            {group.articles.map((article) => (
+              <li>
+                <a
+                  href={articleHref(articleSlug(article))}
+                  class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
+                >
+                  {article.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </main>
 </BaseLayout>

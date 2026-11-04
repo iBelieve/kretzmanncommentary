@@ -78,39 +78,33 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
       plausible.init();
     </script>
   </head>
-  <body
-    class="flex min-h-dvh flex-col bg-white text-stone-950 antialiased dark:bg-stone-900 dark:text-stone-100"
-  >
+  <body class="flex min-h-dvh flex-col bg-white text-stone-950 antialiased dark:bg-stone-900 dark:text-stone-100">
     <header class="bg-cloth-radial text-white">
       <nav class="mx-auto max-w-6xl px-6 text-sm">
         <div class="flex items-center gap-4 py-4 lg:gap-6">
-          {
-            showBrand && (
-              <a
-                href="/"
-                class="font-gotisch text-xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80 sm:text-2xl"
-              >
-                Kretzmann's Popular Commentary
-              </a>
-            )
-          }
+          {showBrand && (
+            <a
+              href="/"
+              class="font-gotisch text-xl leading-none font-medium text-foil-gold-light hover:text-foil-gold-light/80 sm:text-2xl"
+            >
+              Kretzmann's Popular Commentary
+            </a>
+          )}
           <div class="ml-auto flex items-center gap-3 lg:gap-5">
             <ul class="hidden items-center gap-5 lg:flex">
-              {
-                navItems.map((item) => (
-                  <li>
-                    <a
-                      href={item.href}
-                      class:list={[
-                        "text-white decoration-2 underline-offset-6 hover:underline",
-                        isActive(item.href, item.match) && "underline",
-                      ]}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))
-              }
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class:list={[
+                      "text-white decoration-2 underline-offset-6 hover:underline",
+                      isActive(item.href, item.match) && "underline",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
             <button
               type="button"
@@ -175,21 +169,19 @@ function isActive(href: string, match: "exact" | "prefix"): boolean {
         </div>
         <div id="mobile-nav" hidden class="lg:hidden">
           <ul class="flex flex-col border-t border-white/15 py-3">
-            {
-              navItems.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class:list={[
-                      "block rounded-md px-2 py-2.5 text-base text-white decoration-2 underline-offset-6 hover:bg-white/10",
-                      isActive(item.href, item.match) && "underline",
-                    ]}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    "block rounded-md px-2 py-2.5 text-base text-white decoration-2 underline-offset-6 hover:bg-white/10",
+                    isActive(item.href, item.match) && "underline",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </nav>
