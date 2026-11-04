@@ -43,13 +43,9 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
   showBrand={false}
 >
   <section slot="hero">
-    <div
-      class="mx-auto flex max-w-6xl flex-col items-center px-6 pt-16 pb-20 text-center md:pt-20 md:pb-24"
-    >
+    <div class="mx-auto flex max-w-6xl flex-col items-center px-6 pt-16 pb-20 text-center md:pt-20 md:pb-24">
       <LutherRose class="mb-8 size-32" />
-      <h1
-        class="font-gotisch text-5xl font-medium text-foil-gold-light md:text-6xl"
-      >
+      <h1 class="font-gotisch text-5xl font-medium text-foil-gold-light md:text-6xl">
         Popular Commentary of the Bible
       </h1>
       <p class="mt-3 font-serif text-2xl">By Paul E. Kretzmann</p>
@@ -83,13 +79,9 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
     </div>
   </section>
 
-  <section
-    class="border-b border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-950"
-  >
+  <section class="border-b border-stone-200 bg-stone-50 dark:border-stone-800 dark:bg-stone-950">
     <figure class="mx-auto max-w-3xl px-6 py-16 text-center">
-      <blockquote
-        class="font-serif text-xl italic text-stone-800 dark:text-stone-200"
-      >
+      <blockquote class="font-serif text-xl italic text-stone-800 dark:text-stone-200">
         "It is a commentary such as Luther would have written, had he lived in
         America to-day, a commentary of the Bible and for the Bible. … It is a
         popular commentary in the truest sense of the term; a commentary for the
@@ -115,30 +107,28 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
         </a>
       </p>
       <div class="mt-8 grid gap-10 md:grid-cols-2">
-        {
-          testaments.map((testament) => (
-            <div>
-              <h3 class="text-sm font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400">
-                {testament.label}
-              </h3>
-              <ul class="mt-3 columns-2 gap-6 text-sm sm:columns-3">
-                {testament.list.map((book) => (
-                  <li class="mb-1.5">
-                    <a
-                      href={chapterHref(
-                        book.slug,
-                        firstChapter.get(book.bookCode) ?? 1,
-                      )}
-                      class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
-                    >
-                      {book.book}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+        {testaments.map((testament) => (
+          <div>
+            <h3 class="text-sm font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400">
+              {testament.label}
+            </h3>
+            <ul class="mt-3 columns-2 gap-6 text-sm sm:columns-3">
+              {testament.list.map((book) => (
+                <li class="mb-1.5">
+                  <a
+                    href={chapterHref(
+                      book.slug,
+                      firstChapter.get(book.bookCode) ?? 1,
+                    )}
+                    class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
+                  >
+                    {book.book}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -173,21 +163,19 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
           </a>
         </p>
         <ul class="mt-4 space-y-3">
-          {
-            featuredArticles.map((article) => (
-              <li>
-                <a
-                  href={articleHref(articleSlug(article))}
-                  class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
-                >
-                  {article.data.title}
-                </a>
-                <span class="block text-sm text-stone-500 dark:text-stone-400">
-                  {article.data.book}
-                </span>
-              </li>
-            ))
-          }
+          {featuredArticles.map((article) => (
+            <li>
+              <a
+                href={articleHref(articleSlug(article))}
+                class="text-stone-800 hover:text-stone-950 hover:underline dark:text-stone-200 dark:hover:text-white"
+              >
+                {article.data.title}
+              </a>
+              <span class="block text-sm text-stone-500 dark:text-stone-400">
+                {article.data.book}
+              </span>
+            </li>
+          ))}
         </ul>
       </section>
     </div>

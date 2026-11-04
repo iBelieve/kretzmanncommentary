@@ -102,15 +102,11 @@ const outlineSections = (
   title={`${bookName} ${entry.data.chapter} — Kretzmann's Popular Commentary`}
   description={entry.data.summary}
 >
-  <main
-    class="mx-auto grid max-w-6xl grid-cols-1 gap-y-8 px-6 py-12 lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-x-12 xl:grid-cols-[18rem_minmax(0,48rem)] xl:gap-x-14"
-  >
+  <main class="mx-auto grid max-w-6xl grid-cols-1 gap-y-8 px-6 py-12 lg:grid-cols-[16rem_minmax(0,48rem)] lg:gap-x-12 xl:grid-cols-[18rem_minmax(0,48rem)] xl:gap-x-14">
     <div class="hidden lg:block"></div>
     <div>
       <header class="mb-6">
-        <p
-          class="text-sm uppercase tracking-wide text-stone-500 dark:text-stone-400"
-        >
+        <p class="text-sm uppercase tracking-wide text-stone-500 dark:text-stone-400">
           {bookName}
         </p>
         <h1 class="mt-1 text-3xl font-semibold tracking-tight">
@@ -118,13 +114,11 @@ const outlineSections = (
         </h1>
       </header>
 
-      {
-        entry.data.summary && (
-          <p class="mt-6 text-justify text-base leading-7 text-stone-700 italic dark:text-stone-300">
-            {entry.data.summary}
-          </p>
-        )
-      }
+      {entry.data.summary && (
+        <p class="mt-6 text-justify text-base leading-7 text-stone-700 italic dark:text-stone-300">
+          {entry.data.summary}
+        </p>
+      )}
 
       <div class="mt-6">
         <ChapterNav
@@ -138,74 +132,72 @@ const outlineSections = (
     </div>
 
     <aside class="hidden lg:block">
-      {
-        outlineSections.length > 0 && (
-          <nav
-            aria-label="Chapter sections"
-            class="sticky top-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
-            data-section-outline
-          >
-            <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
-              Outline
-            </p>
-            <ol class="space-y-1">
-              {outlineSections.map((section, index) => (
-                <li
-                  data-section-outline-item
+      {outlineSections.length > 0 && (
+        <nav
+          aria-label="Chapter sections"
+          class="sticky top-8 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2"
+          data-section-outline
+        >
+          <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+            Outline
+          </p>
+          <ol class="space-y-1">
+            {outlineSections.map((section, index) => (
+              <li
+                data-section-outline-item
+                data-section-id={section.id}
+                class="rounded-sm"
+              >
+                <a
+                  href={`#${section.id}`}
+                  class="block border-l-2 border-transparent py-2 pl-3 text-sm text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-950 dark:text-stone-400 dark:hover:border-stone-600 dark:hover:text-stone-50"
+                  data-section-outline-link
                   data-section-id={section.id}
-                  class="rounded-sm"
+                  aria-current={index === 0 ? "true" : "false"}
                 >
-                  <a
-                    href={`#${section.id}`}
-                    class="block border-l-2 border-transparent py-2 pl-3 text-sm text-stone-600 transition-colors hover:border-stone-300 hover:text-stone-950 dark:text-stone-400 dark:hover:border-stone-600 dark:hover:text-stone-50"
-                    data-section-outline-link
-                    data-section-id={section.id}
-                    aria-current={index === 0 ? "true" : "false"}
-                  >
-                    <span class="block font-medium leading-snug">
-                      {section.title}
+                  <span class="block font-medium leading-snug">
+                    {section.title}
+                  </span>
+                  {section.reference && (
+                    <span class="mt-1 block text-xs leading-snug text-stone-500 dark:text-stone-400">
+                      {section.reference}
                     </span>
-                    {section.reference && (
-                      <span class="mt-1 block text-xs leading-snug text-stone-500 dark:text-stone-400">
-                        {section.reference}
-                      </span>
-                    )}
-                  </a>
-                  {section.children.length > 0 && (
-                    <div
-                      class="section-outline-children overflow-hidden"
-                      data-section-outline-children
-                      aria-hidden="true"
-                      inert
-                    >
-                      <div class="min-h-0 overflow-hidden">
-                        <ol class="space-y-1 border-l border-stone-200 py-1 pl-4 dark:border-stone-700">
-                          {section.children.map((child) => (
-                            <li>
-                              <a
-                                href={`#${child.id}`}
-                                class:list={[
-                                  "block rounded-sm py-1 pr-2 text-xs leading-snug text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-50",
-                                  child.depth > 4 && "pl-3",
-                                ]}
-                                data-section-outline-child-link
-                                data-section-id={child.id}
-                                data-parent-section-id={section.id}
-                              >
-                                {child.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    </div>
                   )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )
-      }
+                </a>
+                {section.children.length > 0 && (
+                  <div
+                    class="section-outline-children overflow-hidden"
+                    data-section-outline-children
+                    aria-hidden="true"
+                    inert
+                  >
+                    <div class="min-h-0 overflow-hidden">
+                      <ol class="space-y-1 border-l border-stone-200 py-1 pl-4 dark:border-stone-700">
+                        {section.children.map((child) => (
+                          <li>
+                            <a
+                              href={`#${child.id}`}
+                              class:list={[
+                                "block rounded-sm py-1 pr-2 text-xs leading-snug text-stone-500 transition-colors hover:text-stone-950 dark:text-stone-400 dark:hover:text-stone-50",
+                                child.depth > 4 && "pl-3",
+                              ]}
+                              data-section-outline-child-link
+                              data-section-id={child.id}
+                              data-parent-section-id={section.id}
+                            >
+                              {child.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
     </aside>
 
     <div>
