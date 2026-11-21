@@ -71,9 +71,9 @@ export default function satteriGospelHarmony() {
       const state = ctx.data.gospelHarmony;
       if (!state || state.rows.length === 0) return;
       ctx.insertBefore(node, [
-        { rawHtml: '<div class="gospel-harmony">' },
+        { raw: '<div class="gospel-harmony">', mdxExpressions: false },
         buildTable(state),
-        { rawHtml: "</div>" },
+        { raw: "</div>", mdxExpressions: false },
       ]);
       for (const paragraph of state.paragraphs) ctx.removeNode(paragraph);
       state.rows = [];

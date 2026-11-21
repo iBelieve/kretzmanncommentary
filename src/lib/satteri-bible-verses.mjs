@@ -15,7 +15,7 @@ export default function satteriBibleVerses() {
       if (!node.value.includes('class="bible"')) return;
       // ctx.data is per-document, so verse ids stay unique per page.
       ctx.data.bibleVerseIds ??= new Set();
-      ctx.setProperty(
+      ctx.setField(
         node,
         "value",
         transform(node.value, ctx.data.bibleVerseIds),
