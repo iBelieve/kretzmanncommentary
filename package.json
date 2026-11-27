@@ -19,19 +19,19 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-satteri": "^0.4.9",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/markdown-satteri": "^0.4.10",
+    "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
-    "astro": "^7.4.11",
+    "astro": "^7.4.13",
     "node-html-parser": "^9.0.7",
     "pagefind": "^1.6.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "wrangler": "^4.161.0",
+    "wrangler": "^4.165.0",
     "yaml": "^2.9.1"
   },
   "dependencies": {
