@@ -7,6 +7,7 @@ import {
   getBooks,
   getChapters,
   getChapter,
+  smartDashes,
 } from "../../lib/commentary";
 
 export async function getStaticPaths() {
@@ -83,14 +84,19 @@ const outlineSections = (
       : [];
 
     return {
-      title: typeof section?.title === "string" ? section.title : "",
+      title:
+        typeof section?.title === "string" ? smartDashes(section.title) : "",
       reference:
-        typeof section?.reference === "string" ? section.reference : "",
+        typeof section?.reference === "string"
+          ? smartDashes(section.reference)
+          : "",
       id,
       children: id
         ? (nestedHeadingsBySection.get(id) ?? []).map((child, childIndex) => ({
             ...child,
-            title: stripTrailingColon(childTitles[childIndex] ?? child.title),
+            title: stripTrailingColon(
+              smartDashes(childTitles[childIndex] ?? child.title),
+            ),
           }))
         : [],
     };

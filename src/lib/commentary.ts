@@ -32,6 +32,15 @@ export function bookSlug(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, "-");
 }
 
+/**
+ * Turns the source's `--` / `---` into en / em dashes, as the Markdown
+ * renderer's smart punctuation does for chapter text. Frontmatter strings
+ * (such as the outline's section titles and references) skip that renderer.
+ */
+export function smartDashes(value: string): string {
+  return value.replace(/---/g, "\u2014").replace(/--/g, "\u2013");
+}
+
 let booksCache: BookRecord[] | null = null;
 export async function getBooks(): Promise<BookRecord[]> {
   if (booksCache) return booksCache;

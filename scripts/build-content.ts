@@ -1635,7 +1635,9 @@ function extractSectionOutline(
 }
 
 function splitSectionHeadingReference(heading: string): SectionOutline {
-  const footnoteMarker = String.raw`(?:\.?\[\^\d+\])?`;
+  // Footnote markers are still in source `text.N)` form here; `[^N]` covers
+  // headings that were already converted.
+  const footnoteMarker = String.raw`(?:\.?\[\^\d+\]|\.\d+\))?`;
   const bibleReference = new RegExp(
     `\\b(${BIBLE_REFERENCE_PATTERN.source}[\\dabcd]*(?:\\s*(?:[,.;]|--?|-)\\s*[\\dabcd]+)*)${footnoteMarker}$`,
   ).exec(heading);

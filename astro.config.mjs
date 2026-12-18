@@ -7,6 +7,7 @@ import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
 import satteriBibleVerses from "./src/lib/satteri-bible-verses.mjs";
 import satteriGospelHarmony from "./src/lib/satteri-gospel-harmony.mjs";
+import satteriHeadingIds from "./src/lib/satteri-heading-ids.mjs";
 import { buildSearchIndex } from "./scripts/build-search-index.mjs";
 
 const PAGEFIND_CONTENT_TYPES = {
@@ -59,6 +60,7 @@ export default defineConfig({
   markdown: {
     processor: satteri({
       mdastPlugins: [satteriBibleVerses(), satteriGospelHarmony()],
+      hastPlugins: [satteriHeadingIds()],
     }),
   },
   vite: {
