@@ -219,6 +219,33 @@
       .replaceAll('"', "&quot;");
   }
 
+  // The index writes verse numbers as Unicode superscripts ("¹² And"; see
+  // scripts/build-search-index.mjs). Render them as <sup>, styled like the
+  // reader's verse numbers (`.prose .bible sup` in global.css).
+  const VERSE_DIGITS: Record<string, string> = {
+    "⁰": "0",
+    "¹": "1",
+    "²": "2",
+    "³": "3",
+    "⁴": "4",
+    "⁵": "5",
+    "⁶": "6",
+    "⁷": "7",
+    "⁸": "8",
+    "⁹": "9",
+    ᵃ: "a",
+    ᵇ: "b",
+    ᶜ: "c",
+  };
+
+  function withVerseNumbers(excerpt: string): string {
+    return excerpt.replace(
+      /([⁰¹²³⁴⁵⁶⁷⁸⁹]+[ᵃᵇᶜ]?) ?/g,
+      (_match, num: string) =>
+        `<sup class="top-0 mr-0.5 align-[4px] font-sans text-xs leading-0 font-bold">${[...num].map((c) => VERSE_DIGITS[c]).join("")}</sup>`,
+    );
+  }
+
   // Pagefind reports directory-style URLs ("/matthew/5/#v9"); the site's
   // convention (and Cloudflare's html_handling) is no trailing slash.
   function cleanUrl(url: string): string {
@@ -289,7 +316,7 @@
     return `<li class="mt-1 first:mt-0">
       <a data-search-item href="${url}" class="block rounded-lg px-3 py-2.5">
         <span class="block text-sm font-semibold">${escapeHtml(title)}${section}</span>
-        <span class="search-excerpt mt-0.5 block text-sm leading-snug text-stone-500 dark:text-stone-400">${result.excerpt}</span>
+        <span class="search-excerpt mt-0.5 block text-sm leading-snug text-stone-500 dark:text-stone-400">${withVerseNumbers(result.excerpt)}</span>
       </a>
     </li>`;
   }

@@ -66,12 +66,46 @@ function urlFor(distDir, filePath) {
   return "/" + rel.replace(/\/?index\.html$/, "").replace(/\.html$/, "");
 }
 
-async function addRecord(index, url, content) {
+async function addRecord(index, url, html) {
+  const content = separateVerseNumbers(html);
   const { errors } = await index.addHTMLFile({ url, content });
   if (errors.length > 0) {
     throw new Error(`indexing ${url} failed: ${errors.join("; ")}`);
   }
 }
+
+/**
+ * Verse numbers are `<sup>` elements set flush against the verse text
+ * (`<sup>1</sup>In the beginning`). Pagefind indexes plain text, so its
+ * excerpts would read "1In the beginning". Write each verse number as Unicode
+ * superscript characters set off by spaces ("¹ In the beginning"), which the
+ * search modal turns back into a `<sup>` when it renders the excerpt. The
+ * rendered pages are unchanged.
+ */
+function separateVerseNumbers(html) {
+  return html.replace(/<sup\b[^>]*>([^<]*)<\/sup>/gi, (match, text) =>
+    /^\d+[a-c]?$/.test(text)
+      ? ` ${[...text].map((c) => SUPERSCRIPTS[c]).join("")} `
+      : ` ${text} `,
+  );
+}
+
+// Keep in sync with the reverse map in src/components/SearchModal.astro.
+const SUPERSCRIPTS = {
+  0: "⁰",
+  1: "¹",
+  2: "²",
+  3: "³",
+  4: "⁴",
+  5: "⁵",
+  6: "⁶",
+  7: "⁷",
+  8: "⁸",
+  9: "⁹",
+  a: "ᵃ",
+  b: "ᵇ",
+  c: "ᶜ",
+};
 
 /** Splits a chapter body at its h3 headings and indexes each piece. */
 async function addSections(index, pageUrl, body) {
