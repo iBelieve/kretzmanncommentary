@@ -1602,6 +1602,98 @@ function warnOrphanFootnoteDefs(
   }
 }
 
+/**
+ * Verse where a `###` section starts, for chapters where the print stacks
+ * several section titles directly under the chapter heading and leaves the
+ * reader to see which sub-sections belong to which. Keyed by
+ * `<Book> <chapter>`, then by the cleaned heading text. Each listed heading
+ * is moved down to just above the first sub-section that starts at or after
+ * that verse, so the body and the outline both group the sub-sections
+ * under the right section.
+ */
+const SECTION_START_VERSES: Record<string, Record<string, number>> = {
+  // Print: "A Special Precept of Inheritances." (vv. 1-11) and "Joshua
+  // Moses' Successor." (vv. 12-23) stacked above the first sub-section.
+  "Numbers 27": { "Joshua Moses' Successor": 12 },
+};
+
+function sectionHeadingText(line: string): string | null {
+  const h3 = /^### (.+?)\s*$/.exec(line);
+  if (!h3) return null;
+  const heading = cleanHeading(h3[1]);
+  return isBibleReferenceHeading(heading) ? null : heading;
+}
+
+function inlineHeadingStartVerse(line: string): number | null {
+  const match =
+    INLINE_DOT_HEADING_RE.exec(line) ?? INLINE_COLON_HEADING_RE.exec(line);
+  if (!match) return null;
+  // Most sub-sections open with their first verse; some (e.g. Job 3) open
+  // with a short introduction and quote the first verse after it.
+  const verse =
+    /^\*{0,2}[Vv]v?\.\s*(\d+)/.exec(match[2]) ??
+    /\*\*[Vv]v?\.\s*(\d+)/.exec(match[2]);
+  return verse ? Number(verse[1]) : null;
+}
+
+function placeStackedSectionHeadings(
+  seg: ChapterSegment,
+  warnings: Warning[],
+): string {
+  const source = `${seg.book.name} ${seg.number}`;
+  const lines = seg.body.split("\n");
+  const starts = SECTION_START_VERSES[source] ?? {};
+  for (const [heading, verse] of Object.entries(starts)) {
+    const from = lines.findIndex(
+      (line) => sectionHeadingText(line) === heading,
+    );
+    if (from === -1) {
+      warnings.push({
+        source,
+        message: `SECTION_START_VERSES heading not found: "${heading}"`,
+      });
+      continue;
+    }
+    const [headingLine] = lines.splice(from, 1);
+    if (lines[from] === "") lines.splice(from, 1);
+    // Stop at the next section heading this table does not move, so a
+    // wrong verse cannot carry the heading into a later section.
+    let to = -1;
+    for (let index = from; index < lines.length; index++) {
+      const section = sectionHeadingText(lines[index]);
+      if (section !== null && !Object.hasOwn(starts, section)) break;
+      if ((inlineHeadingStartVerse(lines[index]) ?? -1) >= verse) {
+        to = index;
+        break;
+      }
+    }
+    if (to === -1) {
+      warnings.push({
+        source,
+        message: `no sub-section at or after v. ${verse} before the next section for "${heading}"`,
+      });
+      lines.splice(from, 0, headingLine, "");
+      continue;
+    }
+    lines.splice(to, 0, headingLine, "");
+  }
+
+  // Flag any other stacked section headings so they get an entry above.
+  let previousWasSection = false;
+  for (const line of lines) {
+    if (line.trim() === "") continue;
+    const heading = sectionHeadingText(line);
+    if (heading && previousWasSection) {
+      warnings.push({
+        source,
+        message: `section heading "${heading}" directly follows another; add it to SECTION_START_VERSES`,
+      });
+    }
+    previousWasSection = heading !== null;
+  }
+  return lines.join("\n");
+}
+
 function extractSectionOutline(
   seg: ChapterSegment,
   warnings: Warning[],
@@ -1875,6 +1967,7 @@ async function writeSegment(seg: Segment, warnings: Warning[]): Promise<void> {
   if (seg.kind === "chapter") {
     const folder = join(OUT_DIR, bookFolder(seg.book), "chapters");
     await mkdir(folder, { recursive: true });
+    seg = { ...seg, body: placeStackedSectionHeadings(seg, warnings) };
     const sections = extractSectionOutline(seg, warnings);
     warnMissingNtSectionReferences(seg, warnings);
     const shouldExtractSummary =

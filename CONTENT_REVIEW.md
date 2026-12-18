@@ -428,18 +428,14 @@ heading to recover. The warnings are informational and can stay.
 
 ## Unresolved issues
 
-- **Numbers 27 — adjacent `###` headings group all sub-sections under the
-  second.** The printed PDF for Numbers 27 stacks two main section titles
-  ("A Special Precept of Inheritances." and "Joshua Moses' Successor.")
-  immediately under the chapter header, with the sub-section labels that
-  follow split between them. The scan faithfully reproduces this, but
-  `extractSectionOutline` in `scripts/build-content.ts` attaches every
-  inline sub-section after both `###` lines to the second, so the
-  generated front-matter lists "The Grievance of the Daughters of
-  Zelophehad Adjusted" under "Joshua Moses' Successor." The rendered
-  body is correct; only the outline is misgrouped. Fixing this requires
-  scoping inline sub-sections to the nearest preceding `###` by verse
-  number rather than by position alone.
+None currently. Resolved: **Numbers 27** stacks two `###` section
+titles ("A Special Precept of Inheritances." and "Joshua Moses'
+Successor.") above the first sub-section, as the printed page does.
+`SECTION_START_VERSES` in `scripts/build-content.ts` records that the
+second section starts at v. 12, so the build moves that heading down to
+just above "Moses Informed of His End" and the outline groups the
+sub-sections correctly. Any other stacked `###` headings produce a build
+warning asking for an entry there.
 
 If future regressions or further issues come to light, list them under
 this section before any new edits.
