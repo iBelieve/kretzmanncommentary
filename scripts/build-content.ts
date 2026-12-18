@@ -1628,7 +1628,11 @@ function inlineHeadingStartVerse(line: string): number | null {
   const match =
     INLINE_DOT_HEADING_RE.exec(line) ?? INLINE_COLON_HEADING_RE.exec(line);
   if (!match) return null;
-  const verse = /^\*{0,2}[Vv]v?\.\s*(\d+)/.exec(match[2]);
+  // Most sub-sections open with their first verse; some (e.g. Job 3) open
+  // with a short introduction and quote the first verse after it.
+  const verse =
+    /^\*{0,2}[Vv]v?\.\s*(\d+)/.exec(match[2]) ??
+    /\*\*[Vv]v?\.\s*(\d+)/.exec(match[2]);
   return verse ? Number(verse[1]) : null;
 }
 
@@ -1638,9 +1642,8 @@ function placeStackedSectionHeadings(
 ): string {
   const source = `${seg.book.name} ${seg.number}`;
   const lines = seg.body.split("\n");
-  for (const [heading, verse] of Object.entries(
-    SECTION_START_VERSES[source] ?? {},
-  )) {
+  const starts = SECTION_START_VERSES[source] ?? {};
+  for (const [heading, verse] of Object.entries(starts)) {
     const from = lines.findIndex(
       (line) => sectionHeadingText(line) === heading,
     );
@@ -1653,14 +1656,21 @@ function placeStackedSectionHeadings(
     }
     const [headingLine] = lines.splice(from, 1);
     if (lines[from] === "") lines.splice(from, 1);
-    const to = lines.findIndex(
-      (line, index) =>
-        index >= from && (inlineHeadingStartVerse(line) ?? -1) >= verse,
-    );
+    // Stop at the next section heading this table does not move, so a
+    // wrong verse cannot carry the heading into a later section.
+    let to = -1;
+    for (let index = from; index < lines.length; index++) {
+      const section = sectionHeadingText(lines[index]);
+      if (section !== null && !Object.hasOwn(starts, section)) break;
+      if ((inlineHeadingStartVerse(lines[index]) ?? -1) >= verse) {
+        to = index;
+        break;
+      }
+    }
     if (to === -1) {
       warnings.push({
         source,
-        message: `no sub-section at or after v. ${verse} for "${heading}"`,
+        message: `no sub-section at or after v. ${verse} before the next section for "${heading}"`,
       });
       lines.splice(from, 0, headingLine, "");
       continue;
