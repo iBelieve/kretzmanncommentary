@@ -2,9 +2,13 @@ import Slugger from "github-slugger";
 
 /**
  * Gives headings the same `id` Astro's built-in heading-ids plugin would,
- * except that footnote references are left out of the slug. Otherwise a
- * heading like "… Mark 16, 9–20.[^57]" gets the rendered footnote number
- * glued onto its anchor (`…-mark-16-9201`).
+ * with two changes:
+ *
+ * - Footnote references are left out of the slug. Otherwise a heading like
+ *   "… Mark 16, 9–20.[^57]" gets the rendered footnote number glued onto its
+ *   anchor (`…-mark-16-9201`).
+ * - En dashes count as hyphens, so a verse range keeps its separator:
+ *   "Mark 16, 1–8" slugs to `…-mark-16-1-8`, not `…-mark-16-18`.
  *
  * Astro's plugin keeps an `id` that is already set, so this one only needs to
  * run first. It slugs every heading (with its own per-document slugger) so
@@ -22,7 +26,8 @@ export default function satteriHeadingIds() {
             slugger.slug(node.properties.id);
             return;
           }
-          ctx.setProperty(node, "id", slugger.slug(textWithoutFootnotes(node)));
+          const text = textWithoutFootnotes(node).replaceAll("\u2013", "-");
+          ctx.setProperty(node, "id", slugger.slug(text));
         },
       },
     };
