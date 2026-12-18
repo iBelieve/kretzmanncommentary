@@ -1,0 +1,104 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  chapterHref,
+  getBooks,
+  getChapters,
+  getBookIntro,
+} from "../../lib/commentary";
+
+export async function getStaticPaths() {
+  const books = await getBooks();
+  return books.map((b) => ({
+    params: { book: b.slug },
+    props: { bookName: b.book },
+  }));
+}
+
+const { book: slug } = Astro.params;
+const { bookName } = Astro.props;
+
+const intro = await getBookIntro(slug!);
+if (!intro) {
+  throw new Error(`No intro for book slug ${slug}`);
+}
+
+const chapters = await getChapters(slug!);
+const chapterNumbers = chapters.map((c) => c.data.chapter);
+const firstChapter = chapterNumbers[0];
+
+// Most intros are titled plain "Introduction"; a few short ones carry the
+// book's full printed title instead ("The Second Book of the Kings").
+const subtitle =
+  intro.data.title === "Introduction" ? undefined : intro.data.title;
+
+const { Content } = await render(intro);
+---
+
+<BaseLayout
+  title={`${bookName} — Kretzmann's Popular Commentary`}
+  description={`Introduction and chapter-by-chapter commentary on ${bookName} from Kretzmann's Popular Commentary of the Bible — the classic 1921 Lutheran commentary, free to read online.`}
+>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <header class="mb-8">
+      <h1 class="text-3xl font-semibold tracking-tight">{bookName}</h1>
+      {subtitle && (
+        <p class="mt-2 font-serif text-lg text-stone-600 dark:text-stone-400">
+          {subtitle}
+        </p>
+      )}
+    </header>
+
+    {chapterNumbers.length > 0 && (
+      <nav aria-labelledby="chapters-heading" class="mb-10">
+        <h2
+          id="chapters-heading"
+          class="text-sm font-semibold tracking-wide text-stone-500 uppercase dark:text-stone-400"
+        >
+          Chapters
+        </h2>
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          {chapterNumbers.map((n) => (
+            <li>
+              <a
+                href={chapterHref(slug!, n)}
+                aria-label={`${bookName} ${n}`}
+                class="inline-flex h-9 min-w-9 items-center justify-center rounded border border-stone-200 px-2 text-sm text-stone-700 hover:border-stone-400 hover:text-stone-950 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-500 dark:hover:text-stone-50"
+              >
+                {n}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <section aria-labelledby="introduction-heading">
+      <h2
+        id="introduction-heading"
+        class="mb-4 text-2xl font-semibold tracking-tight"
+      >
+        Introduction
+      </h2>
+      <article
+        data-pagefind-body
+        data-pagefind-meta={`title:${bookName} — Introduction`}
+        class="prose prose-stone max-w-none dark:prose-invert"
+      >
+        <Content />
+      </article>
+    </section>
+
+    {firstChapter !== undefined && (
+      <div class="mt-12 border-t border-stone-200 pt-6 text-right text-sm dark:border-stone-800">
+        <a
+          href={chapterHref(slug!, firstChapter)}
+          class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
+        >
+          Chapter {firstChapter} →
+        </a>
+      </div>
+    )}
+  </main>
+</BaseLayout>

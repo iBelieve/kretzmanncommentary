@@ -1,0 +1,3 @@
+# Book introductions used to live at /<book>/intro; they are now part of the
+# book page at /<book>.
+/:book/intro /:book 301

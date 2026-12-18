@@ -161,7 +161,7 @@ export async function getArticle(
 }
 
 export function bookHref(slug: string): string {
-  return `/${slug}/intro`;
+  return `/${slug}`;
 }
 
 export function chapterHref(slug: string, chapter: number): string {
