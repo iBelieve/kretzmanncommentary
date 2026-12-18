@@ -66,11 +66,22 @@ function urlFor(distDir, filePath) {
   return "/" + rel.replace(/\/?index\.html$/, "").replace(/\.html$/, "");
 }
 
-async function addRecord(index, url, content) {
+async function addRecord(index, url, html) {
+  const content = separateVerseNumbers(html);
   const { errors } = await index.addHTMLFile({ url, content });
   if (errors.length > 0) {
     throw new Error(`indexing ${url} failed: ${errors.join("; ")}`);
   }
+}
+
+/**
+ * Verse numbers are `<sup>` elements set flush against the verse text
+ * (`<sup>1</sup>In the beginning`). Pagefind does not break words at inline
+ * tags, so its excerpts would read "1In the beginning". Padding the tags with
+ * spaces gives "1 In the beginning" without changing the rendered pages.
+ */
+function separateVerseNumbers(html) {
+  return html.replace(/<sup\b/gi, " <sup").replace(/<\/sup>/gi, "</sup> ");
 }
 
 /** Splits a chapter body at its h3 headings and indexes each piece. */
