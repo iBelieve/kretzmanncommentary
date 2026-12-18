@@ -1,26 +1,15 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LutherRose from "../assets/Lutherrose.svg";
 import {
   articleHref,
   articleSlug,
-  chapterHref,
+  bookHref,
   getAllArticleEntries,
   getBooks,
 } from "../lib/commentary";
 
 const books = await getBooks();
-const allChapters = await getCollection("chapters");
-
-const firstChapter = new Map<string, number>();
-for (const ch of allChapters) {
-  const current = firstChapter.get(ch.data.bookCode);
-  if (current === undefined || ch.data.chapter < current) {
-    firstChapter.set(ch.data.bookCode, ch.data.chapter);
-  }
-}
-
 const testaments = [
   { label: "Old Testament", list: books.filter((b) => b.bookId <= 39) },
   { label: "New Testament", list: books.filter((b) => b.bookId >= 40) },
@@ -116,10 +105,7 @@ const featuredArticles = FEATURED_SLUGS.map((slug) =>
               {testament.list.map((book) => (
                 <li class="mb-1.5">
                   <a
-                    href={chapterHref(
-                      book.slug,
-                      firstChapter.get(book.bookCode) ?? 1,
-                    )}
+                    href={bookHref(book.slug)}
                     class="text-stone-700 hover:text-stone-950 hover:underline dark:text-stone-300 dark:hover:text-stone-50"
                   >
                     {book.book}

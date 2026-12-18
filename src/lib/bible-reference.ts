@@ -144,8 +144,8 @@ function parseChapterVerse(book: BibleBook, rest: string): ReferenceMatch {
     return {
       ok: true,
       book,
-      href: `/${book.slug}/intro`,
-      label: `${book.name} — Introduction`,
+      href: `/${book.slug}`,
+      label: book.name,
     };
   }
 
