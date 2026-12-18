@@ -1,3 +1,5 @@
 # Book introductions used to live at /<book>/intro; they are now part of the
-# book page at /<book>.
+# book page at /<book>. Redirect rules match the path exactly and run before
+# html_handling, so the trailing-slash form needs its own rule.
 /:book/intro /:book 301
+/:book/intro/ /:book 301
